@@ -1,0 +1,22 @@
+---
+import type { WeeklyEdition } from '../../lib/weekly';
+import { formatWeeklyDate, getWeeklyEditionUrl } from '../../lib/weekly';
+
+interface Props { edition: WeeklyEdition; featured?: boolean; }
+const {edition, featured = false} = Astro.props;
+---
+<a class:list={['weekly-cover-link', {'weekly-cover-link--featured': featured}]} href={getWeeklyEditionUrl(edition.slug)}>
+  <div class="weekly-mini-cover" aria-hidden="true">
+    <div class="weekly-mini-cover__top">Aetherwing Weekly</div>
+    <div class="weekly-mini-cover__meta">Vol. {edition.volume} <span>Issue {edition.issue}</span></div>
+    {edition.cover && <img src={edition.cover.src} alt="" loading={featured ? 'eager' : 'lazy'} decoding="async" />}
+    <div class="weekly-mini-cover__headline">{edition.headline}</div>
+  </div>
+  <div class="weekly-cover-link__copy">
+    <p class="weekly-kicker">{edition.label} · Vol. {edition.volume} / No. {edition.issue}</p>
+    <h3>{edition.headline}</h3>
+    <time datetime={edition.date}>{formatWeeklyDate(edition.date)}</time>
+    {featured && <p>{edition.summary}</p>}
+    <span class="weekly-text-link">{featured ? 'Read full edition' : 'Read issue'} <span aria-hidden="true">↗</span></span>
+  </div>
+</a>

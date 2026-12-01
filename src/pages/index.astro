@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import WeeklyTeaser from '../components/WeeklyTeaser.astro';
 import { siteSettings, standings, results, news, rosterProfiles, drivers, partners, competitions, alliances } from '../lib/site-content.mjs';
 import { eventSlug } from '../lib/schedule-events.mjs';
 import { resultFinishLabel } from '../lib/result-display.mjs';
@@ -45,6 +46,8 @@ const programLogo={
   </section>
 
   {teamStats.length>0&&<dl class="ux-stats hub-stats" aria-label="Aetherwing at a glance">{teamStats.map(([value,label,key])=><div><dt>{label}</dt><dd data-team-stat={key}>{value}</dd></div>)}</dl>}
+
+  <WeeklyTeaser featured />
 
   <div class="hub-grid">
     <section class="ux-section hub-battle" aria-labelledby="battle-title" data-home-standings-root data-live-region="standings" data-home-standings-id={homeBoard.board?.id||''} data-home-standings-table={homeBoard.table} data-home-standings-league={homeBoard.league}>

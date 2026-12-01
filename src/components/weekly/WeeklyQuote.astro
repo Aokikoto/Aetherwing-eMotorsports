@@ -1,0 +1,12 @@
+---
+import type { WeeklyQuote as Quote } from '../../lib/weekly';
+interface Props { quote: Quote; editorial?: boolean; }
+const { quote, editorial = false } = Astro.props;
+const emphasize = (paragraph: string) => quote.emphasis ? paragraph.split(quote.emphasis) : [paragraph];
+---
+<figure class:list={['weekly-quote', {'weekly-quote--editorial': editorial}]}>
+  <figcaption><strong>{quote.name}</strong><span>{quote.role}</span></figcaption>
+  <blockquote>
+    {quote.paragraphs.map(paragraph => <p>{emphasize(paragraph).map((part, index) => <>{index > 0 && <strong>{quote.emphasis}</strong>}{part}</>)}</p>)}
+  </blockquote>
+</figure>

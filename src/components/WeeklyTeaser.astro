@@ -1,0 +1,218 @@
+---
+import { formatWeeklyDate, getWeeklyEditionUrl, latestWeeklyEdition as issue, weeklyArchiveUrl } from '../lib/weekly';
+
+interface Props { featured?: boolean; }
+const { featured = false } = Astro.props;
+---
+
+{featured ? (
+<section class="weekly-feature" aria-labelledby="weekly-teaser-title">
+  <header class="weekly-feature__masthead">
+    <h2 id="weekly-teaser-title">Aetherwing Weekly</h2>
+    {issue ? (
+      <p>Vol. {issue.volume} · No. {issue.issue} · <time datetime={issue.date}>{formatWeeklyDate(issue.date)}</time></p>
+    ) : (
+      <p>The official digital newspaper of Aetherwing eMotorsports</p>
+    )}
+  </header>
+  <div class:list={['weekly-feature__body', {'weekly-feature__body--cover': Boolean(issue?.cover)}]}>
+    <div class="weekly-feature__copy">
+      {issue && <h3>{issue.headline}</h3>}
+      <p>{issue?.summary ?? 'Race dispatches, driver perspectives, and the stories behind Aetherwing eMotorsports.'}</p>
+      <div class="weekly-feature__actions">
+        {issue ? (
+          <>
+            <a class="weekly-feature__primary" href={getWeeklyEditionUrl(issue.slug)}>Read the latest edition <span aria-hidden="true">↗</span></a>
+            <a class="weekly-feature__archive" href={weeklyArchiveUrl}>Edition archive</a>
+          </>
+        ) : (
+          <a class="weekly-feature__primary" href={weeklyArchiveUrl}>Explore the publication <span aria-hidden="true">↗</span></a>
+        )}
+      </div>
+    </div>
+    {issue?.cover && <figure class="weekly-feature__cover">
+      <img src={issue.cover.src} alt={issue.cover.alt} loading="lazy" decoding="async" />
+      {issue.cover.caption && <figcaption>{issue.cover.caption}</figcaption>}
+    </figure>}
+  </div>
+</section>
+) : (
+<section class="weekly-teaser" aria-labelledby="weekly-teaser-title">
+  <div>
+    {issue && <p class="ux-tag">Aetherwing Weekly · Vol. {issue.volume}, No. {issue.issue} · <time datetime={issue.date}>{formatWeeklyDate(issue.date)}</time></p>}
+    <h2 id="weekly-teaser-title" class="ux-h2">{issue?.headline ?? 'Aetherwing Weekly'}</h2>
+    <p class="weekly-teaser__summary">{issue?.summary ?? 'The official digital newspaper of Aetherwing eMotorsports.'}</p>
+  </div>
+  <div class="weekly-teaser__actions">
+    {issue && <a class="ux-more" href={getWeeklyEditionUrl(issue.slug)}>Read the latest edition</a>}
+    <a class="ux-more" href={weeklyArchiveUrl}>{issue ? 'Edition archive' : 'Explore the publication'}</a>
+  </div>
+</section>
+)}
+
+<style>
+  .weekly-feature {
+    --weekly-feature-paper: #f5efe3;
+    --weekly-feature-ink: #182628;
+    --weekly-feature-rule: #a7a799;
+    background: var(--weekly-feature-paper);
+    color: var(--weekly-feature-ink);
+    border-block: 4px double currentColor;
+    margin-block: clamp(1.25rem, 3vw, 2.5rem) .5rem;
+    padding: clamp(1rem, 3vw, 2rem);
+  }
+
+  .weekly-feature__masthead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .55rem 1.5rem;
+    border-bottom: 1px solid var(--weekly-feature-ink);
+    padding-bottom: .75rem;
+  }
+
+  .weekly-feature__masthead h2 {
+    max-width: 100%;
+    margin: 0;
+    color: inherit;
+    font: 900 clamp(1.8rem, 6vw, 4.1rem)/.97 var(--ux-display);
+    text-transform: uppercase;
+    letter-spacing: -.025em;
+  }
+
+  .weekly-feature__masthead p {
+    margin: 0;
+    color: #525b55;
+    font: 400 .8rem/1.4 var(--ux-mono);
+  }
+
+  .weekly-feature__body {
+    padding-top: 1rem;
+  }
+
+  .weekly-feature__body--cover {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, .92fr);
+    align-items: center;
+    gap: clamp(1rem, 4vw, 3rem);
+  }
+
+  .weekly-feature__copy h3 {
+    margin: 0 0 .55rem;
+    color: inherit;
+    font: 800 clamp(1.65rem, 3.8vw, 3.25rem)/1.03 var(--ux-display);
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  .weekly-feature__copy p {
+    max-width: 46ch;
+    margin: 0;
+    color: inherit;
+    font: 500 clamp(1rem, 1.8vw, 1.2rem)/1.48 var(--ux-body);
+  }
+
+  .weekly-feature__actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .45rem 1rem;
+    margin-top: .9rem;
+  }
+
+  .weekly-feature__actions a {
+    display: inline-flex;
+    align-items: center;
+    gap: .5em;
+    min-height: 2.75rem;
+    font: 700 .95rem/1.28 var(--ux-body);
+  }
+
+  .weekly-feature__primary {
+    padding: .5rem .8rem;
+    background: var(--weekly-feature-ink);
+    color: var(--weekly-feature-paper);
+    text-decoration: none;
+  }
+
+  .weekly-feature__primary:hover {
+    background: #303e40;
+    color: var(--weekly-feature-paper);
+  }
+
+  .weekly-feature__archive {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+
+  .weekly-feature__actions a:focus-visible {
+    outline: 2px solid #a13427;
+    outline-offset: 3px;
+  }
+
+  .weekly-feature__cover {
+    margin: 0;
+  }
+
+  .weekly-feature__cover img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    background: #263538;
+  }
+
+  .weekly-feature__cover figcaption {
+    border-bottom: 1px solid var(--weekly-feature-rule);
+    padding-block: .45rem;
+    color: #525b55;
+    font: 400 .78rem/1.3 var(--ux-body);
+  }
+
+  @media (max-width: 640px) {
+    .weekly-feature__body--cover {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .weekly-teaser {
+    border-block: 1px solid var(--ux-line-2);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .8rem 2rem;
+    margin-block: 1.6rem 0;
+    padding-block: 1rem;
+  }
+
+  .weekly-teaser .ux-tag {
+    display: block;
+    margin: 0 0 .45rem;
+  }
+
+  .weekly-teaser .ux-h2 {
+    margin: 0;
+  }
+
+  .weekly-teaser__summary {
+    color: var(--ux-ink-2);
+    margin: .5rem 0 0;
+    max-width: 38rem;
+  }
+
+  .weekly-teaser__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 1rem;
+  }
+
+  @media (max-width: 640px) {
+    .weekly-teaser {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

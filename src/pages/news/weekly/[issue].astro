@@ -45,11 +45,11 @@ const canonical = new URL(getWeeklyEditionUrl(edition.slug), Astro.site);
             <p class="weekly-front__deck">{edition.subheadline}</p>
           </div>
           {edition.cover && <WeeklyPhoto photo={edition.cover} cover />}
+          <nav class="weekly-contents" aria-label="In this edition">
+            <p>In this edition</p>
+            <ul>{edition.sections.map(section => <li><a href={`#${section.id}`}>{sectionLabel(section)}</a></li>)}</ul>
+          </nav>
         </header>
-        <nav class="weekly-contents" aria-label="In this edition">
-          <p>In this edition</p>
-          <ul>{edition.sections.map(section => <li><a href={`#${section.id}`}>{sectionLabel(section)}</a></li>)}</ul>
-        </nav>
         <div class="weekly-edition">
           {edition.sections.map(section => <WeeklySection section={section} />)}
         </div>

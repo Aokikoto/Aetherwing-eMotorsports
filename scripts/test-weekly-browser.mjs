@@ -133,8 +133,17 @@ try {
   assert.ok(await paper.locator('table').count() >= 4, 'Results and standings render as editorial tables');
   assert.ok(await paper.locator('#championship-watch meter').count() >= 2, 'Championship points comparisons render from the standings');
   assert.match(await paper.innerText(), /Dakota Sullivan Racing/);
-  const editorial = await paper.locator('.weekly-quote--editorial blockquote').evaluate(quote => getComputedStyle(quote).columnCount);
-  assert.ok(editorial === 'auto' || editorial === '1', 'The owner’s statement reads in a single column');
+  const editorial = await paper.locator('.weekly-quote--editorial').evaluate(figure => {
+    const bounds = figure.getBoundingClientRect();
+    const section = figure.closest('section').getBoundingClientRect();
+    return {
+      columnCount: getComputedStyle(figure.querySelector('blockquote')).columnCount,
+      left: bounds.left - section.left,
+      right: section.right - bounds.right,
+    };
+  });
+  assert.ok(['auto', '1'].includes(editorial.columnCount), 'The owner’s statement reads in a single column');
+  assert.ok(editorial.left > 0 && Math.abs(editorial.left - editorial.right) < 2, 'The owner’s statement is centered on desktop');
   const schedule = paper.locator('#next-on-track');
   assert.equal(await schedule.getByRole('link', { name: /race calendar/i }).getAttribute('href'), '/schedule/');
   if (issue.sections.some(section => section.events?.some(event => event.tentative))) {
@@ -156,7 +165,16 @@ try {
     }
   }
 
-  const contents = publication.getByRole('navigation', { name: 'In this edition' });
+  const contents = publication.locator('#weekly-cover').getByRole('navigation', { name: 'In this edition' });
+  const race = paper.locator('.weekly-section__body--results').first();
+  const raceDisplay = () => race.evaluate(element => getComputedStyle(element).display);
+  assert.equal(await raceDisplay(), 'grid', 'Desktop groups race reporting beside results');
+  if (issue.cover) {
+    assert.ok(await contents.evaluate(index => {
+      const cover = index.parentElement.querySelector('.weekly-photo--cover');
+      return index.getBoundingClientRect().left > cover.getBoundingClientRect().right;
+    }), 'The desktop front page puts the edition index beside the photo');
+  }
   const links = contents.locator('a[href^="#"]');
   assert.ok(await links.count() >= 5, 'Sections are discoverable in the edition navigation');
   for (const link of await links.all()) {
@@ -173,6 +191,7 @@ try {
     await page.setViewportSize({ width, height: 900 });
     await page.evaluate(() => window.scrollTo(0, 0));
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `No horizontal overflow at ${width}px`);
+    if (width < 680) assert.equal(await raceDisplay(), 'block', 'Mobile stacks race reporting and results');
     if (artifacts && width !== 320) {
       await page.screenshot({ path: path.join(artifacts, `weekly-${width}.png`), fullPage: true });
     }

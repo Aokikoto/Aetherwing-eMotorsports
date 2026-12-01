@@ -1,0 +1,9 @@
+---
+import type { WeeklyPhoto as Photo } from '../../lib/weekly';
+interface Props { photo: Photo; cover?: boolean; }
+const { photo, cover = false } = Astro.props;
+---
+<figure class:list={['weekly-photo', {'weekly-photo--cover': cover}]}>
+  <img src={photo.src} alt={photo.alt} loading={cover ? 'eager' : 'lazy'} fetchpriority={cover ? 'high' : undefined} />
+  {(photo.caption || photo.credit) && <figcaption>{photo.caption}{photo.credit && <small>{photo.credit}</small>}</figcaption>}
+</figure>

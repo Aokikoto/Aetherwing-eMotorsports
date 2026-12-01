@@ -1,0 +1,137 @@
+---
+import type { GetStaticPaths } from 'astro';
+import WeeklyPaper from '../../../layouts/WeeklyPaper.astro';
+import WeeklyMasthead from '../../../components/weekly/WeeklyMasthead.astro';
+import WeeklyPhoto from '../../../components/weekly/WeeklyPhoto.astro';
+import WeeklySection from '../../../components/weekly/WeeklySection.astro';
+import { allWeeklyEditions, publishedWeeklyEditions, formatWeeklyDate, getWeeklyEditionUrl, weeklyArchiveUrl } from '../../../lib/weekly';
+
+export const getStaticPaths = (() => {
+  const editions = import.meta.env.DEV ? allWeeklyEditions : publishedWeeklyEditions;
+  return editions.map(edition => ({
+    params: { issue: edition.slug },
+    props: { edition },
+  }));
+}) satisfies GetStaticPaths;
+
+const { edition } = Astro.props;
+const index = publishedWeeklyEditions.findIndex(candidate => candidate.slug === edition.slug);
+const draft = index < 0;
+const newer = index > 0 ? publishedWeeklyEditions[index - 1] : undefined;
+const older = index >= 0 ? publishedWeeklyEditions[index + 1] : undefined;
+const date = formatWeeklyDate(edition.date);
+const sectionLabel = (section: (typeof edition.sections)[number]) => section.kind === 'race' ? section.headline : section.label;
+const canonical = new URL(getWeeklyEditionUrl(edition.slug), Astro.site);
+---
+<WeeklyPaper title={edition.headline} description={edition.summary} image={edition.cover?.src} draft={draft}>
+  <div class="weekly-reader__frame" data-weekly-issue>
+    <main id="weekly-paper" class="weekly-paper">
+      <div class="weekly-toolbar">
+        <a href={weeklyArchiveUrl}>← Edition archive</a>
+        <div class="weekly-toolbar__actions">
+          <button type="button" data-weekly-fullscreen hidden aria-pressed="false">Full screen</button>
+          <button type="button" data-weekly-print hidden>Print / Save PDF</button>
+          {!draft && <button type="button" data-weekly-share={canonical.href} hidden>Share issue</button>}
+        </div>
+      </div>
+      <p class="weekly-share-status" role="status" hidden data-weekly-status></p>
+      {draft && <p class="weekly-draft" role="note">Draft for review · Proposed release {date}</p>}
+      <div class="weekly-paper__inner">
+        <WeeklyMasthead volume={edition.volume} issue={edition.issue} date={edition.date} formattedDate={date} label={edition.label} />
+        <header id="weekly-cover" class:list={['weekly-front', {'weekly-front--text': !edition.cover}]} tabindex="-1">
+          <div class="weekly-front__copy">
+            <p class="weekly-kicker">Front page</p>
+            <h1>{edition.headline}</h1>
+            <p class="weekly-front__deck">{edition.subheadline}</p>
+          </div>
+          {edition.cover && <WeeklyPhoto photo={edition.cover} cover />}
+        </header>
+        <nav class="weekly-contents" aria-label="In this edition">
+          <p>In this edition</p>
+          <ul>{edition.sections.map(section => <li><a href={`#${section.id}`}>{sectionLabel(section)}</a></li>)}</ul>
+        </nav>
+        <div class="weekly-edition">
+          {edition.sections.map(section => <WeeklySection section={section} />)}
+        </div>
+        <footer class="weekly-end">
+          <strong>Aetherwing Weekly</strong>
+          <p>The official publication of Aetherwing eMotorsports</p>
+          <p class="weekly-kicker">Official Team Media &amp; Communications · Aetherwing.net</p>
+          <p>Vol. {edition.volume} / No. {edition.issue} <span>End of edition</span></p>
+        </footer>
+        <nav class="weekly-turn" aria-label="Other editions">
+          {older && <a href={getWeeklyEditionUrl(older.slug)}><span>← Previous edition</span>{older.headline}</a>}
+          <a href={weeklyArchiveUrl}><span>All editions</span>Return to the archive ↗</a>
+          {newer && <a href={getWeeklyEditionUrl(newer.slug)}><span>Next edition →</span>{newer.headline}</a>}
+        </nav>
+      </div>
+    </main>
+  </div>
+</WeeklyPaper>
+
+<script>
+  const paper = document.querySelector<HTMLElement>('#weekly-paper');
+  const fullscreen = document.querySelector<HTMLButtonElement>('[data-weekly-fullscreen]');
+  const print = document.querySelector<HTMLButtonElement>('[data-weekly-print]');
+  const share = document.querySelector<HTMLButtonElement>('[data-weekly-share]');
+  const status = document.querySelector<HTMLElement>('[data-weekly-status]');
+
+  function announce(message: string) {
+    if (!status) return;
+    status.hidden = false;
+    status.textContent = message;
+  }
+
+  if (paper && fullscreen && document.fullscreenEnabled && paper.requestFullscreen) {
+    fullscreen.hidden = false;
+    fullscreen.addEventListener('click', async () => {
+      try {
+        if (document.fullscreenElement === paper) {
+          const scrollPosition = paper.scrollTop;
+          await document.exitFullscreen();
+          window.scrollTo(0, scrollPosition + paper.offsetTop);
+        } else {
+          const scrollPosition = Math.max(0, -paper.getBoundingClientRect().top);
+          await paper.requestFullscreen();
+          paper.scrollTop = scrollPosition;
+        }
+      } catch {
+        announce('Full-screen reading is unavailable in this browser.');
+      }
+    });
+    document.addEventListener('fullscreenchange', () => {
+      const active = document.fullscreenElement === paper;
+      fullscreen.textContent = active ? 'Exit full screen' : 'Full screen';
+      fullscreen.setAttribute('aria-pressed', String(active));
+    });
+  }
+
+  if (print) {
+    print.hidden = false;
+    print.addEventListener('click', async () => {
+      if (document.fullscreenElement === paper) await document.exitFullscreen();
+      window.print();
+    });
+  }
+
+  if (share?.dataset.weeklyShare) {
+    const url = share.dataset.weeklyShare;
+    share.hidden = false;
+    share.addEventListener('click', async () => {
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: document.title, url });
+          return;
+        } catch (error) {
+          if (error instanceof DOMException && error.name === 'AbortError') return;
+        }
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+        announce('Issue link copied.');
+      } catch {
+        announce('Copy the issue link from the browser’s address bar.');
+      }
+    });
+  }
+</script>

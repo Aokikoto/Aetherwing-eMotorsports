@@ -1,0 +1,38 @@
+---
+import '../styles/weekly-fonts.css';
+import '../styles/weekly.css';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  draft: boolean;
+}
+
+const { title, description, image, draft } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4efe4" />
+    <title>{title} | Aetherwing Weekly</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon/favicon.svg" type="image/svg+xml" />
+    {draft ? <meta name="robots" content="noindex, nofollow" /> : <>
+      <link rel="canonical" href={canonical.href} />
+      <meta property="og:type" content="website" />
+      <meta property="og:site_name" content="Aetherwing Weekly" />
+      <meta property="og:url" content={canonical.href} />
+      <meta property="og:title" content={title} />
+      <meta property="og:description" content={description} />
+      {image && <meta property="og:image" content={new URL(image, Astro.site).href} />}
+    </>}
+  </head>
+  <body class="weekly-reader">
+    <a class="weekly-skip" href="#weekly-cover">Skip to the front page</a>
+    <slot />
+  </body>
+</html>

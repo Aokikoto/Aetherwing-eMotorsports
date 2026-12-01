@@ -1,0 +1,38 @@
+---
+import Base from '../../../layouts/Base.astro';
+import WeeklyMasthead from '../../../components/weekly/WeeklyMasthead.astro';
+import WeeklyCover from '../../../components/weekly/WeeklyCover.astro';
+import { latestWeeklyEdition, publishedWeeklyEditions } from '../../../lib/weekly';
+import '../../../styles/weekly.css';
+
+const previous = publishedWeeklyEditions.filter(edition => edition.slug !== latestWeeklyEdition?.slug);
+const regular = previous.filter(edition => edition.type === 'regular');
+const special = previous.filter(edition => edition.type !== 'regular');
+---
+<Base title="Aetherwing Weekly" description="The official motorsports newspaper of Aetherwing eMotorsports. Browse weekly issues, special editions, and season previews and reviews.">
+  <div class="weekly-archive">
+    <div class="weekly-archive__paper">
+      <a class="weekly-text-link weekly-archive__back" href="/news/">← Newsroom</a>
+      <WeeklyMasthead />
+      <div class="weekly-archive__intro">
+        <p class="weekly-kicker">The edition archive</p>
+        <p>Race dispatches, driver perspectives, championship coverage and a look inside the Aetherwing garage.</p>
+      </div>
+      {latestWeeklyEdition ? <section class="weekly-archive__section" aria-labelledby="weekly-latest">
+        <h2 id="weekly-latest">Latest edition</h2>
+        <WeeklyCover edition={latestWeeklyEdition} featured />
+      </section> : <section class="weekly-archive__empty" aria-labelledby="weekly-next">
+        <h2 id="weekly-next">The first edition is in preparation.</h2>
+        <p>Published issues will be collected here.</p>
+      </section>}
+      {regular.length > 0 && <section class="weekly-archive__section" aria-labelledby="weekly-previous">
+        <h2 id="weekly-previous">Previous editions</h2>
+        <ul class="weekly-archive__issues">{regular.map(edition => <li><WeeklyCover edition={edition} /></li>)}</ul>
+      </section>}
+      {special.length > 0 && <section class="weekly-archive__section" aria-labelledby="weekly-special">
+        <h2 id="weekly-special">Special editions</h2>
+        <ul class="weekly-archive__issues">{special.map(edition => <li><WeeklyCover edition={edition} /></li>)}</ul>
+      </section>}
+    </div>
+  </div>
+</Base>

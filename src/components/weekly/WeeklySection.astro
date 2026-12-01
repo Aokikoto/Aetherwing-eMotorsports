@@ -1,0 +1,95 @@
+---
+import type { WeeklySection as Section, WeeklyTable } from '../../lib/weekly';
+import { formatWeeklyDate } from '../../lib/weekly';
+import WeeklyPhoto from './WeeklyPhoto.astro';
+import WeeklyQuote from './WeeklyQuote.astro';
+
+interface Props { section: Section; }
+const { section } = Astro.props;
+const tables = section.tables ?? [];
+function pointsChart(table: WeeklyTable) {
+  if (section.kind !== 'standings') return;
+  const points = table.columns.findIndex(column => /^(?:points|pts\.?)$/i.test(column));
+  const driver = table.columns.findIndex(column => column.toLowerCase() === 'driver');
+  if (points < 0 || driver < 0) return;
+  const rows = table.rows.map(row => {
+    const value = row[points]?.replaceAll(',', '').trim();
+    return { driver: row[driver], points: value ? Number(value) : NaN };
+  });
+  if (rows.length < 2 || rows.some(row => !row.driver || !Number.isFinite(row.points) || row.points < 0)) return;
+  const max = Math.max(...rows.map(row => row.points));
+  if (max > 0) return { rows, max };
+}
+function standingStatus(text = '') {
+  if (/^eliminated\b/i.test(text)) return 'weekly-standing-eliminated';
+  if (/^suspended\b/i.test(text)) return 'weekly-standing-suspended';
+}
+const pullQuote = section.quotes?.find(quote => quote.pull)?.pull;
+---
+<section class={`weekly-section weekly-section--${section.kind}`} id={section.id} aria-labelledby={`${section.id}-title`}>
+  <header class:list={['weekly-section__header', {'weekly-section__header--logo': section.logo}]}>
+    <div>
+      <p class="weekly-kicker">{section.label}</p>
+      <h2 id={`${section.id}-title`}>{section.headline}</h2>
+      {section.deck && <p class="weekly-section__deck">{section.deck}</p>}
+    </div>
+    {section.logo && <img class="weekly-section__logo" src={section.logo.src} alt={section.logo.alt} />}
+  </header>
+  {section.photo && <WeeklyPhoto photo={section.photo} />}
+  {section.paragraphs && section.paragraphs.length > 0 && <div class="weekly-prose">{section.paragraphs.map(paragraph => <p>{paragraph}</p>)}</div>}
+  {section.stats && section.stats.length > 0 && <dl class="weekly-stats">
+    {section.stats.map(stat => <div class={section.kind === 'standings' ? standingStatus(stat.detail) : undefined}><dt>{stat.label}</dt><dd>{stat.value}{stat.detail && <small>{stat.detail}</small>}</dd></div>)}
+  </dl>}
+  {tables.length > 0 && <div class="weekly-scoreboards">
+    {tables.map(table => {
+      const chart = pointsChart(table);
+      return <div class="weekly-scoreboard">
+        <div class="weekly-table-wrap" role="region" aria-label={table.title} tabindex="0">
+          <table class="weekly-table">
+            <caption>{table.title}{table.caption && <small>{table.caption}</small>}</caption>
+            <thead><tr>{table.columns.map(column => <th scope="col">{column}</th>)}</tr></thead>
+            <tbody>{table.rows.map(row => <tr>
+              <th scope="row">{row[0]}</th>
+              {row.slice(1).map(cell => <td class={section.kind === 'standings' ? standingStatus(cell) : undefined}>{cell}</td>)}
+            </tr>)}</tbody>
+          </table>
+        </div>
+        {chart && <figure class="weekly-chart">
+          <figcaption>Points comparison <small>Drivers listed above</small></figcaption>
+          <ul>{chart.rows.map(row => <li>
+            <span>{row.driver}</span>
+            <meter min="0" max={chart.max} value={row.points} aria-label={`${row.driver}: ${row.points} points`}>{row.points}</meter>
+            <strong>{row.points}</strong>
+          </li>)}</ul>
+        </figure>}
+      </div>;
+    })}
+  </div>}
+  {pullQuote && <p class="weekly-pull" aria-hidden="true">“{pullQuote}”</p>}
+  {section.quotes?.map(quote => <WeeklyQuote quote={quote} editorial={section.kind === 'editorial'} />)}
+  {section.commentary && section.commentary.length > 0 && <div class="weekly-commentary">
+    <h3>From the cockpit</h3>
+    <div class="weekly-commentary__columns">
+      {section.commentary.map(driver => <div>
+        <h4>{driver.name}</h4><p class="weekly-byline">{driver.role}{driver.sponsor && <> · {driver.sponsor}</>}</p>
+        {driver.paragraphs.map(paragraph => <p>{paragraph}</p>)}
+      </div>)}
+    </div>
+  </div>}
+  {section.partners && section.partners.length > 0 && <ul class="weekly-partners">
+    {section.partners.map(partner => <li>
+      {partner.image && <WeeklyPhoto photo={partner.image} />}
+      <div><h3>{partner.name}</h3><p class="weekly-byline">{partner.role}</p>{partner.detail && <p>{partner.detail}</p>}</div>
+    </li>)}
+  </ul>}
+  {section.events && section.events.length > 0 && <ul class="weekly-events">
+    {section.events.map(event => <li>
+      <p class="weekly-kicker">{event.series} · Round {event.round}</p>
+      <h3>{event.name}</h3>
+      <p>{event.venue}</p>
+      <p>{event.tentative && <strong>Tentative · </strong>}<time datetime={event.date}>{formatWeeklyDate(event.date)}</time> · {event.time}</p>
+    </li>)}
+  </ul>}
+  {section.note && <p class="weekly-note">{section.note}</p>}
+  {section.kind === 'schedule' && <a class="weekly-text-link" href="/schedule/">Race calendar ↗</a>}
+</section>

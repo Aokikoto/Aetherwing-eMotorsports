@@ -2,14 +2,14 @@
 import Base from '../../../layouts/Base.astro';
 import WeeklyMasthead from '../../../components/weekly/WeeklyMasthead.astro';
 import WeeklyCover from '../../../components/weekly/WeeklyCover.astro';
-import { latestWeeklyEdition, publishedWeeklyEditions } from '../../../lib/weekly';
+import { latestWeeklyEdition, publishedWeeklyEditions, weeklyLogoUrl } from '../../../lib/weekly';
 import '../../../styles/weekly.css';
 
 const previous = publishedWeeklyEditions.filter(edition => edition.slug !== latestWeeklyEdition?.slug);
 const regular = previous.filter(edition => edition.type === 'regular');
 const special = previous.filter(edition => edition.type !== 'regular');
 ---
-<Base title="Aetherwing Weekly" description="The official motorsports newspaper of Aetherwing eMotorsports. Browse weekly issues, special editions, and season previews and reviews.">
+<Base title="Aetherwing Weekly" image={weeklyLogoUrl} description="The official motorsports newspaper of Aetherwing eMotorsports. Browse weekly issues, special editions, and season previews and reviews.">
   <div class="weekly-archive">
     <div class="weekly-archive__paper">
       <a class="weekly-text-link weekly-archive__back" href="/news/">← Newsroom</a>

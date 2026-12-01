@@ -1,5 +1,5 @@
 ---
-import { formatWeeklyDate, getWeeklyEditionUrl, latestWeeklyEdition as issue, weeklyArchiveUrl } from '../lib/weekly';
+import { formatWeeklyDate, getWeeklyEditionUrl, latestWeeklyEdition as issue, weeklyArchiveUrl, weeklyLogoHeight, weeklyLogoUrl, weeklyLogoWidth } from '../lib/weekly';
 
 interface Props { featured?: boolean; }
 const { featured = false } = Astro.props;
@@ -7,8 +7,10 @@ const { featured = false } = Astro.props;
 
 {featured ? (
 <section class="weekly-feature" aria-labelledby="weekly-teaser-title">
-  <header class="weekly-feature__masthead">
-    <h2 id="weekly-teaser-title">Aetherwing Weekly</h2>
+  <header class="weekly-feature__masthead weekly-feature__masthead--logo">
+    <h2 id="weekly-teaser-title">
+      <img class="weekly-feature__logo" src={weeklyLogoUrl} alt="Aetherwing Weekly" width={weeklyLogoWidth} height={weeklyLogoHeight} decoding="async" />
+    </h2>
     {issue ? (
       <p>Vol. {issue.volume} · No. {issue.issue} · <time datetime={issue.date}>{formatWeeklyDate(issue.date)}</time></p>
     ) : (
@@ -79,6 +81,25 @@ const { featured = false } = Astro.props;
     font: 900 clamp(1.8rem, 6vw, 4.1rem)/.97 var(--ux-display);
     text-transform: uppercase;
     letter-spacing: -.025em;
+  }
+
+  .weekly-feature__masthead--logo {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .weekly-feature__masthead--logo h2 {
+    width: 100%;
+  }
+
+  .weekly-feature__logo {
+    display: block;
+    width: auto;
+    max-width: min(100%, 36rem);
+    max-height: clamp(5rem, 15vw, 9rem);
+    height: auto;
+    object-fit: contain;
+    margin-inline: auto;
   }
 
   .weekly-feature__masthead p {

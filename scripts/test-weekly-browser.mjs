@@ -13,6 +13,8 @@ const { dev } = await import('astro');
 const root = new URL('../', import.meta.url);
 const issue = JSON.parse(await readFile(new URL('src/data/weekly/2026-001.json', root), 'utf8'));
 const archivePath = '/news/weekly/';
+const logoPath = '/images/weekly/aetherwing-weekly-logo.png';
+const hasLogo = await access(new URL(`public${logoPath}`, root)).then(() => true, () => false);
 const issuePath = `${archivePath}${issue.slug}/`;
 const easternDate = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 const isPublic = issue.status === 'published' && issue.date <= easternDate;
@@ -35,6 +37,11 @@ async function checkProduction(dist) {
     const html = await readFile(issueOutput, 'utf8');
     assert.ok(html.includes(issue.headline), 'The production build includes the released issue');
     assert.ok(archive.includes(issuePath), 'The approved issue is reachable from the archive');
+    if (hasLogo) {
+      await access(path.join(dist, logoPath));
+      assert.ok(html.includes(`property="og:image" content="https://aetherwing.net${logoPath}"`), 'The release links to its first-party social image');
+      assert.ok(archive.includes(`property="og:image" content="https://aetherwing.net${logoPath}"`), 'The archive shares the publication logo');
+    }
   }
 }
 
@@ -126,6 +133,8 @@ try {
   assert.ok(await paper.locator('table').count() >= 4, 'Results and standings render as editorial tables');
   assert.ok(await paper.locator('#championship-watch meter').count() >= 2, 'Championship points comparisons render from the standings');
   assert.match(await paper.innerText(), /Dakota Sullivan Racing/);
+  const editorial = await paper.locator('.weekly-quote--editorial blockquote').evaluate(quote => getComputedStyle(quote).columnCount);
+  assert.ok(editorial === 'auto' || editorial === '1', 'The owner’s statement reads in a single column');
   const schedule = paper.locator('#next-on-track');
   assert.equal(await schedule.getByRole('link', { name: /race calendar/i }).getAttribute('href'), '/schedule/');
   if (issue.sections.some(section => section.events?.some(event => event.tentative))) {
@@ -139,6 +148,12 @@ try {
   } else {
     await publication.getByRole('button', { name: 'Share issue' }).waitFor();
     assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), `https://aetherwing.net${issuePath}`);
+    if (hasLogo) {
+      const logo = paper.locator(`img[src="${logoPath}"]`);
+      await logo.evaluate(image => image.decode());
+      assert.equal(await page.locator('meta[property="og:image"]').getAttribute('content'), `https://aetherwing.net${logoPath}`);
+      assert.equal(await page.locator('meta[name="twitter:image"]').getAttribute('content'), `https://aetherwing.net${logoPath}`);
+    }
   }
 
   const contents = publication.getByRole('navigation', { name: 'In this edition' });

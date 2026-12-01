@@ -1,4 +1,6 @@
 ---
+import { weeklyLogoHeight, weeklyLogoUrl, weeklyLogoWidth } from '../../lib/weekly';
+
 interface Props {
   volume?: string;
   issue?: string;
@@ -7,12 +9,13 @@ interface Props {
   label?: string;
 }
 const { volume, issue, date, formattedDate, label } = Astro.props;
+const MastheadTitle = issue ? 'div' : 'h1';
 ---
 <header class="weekly-masthead">
   <div class="weekly-masthead__official"><span>The official publication of</span> <strong>Aetherwing eMotorsports</strong></div>
-  {issue
-    ? <div class="weekly-masthead__name">Aetherwing Weekly</div>
-    : <h1 class="weekly-masthead__name">Aetherwing Weekly</h1>}
+  <MastheadTitle class="weekly-masthead__name weekly-masthead__name--logo">
+    <img class="weekly-masthead__logo" src={weeklyLogoUrl} alt="Aetherwing Weekly" width={weeklyLogoWidth} height={weeklyLogoHeight} decoding="async" />
+  </MastheadTitle>
   {issue ? <div class="weekly-masthead__folio">
     <span>Vol. {volume} <span aria-hidden="true">/</span> No. {issue}</span>
     <time datetime={date}>{formattedDate}</time>

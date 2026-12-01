@@ -78,6 +78,9 @@ export interface WeeklyEdition {
 }
 
 export const weeklyArchiveUrl = '/news/weekly/';
+export const weeklyLogoUrl = '/images/weekly/aetherwing-weekly-logo.png';
+export const weeklyLogoWidth = 2170;
+export const weeklyLogoHeight = 725;
 export const getWeeklyEditionUrl = (slug: string) => `${weeklyArchiveUrl}${encodeURIComponent(slug)}/`;
 
 const publicationDay = new Intl.DateTimeFormat('en-CA', {

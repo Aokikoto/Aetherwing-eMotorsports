@@ -61,6 +61,16 @@
   text-transform: uppercase;
   color: var(--ink);
 }
+.weekly-masthead__name--logo { margin: .75rem 0 1rem; }
+.weekly-masthead__logo {
+  display: block;
+  width: auto;
+  max-width: min(100%, 48rem);
+  max-height: clamp(5rem, 20vw, 12rem);
+  height: auto;
+  object-fit: contain;
+  margin-inline: auto;
+}
 .weekly-masthead__folio {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -158,7 +168,7 @@
 .weekly-quote blockquote p:first-child::before { content: open-quote; }
 .weekly-quote blockquote p:last-child::after { content: close-quote; }
 .weekly-quote:not(.weekly-quote--editorial) blockquote { max-width: 75ch; }
-.weekly-quote--editorial blockquote { columns: 2 18rem; column-gap: 2.25rem; column-rule: 1px solid var(--rule); }
+.weekly-quote--editorial blockquote { max-width: 72ch; }
 .weekly-pull { border-block: 3px double var(--rule); margin: 1.15rem 0; padding: .65rem 0 .8rem; text-align: center; font: italic 700 clamp(1.55rem, 3.6vw, 3rem)/1.2 var(--weekly-display); color: var(--accent); text-wrap: balance; break-inside: avoid; }
 .weekly-commentary { margin-top: 1.6rem; border-top: 1px solid var(--rule); padding-top: .8rem; }
 .weekly-commentary h3, .weekly-commentary h4, .weekly-partners h3, .weekly-events h3 { margin: 0 0 .3rem; font: 700 1.16rem/1.15 var(--weekly-display); }
@@ -216,7 +226,7 @@
   .weekly-masthead__official, .weekly-masthead__folio { font-size: .65rem; }
   .weekly-masthead__folio { gap: .35rem; }
   .weekly-front__deck { margin-top: .9rem; }
-  .weekly-prose, .weekly-quote--editorial blockquote { columns: 1; }
+  .weekly-prose { columns: 1; }
   .weekly-commentary__columns, .weekly-events, .weekly-partners { grid-template-columns: minmax(0, 1fr); }
   .weekly-commentary__columns > div + div { border-top: 1px solid var(--rule); padding-top: .7rem; }
   .weekly-contents ul { gap: .55rem .85rem; }
@@ -237,6 +247,7 @@
   .weekly-draft { padding-inline: .4rem; }
   .weekly-masthead { padding-top: .7rem; }
   .weekly-masthead__name { font-size: 42pt; }
+  .weekly-masthead__logo { max-width: min(100%, 5in); max-height: 1in; }
   .weekly-front { padding-block: .9rem; gap: 1rem; break-inside: avoid; }
   .weekly-front h1 { font-size: 33pt; }
   .weekly-front__deck { font-size: 11pt; }

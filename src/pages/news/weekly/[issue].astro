@@ -23,7 +23,7 @@ const date = formatWeeklyDate(edition.date);
 const sectionLabel = (section: (typeof edition.sections)[number]) => section.kind === 'race' ? section.headline : section.label;
 const canonical = new URL(getWeeklyEditionUrl(edition.slug), Astro.site);
 ---
-<WeeklyPaper title={edition.headline} description={edition.summary} image={edition.cover?.src} draft={draft}>
+<WeeklyPaper title={edition.headline} description={edition.summary} draft={draft}>
   <div class="weekly-reader__frame" data-weekly-issue>
     <main id="weekly-paper" class="weekly-paper">
       <div class="weekly-toolbar">

@@ -4,7 +4,7 @@ import WeeklyPaper from '../../../layouts/WeeklyPaper.astro';
 import WeeklyMasthead from '../../../components/weekly/WeeklyMasthead.astro';
 import WeeklyPhoto from '../../../components/weekly/WeeklyPhoto.astro';
 import WeeklySection from '../../../components/weekly/WeeklySection.astro';
-import { allWeeklyEditions, publishedWeeklyEditions, formatWeeklyDate, getWeeklyEditionUrl, weeklyArchiveUrl } from '../../../lib/weekly';
+import { allWeeklyEditions, publishedWeeklyEditions, formatWeeklyDate, formatWeeklyCoverage, getWeeklyEditionUrl, weeklyArchiveUrl } from '../../../lib/weekly';
 
 export const getStaticPaths = (() => {
   const editions = import.meta.env.DEV ? allWeeklyEditions : publishedWeeklyEditions;
@@ -18,8 +18,11 @@ const { edition } = Astro.props;
 const index = publishedWeeklyEditions.findIndex(candidate => candidate.slug === edition.slug);
 const draft = index < 0;
 const newer = index > 0 ? publishedWeeklyEditions[index - 1] : undefined;
-const older = index >= 0 ? publishedWeeklyEditions[index + 1] : undefined;
+const older = draft
+  ? allWeeklyEditions.slice(allWeeklyEditions.indexOf(edition) + 1).find(candidate => publishedWeeklyEditions.includes(candidate))
+  : publishedWeeklyEditions[index + 1];
 const date = formatWeeklyDate(edition.date);
+const coverage = edition.coverage && formatWeeklyCoverage(edition.coverage.start, edition.coverage.end);
 const sectionLabel = (section: (typeof edition.sections)[number]) => section.kind === 'race' ? section.headline : section.label;
 const canonical = new URL(getWeeklyEditionUrl(edition.slug), Astro.site);
 ---
@@ -37,7 +40,7 @@ const canonical = new URL(getWeeklyEditionUrl(edition.slug), Astro.site);
       <p class="weekly-share-status" role="status" hidden data-weekly-status></p>
       {draft && <p class="weekly-draft" role="note">Draft for review · Proposed release {date}</p>}
       <div class="weekly-paper__inner">
-        <WeeklyMasthead volume={edition.volume} issue={edition.issue} date={edition.date} formattedDate={date} label={edition.label} />
+        <WeeklyMasthead volume={edition.volume} issue={edition.issue} date={edition.date} formattedDate={date} label={edition.label} coverage={coverage} />
         <header id="weekly-cover" class:list={['weekly-front', {'weekly-front--text': !edition.cover}]} tabindex="-1">
           <div class="weekly-front__copy">
             <p class="weekly-kicker">Front page</p>
@@ -51,7 +54,7 @@ const canonical = new URL(getWeeklyEditionUrl(edition.slug), Astro.site);
           </nav>
         </header>
         <div class="weekly-edition">
-          {edition.sections.map(section => <WeeklySection section={section} />)}
+          {edition.sections.map(section => <WeeklySection section={section} draft={draft} />)}
         </div>
         <footer class="weekly-end">
           <strong>Aetherwing Weekly</strong>

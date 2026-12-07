@@ -47,3 +47,33 @@ This edition also features a statement from team owner Hailey Bell regarding com
 Read the full edition at https://aetherwing.net/news/weekly/2026-001/
 
 We appreciate everyone’s support and we promise you all that the **REAL fun is about to begin.**
+
+## Issue 002 review
+
+Review the draft at `/news/weekly/2026-002/` in Astro development mode. The production build omits the draft and continues featuring Issue 001. The archive, homepage, and adjacent-edition links will update when the approved issue is published and the site is rebuilt.
+
+- Confirm the December 13 events and start times with UARL. The draft marks both as tentative because the site calendar differs.
+- Supply the Monza screenshot or an accurate Intel Cup and GHOST Energy WARHEADS Dodge render for any photo placements. The draft uses a text cover.
+- The draft includes the proposed owner statement for review. When its wording is approved, move it from `draftQuotes` to `quotes`. Keep the existing reported driver commentary until each driver approves any proposed direct quotation.
+- Confirm Bell’s exact Monza stage-point total before adding it. Whittemore’s total is identified as driver-reported.
+
+### Issue 002 announcement draft
+
+Use after confirming that the published URL and its link preview work.
+
+> @everyone
+>
+> **AETHERWING WEEKLY**
+>
+> **Volume 01 • Issue 002**
+> December 7, 2026
+>
+> **AETHERWING TAKES FLIGHT**
+>
+> One week after declaring that we were here to be competitors, not spectators, Aetherwing took flight.
+>
+> This week’s edition covers Green Bay and Monza, including Hailey’s Dodge debut, Dale’s pole position, a podium finish at Monza, and the teamwork that helped bring everything together.
+>
+> Read the race reports, driver perspectives, progression graphics, owner’s editorial, paint schemes, and championship standings at https://aetherwing.net/news/weekly/2026-002/
+>
+> We appreciate you all for all of the support. I hope y’all are excited after this week, **the fun is just beginning.**

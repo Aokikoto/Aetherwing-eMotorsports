@@ -3,14 +3,18 @@ import type { WeeklySection as Section, WeeklyTable } from '../../lib/weekly';
 import { formatWeeklyDate } from '../../lib/weekly';
 import WeeklyPhoto from './WeeklyPhoto.astro';
 import WeeklyQuote from './WeeklyQuote.astro';
+import WeeklyChart from './WeeklyChart.astro';
+import WeeklyComparison from './WeeklyComparison.astro';
 
-interface Props { section: Section; }
-const { section } = Astro.props;
+interface Props { section: Section; draft?: boolean; }
+const { section, draft = false } = Astro.props;
+const proposedStatement = draft && Boolean(section.draftQuotes?.length);
+const quotes = proposedStatement ? section.draftQuotes : section.quotes;
 const tables = section.tables ?? [];
-const hasProse = Boolean(section.paragraphs?.length);
+const hasProse = !proposedStatement && Boolean(section.paragraphs?.length);
 const hasStats = Boolean(section.stats?.length);
 function pointsChart(table: WeeklyTable) {
-  if (section.kind !== 'standings') return;
+  if (section.kind !== 'standings' || section.comparisons?.length) return;
   const points = table.columns.findIndex(column => /^(?:points|pts\.?)$/i.test(column));
   const driver = table.columns.findIndex(column => column.toLowerCase() === 'driver');
   if (points < 0 || driver < 0) return;
@@ -26,7 +30,7 @@ function standingStatus(text = '') {
   if (/^eliminated\b/i.test(text)) return 'weekly-standing-eliminated';
   if (/^suspended\b/i.test(text)) return 'weekly-standing-suspended';
 }
-const pullQuote = section.quotes?.find(quote => quote.pull)?.pull;
+const pullQuote = quotes?.find(quote => quote.pull)?.pull;
 ---
 <section class={`weekly-section weekly-section--${section.kind}`} id={section.id} aria-labelledby={`${section.id}-title`}>
   <header class:list={['weekly-section__header', {'weekly-section__header--logo': section.logo}]}>
@@ -54,7 +58,7 @@ const pullQuote = section.quotes?.find(quote => quote.pull)?.pull;
               <table class="weekly-table">
                 <caption>{table.title}{table.caption && <small>{table.caption}</small>}</caption>
                 <thead><tr>{table.columns.map(column => <th scope="col">{column}</th>)}</tr></thead>
-                <tbody>{table.rows.map(row => <tr>
+                <tbody>{table.rows.map((row, index) => <tr class:list={{ 'weekly-table__source-highlight': table.rowHighlights?.includes(index) }}>
                   <th scope="row">{row[0]}</th>
                   {row.slice(1).map(cell => <td class={section.kind === 'standings' ? standingStatus(cell) : undefined}>{cell}</td>)}
                 </tr>)}</tbody>
@@ -73,8 +77,13 @@ const pullQuote = section.quotes?.find(quote => quote.pull)?.pull;
       </div>}
     </div>}
   </div>}
+  {section.progression && <WeeklyChart id={section.id} chart={section.progression} />}
+  {section.comparisons && <div class="weekly-comparisons">
+    {section.comparisons.map(comparison => <WeeklyComparison comparison={comparison} />)}
+  </div>}
+  {proposedStatement && <p class="weekly-note">Proposed owner statement for approval</p>}
   {pullQuote && <p class="weekly-pull" aria-hidden="true">“{pullQuote}”</p>}
-  {section.quotes?.map(quote => <WeeklyQuote quote={quote} editorial={section.kind === 'editorial'} />)}
+  {quotes?.map(quote => <WeeklyQuote quote={quote} editorial={section.kind === 'editorial'} />)}
   {section.commentary && section.commentary.length > 0 && <div class="weekly-commentary">
     <h3>From the cockpit</h3>
     <div class="weekly-commentary__columns">
@@ -92,7 +101,7 @@ const pullQuote = section.quotes?.find(quote => quote.pull)?.pull;
   </ul>}
   {section.events && section.events.length > 0 && <ul class="weekly-events">
     {section.events.map(event => <li>
-      <p class="weekly-kicker">{event.series} · Round {event.round}</p>
+      <p class="weekly-kicker">{event.series}{event.round && <> · Round {event.round}</>}</p>
       <h3>{event.name}</h3>
       <p>{event.venue}</p>
       <p>{event.tentative && <strong>Tentative · </strong>}<time datetime={event.date}>{formatWeeklyDate(event.date)}</time> · {event.time}</p>

@@ -7,8 +7,9 @@ interface Props {
   date?: string;
   formattedDate?: string;
   label?: string;
+  coverage?: string;
 }
-const { volume, issue, date, formattedDate, label } = Astro.props;
+const { volume, issue, date, formattedDate, label, coverage } = Astro.props;
 const MastheadTitle = issue ? 'div' : 'h1';
 ---
 <header class="weekly-masthead">
@@ -20,5 +21,6 @@ const MastheadTitle = issue ? 'div' : 'h1';
     <span>Vol. {volume} <span aria-hidden="true">/</span> No. {issue}</span>
     <time datetime={date}>{formattedDate}</time>
     <span>{label}</span>
+    {coverage && <span class="weekly-masthead__coverage">Coverage · {coverage}</span>}
   </div> : <p class="weekly-masthead__tagline">On track. Behind the scenes. Beyond the finish line.</p>}
 </header>

@@ -1,0 +1,1004 @@
+{
+  "slug": "2026-002",
+  "volume": "01",
+  "issue": "002",
+  "date": "2026-12-07",
+  "coverage": {
+    "start": "2026-11-30",
+    "end": "2026-12-06"
+  },
+  "status": "draft",
+  "type": "regular",
+  "label": "Regular edition",
+  "headline": "Aetherwing Takes Flight",
+  "subheadline": "Bell challenges for victory at Monza as Aetherwing and Dakota Sullivan Racing deliver a statement weekend.",
+  "summary": "Hailey Bell challenges for the win at Monza and impresses on her Dodge debut, while Dale starts on pole at Green Bay and William Whittemore helps Aetherwing contend up front.",
+  "sections": [
+    {
+      "id": "weekend",
+      "label": "The weekend",
+      "kind": "welcome",
+      "headline": "From words to results",
+      "deck": "Across Green Bay and Monza, Aetherwing and Dakota Sullivan Racing combined for a pole, a podium and four top-five finishes.",
+      "paragraphs": [
+        "One week after Aetherwing eMotorsports made clear that it wanted to be in the fight, the team put that resolve to work. Hailey Bell finished fourth on her Super Late Models Dodge debut at Green Bay, then challenged for the Cup Series win at Monza.",
+        "Dakota Sullivan Racing’s Dale put his Chevrolet on pole at Green Bay and finished in the top five at both events. William Whittemore added a sixth-place finish at Monza and helped Bell stay in contention up front.",
+        "Better results told part of the story. Cooperation on track helped both organizations put together the kind of weekend they had been looking for."
+      ],
+      "stats": [
+        {
+          "value": "5",
+          "label": "Race entries"
+        },
+        {
+          "value": "1",
+          "label": "Pole position"
+        },
+        {
+          "value": "1",
+          "label": "Podium finish"
+        },
+        {
+          "value": "4",
+          "label": "Top-five finishes"
+        },
+        {
+          "value": "5",
+          "label": "Top-six finishes"
+        },
+        {
+          "value": "4.6",
+          "label": "Average finish"
+        },
+        {
+          "value": "+211",
+          "label": "Championship points gained"
+        }
+      ],
+      "note": "Weekend totals combine Aetherwing eMotorsports and Dakota Sullivan Racing entries across the two events."
+    },
+    {
+      "id": "green-bay",
+      "label": "Race report",
+      "kind": "race",
+      "headline": "Bell impresses on Dodge debut as Dale secures pole",
+      "deck": "North Country Classic · UARL Bangor Savings Bank Super Late Models · Open Series Round 10 · Green Bay Motor Speedway · December 6, 2026",
+      "logo": {
+        "src": "https://i.ibb.co/Dh00n1L/imageedit-1-6460712268.png",
+        "alt": "UARL Bangor Savings Bank Super Late Models logo"
+      },
+      "paragraphs": [
+        "Aetherwing eMotorsports and Dakota Sullivan Racing secured a second consecutive pair of top-five Super Late Models finishes. Dale qualified on pole for Dakota Sullivan Racing despite arriving with virtually no practice.",
+        "Hailey Bell qualified fifth in her first competitive Super Late Models start in a Dodge and climbed to second by halfway. Dale was third at the break, putting both teams inside the top three.",
+        "Bell battled Payson for much of the second half and finished fourth, directly behind him. Dale came home fifth. Both drivers described the race as enjoyable after a frustrating previous weekend."
+      ],
+      "tables": [
+        {
+          "title": "North Country Classic · Featured results",
+          "columns": [
+            "Driver",
+            "Team",
+            "Manufacturer",
+            "Qualifying",
+            "Halfway",
+            "Finish"
+          ],
+          "rows": [
+            [
+              "Hailey Bell",
+              "AEM",
+              "Dodge",
+              "P5",
+              "P2",
+              "P4"
+            ],
+            [
+              "Dale",
+              "DSR",
+              "Chevrolet",
+              "P1",
+              "P3",
+              "P5"
+            ]
+          ],
+          "caption": "Recorded results for Aetherwing eMotorsports and Dakota Sullivan Racing."
+        }
+      ],
+      "progression": {
+        "title": "North Country Classic progression",
+        "caption": "Recorded qualifying, halfway and final results for the two featured drivers. Lines do not represent continuous running positions.",
+        "checkpoints": [
+          {
+            "id": "qualifying",
+            "label": "Qualifying"
+          },
+          {
+            "id": "halfway",
+            "label": "Halfway"
+          },
+          {
+            "id": "final",
+            "label": "Final"
+          }
+        ],
+        "maxPosition": 5,
+        "series": [
+          {
+            "id": "hailey-bell",
+            "name": "Hailey Bell",
+            "color": "#4A6FFF",
+            "positions": [
+              5,
+              2,
+              4
+            ],
+            "featured": true
+          },
+          {
+            "id": "dale",
+            "name": "Dale",
+            "color": "#9b5400",
+            "positions": [
+              1,
+              3,
+              5
+            ],
+            "featured": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "dodge-debut",
+      "label": "Manufacturer spotlight",
+      "kind": "partnership",
+      "headline": "Dodge makes its Green Bay debut",
+      "paragraphs": [
+        "Bell had previously competed in Toyota machinery and drove a Dodge for her first competitive Super Late Models appearance with the manufacturer at Green Bay. She took the GHOST Energy WARHEADS Sour Berry entry to second at halfway and fourth at the finish."
+      ]
+    },
+    {
+      "id": "green-bay-cockpit",
+      "label": "Green Bay perspectives",
+      "kind": "race",
+      "headline": "A race both drivers enjoyed",
+      "commentary": [
+        {
+          "name": "Hailey Bell",
+          "role": "Aetherwing eMotorsports · Dodge · Qualifying P5 · Halfway P2 · Finish P4",
+          "sponsor": "GHOST Energy — WARHEADS Sour Berry",
+          "paragraphs": [
+            "Bell felt she had left speed on the table in qualifying, but the Dodge came to life in the race. She reached second by halfway and spent much of the second half racing Payson, who finished one place ahead of her. The battle made the evening especially enjoyable for Bell."
+          ]
+        },
+        {
+          "name": "Dale",
+          "role": "Dakota Sullivan Racing · Chevrolet · Qualifying P1 · Halfway P3 · Finish P5",
+          "sponsor": "Goodwrench Service",
+          "paragraphs": [
+            "Dale was surprised to take pole and attributed his early slide back through the field to limited practice. He enjoyed the race, though he would have liked to spend more of it fighting at the front. He rated his race 6 out of 10."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "monza",
+      "label": "Race report",
+      "kind": "race",
+      "headline": "From seventh to the fight for victory",
+      "deck": "Monza Speed Festival 350 · UARL L.L. Bean Cup Series · Round 9 · Monza Oval · December 6, 2026",
+      "logo": {
+        "src": "https://i.ibb.co/fVpW30nH/IMG-8123.png",
+        "alt": "UARL L.L. Bean Cup Series logo"
+      },
+      "paragraphs": [
+        "Hailey Bell spent qualifying learning Monza and trying different lines. She started seventh and used the draft to work her way forward. Frog rolled over the retaining wall through Turns 3 and 4 on Lap 19 and retired. Bell finished Stage 1 in fourth.",
+        "With four laps left in Stage 2, Bell ran out of fuel just after passing pit entry. She respawned, got back into the race and took sixth in the stage.",
+        "In the final stage, Bell worked with the Goforth Motorsports cars of Lance and Haydon. With two laps remaining, she was third and pushing Lance as he helped Haydon at the front. Bell moved into second and challenged Haydon throughout the last lap.",
+        "Bell’s car became unsettled approaching the line and made slight contact with Payson’s No. 05. Lance edged ahead for second, leaving Bell third as Haydon led a Goforth Motorsports one-two finish.",
+        "Dakota Sullivan Racing’s Dale took fifth in the revised classification. William Whittemore was sixth for Aetherwing after gaining ground on pit road and helping Bell stay in the fight. All three featured drivers finished inside the top six."
+      ],
+      "stats": [
+        {
+          "value": "53",
+          "label": "Race laps"
+        },
+        {
+          "value": "9",
+          "label": "Revised classified field"
+        },
+        {
+          "value": "Haydon",
+          "label": "Race winner"
+        },
+        {
+          "value": "Lance",
+          "label": "Pole sitter",
+          "detail": "1:00.247"
+        }
+      ]
+    },
+    {
+      "id": "monza-classification",
+      "label": "Monza results",
+      "kind": "race",
+      "headline": "The revised Monza classification",
+      "tables": [
+        {
+          "title": "Monza Speed Festival 350 · Revised results",
+          "columns": [
+            "Pos.",
+            "Driver",
+            "Qual.",
+            "Stage 1",
+            "Stage 2",
+            "Final"
+          ],
+          "rows": [
+            [
+              "1",
+              "Haydon",
+              "2",
+              "2",
+              "8",
+              "1"
+            ],
+            [
+              "2",
+              "Lance",
+              "1",
+              "1",
+              "1",
+              "2"
+            ],
+            [
+              "3",
+              "Hailey Bell",
+              "7",
+              "4",
+              "6",
+              "3"
+            ],
+            [
+              "4",
+              "Payson",
+              "8",
+              "7",
+              "5",
+              "4"
+            ],
+            [
+              "5",
+              "Dale",
+              "4",
+              "8",
+              "7",
+              "5"
+            ],
+            [
+              "6",
+              "William Whittemore",
+              "5",
+              "5",
+              "4",
+              "6"
+            ],
+            [
+              "7",
+              "Rocky",
+              "6",
+              "6",
+              "2",
+              "7"
+            ],
+            [
+              "8",
+              "Frog",
+              "—",
+              "9",
+              "DNF",
+              "8"
+            ],
+            [
+              "9",
+              "JJ (JamesRacer22)",
+              "3",
+              "3",
+              "3",
+              "9"
+            ]
+          ],
+          "caption": "Frog retired on Lap 19 during Stage 1 and was classified eighth. His qualifying position is unconfirmed."
+        }
+      ],
+      "progression": {
+        "title": "Monza Speed Festival 350 progression",
+        "caption": "Recorded qualifying, stage and revised final results. Lines do not represent continuous running positions. Frog retired on lap 19 during Stage 1. The diamond marks his revised P8 classification.",
+        "checkpoints": [
+          {
+            "id": "qualifying",
+            "label": "Qualifying"
+          },
+          {
+            "id": "stage-1",
+            "label": "Stage 1"
+          },
+          {
+            "id": "stage-2",
+            "label": "Stage 2"
+          },
+          {
+            "id": "final",
+            "label": "Final"
+          }
+        ],
+        "maxPosition": 9,
+        "showPodium": true,
+        "series": [
+          {
+            "id": "haydon",
+            "name": "Haydon",
+            "color": "#3d566a",
+            "positions": [
+              2,
+              2,
+              8,
+              1
+            ]
+          },
+          {
+            "id": "lance",
+            "name": "Lance",
+            "color": "#775298",
+            "positions": [
+              1,
+              1,
+              1,
+              2
+            ]
+          },
+          {
+            "id": "hailey-bell",
+            "name": "Hailey Bell",
+            "color": "#4A6FFF",
+            "positions": [
+              7,
+              4,
+              6,
+              3
+            ],
+            "featured": true
+          },
+          {
+            "id": "payson",
+            "name": "Payson",
+            "color": "#a6203a",
+            "positions": [
+              8,
+              7,
+              5,
+              4
+            ]
+          },
+          {
+            "id": "dale",
+            "name": "Dale",
+            "color": "#9b5400",
+            "positions": [
+              4,
+              8,
+              7,
+              5
+            ],
+            "featured": true
+          },
+          {
+            "id": "william-whittemore",
+            "name": "William Whittemore",
+            "color": "#16734d",
+            "positions": [
+              5,
+              5,
+              4,
+              6
+            ],
+            "featured": true
+          },
+          {
+            "id": "rocky",
+            "name": "Rocky",
+            "color": "#55671c",
+            "positions": [
+              6,
+              6,
+              2,
+              7
+            ]
+          },
+          {
+            "id": "frog",
+            "name": "Frog",
+            "color": "#3c393a",
+            "positions": [
+              null,
+              9,
+              null,
+              8
+            ],
+            "classifiedFinal": true,
+            "note": "Stage 1 P9 · DNF on lap 19 · Classified P8"
+          },
+          {
+            "id": "jj",
+            "name": "JJ (JamesRacer22)",
+            "color": "#8b2e63",
+            "positions": [
+              3,
+              3,
+              3,
+              9
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "race-control",
+      "label": "Race control",
+      "kind": "race",
+      "headline": "Monza race control and notable incidents",
+      "deck": "Monza Speed Festival 350",
+      "paragraphs": [
+        "Following post-race disciplinary action, JJ (JamesRacer22) was moved from fourth to ninth in the revised classification. Hailey Bell, Payson and William Whittemore each received a reported 1/3 penalty for reckless driving.",
+        "Frog’s race ended on Lap 19 when his car rolled beyond the retaining wall through Turns 3 and 4. He was classified eighth.",
+        "Bell ran out of fuel just past pit entry with four laps left in Stage 2. She respawned and later recovered to finish third overall.",
+        "Whittemore acknowledged his closing-stage mistake involving Payson’s No. 05 and said he could have given him more racing room."
+      ],
+      "tables": [
+        {
+          "title": "Reported Monza penalty counts",
+          "columns": [
+            "Driver",
+            "Penalty count",
+            "Reported reason"
+          ],
+          "rows": [
+            [
+              "Hailey Bell",
+              "1/3",
+              "Reckless driving"
+            ],
+            [
+              "Payson",
+              "1/3",
+              "Reckless driving"
+            ],
+            [
+              "William Whittemore",
+              "1/3",
+              "Reckless driving"
+            ],
+            [
+              "JJ (JamesRacer22)",
+              "4/3",
+              "Reckless driving, pit road misconduct and disputes during and after the race"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "monza-cockpit",
+      "label": "Monza perspectives",
+      "kind": "race",
+      "headline": "What the drivers took from Monza",
+      "commentary": [
+        {
+          "name": "Hailey Bell",
+          "role": "Aetherwing eMotorsports · Qualifying P7 · Stage 1 P4 · Stage 2 P6 · Finish P3 · Gained 4 positions",
+          "sponsor": "Intel",
+          "paragraphs": [
+            "Bell was looking forward to a race that rewarded her experience in the draft. She treated qualifying as practice and used the opening laps to learn how the car behaved in a tight pack.",
+            "She was satisfied with fourth in the first stage. After running out of fuel and respawning in Stage 2, she finished sixth in that stage and returned to the lead fight in the final run.",
+            "After working with both Goforth Motorsports cars, Bell went underneath Lance for second and chased Haydon to the line. She called it her best race in a long time and credited William Whittemore’s support with helping her remain in contention."
+          ]
+        },
+        {
+          "name": "Dale",
+          "role": "Dakota Sullivan Racing · Qualifying P4 · Stage 1 P8 · Stage 2 P7 · Finish P5 · Lost 1 position",
+          "sponsor": "HP / NAPA",
+          "paragraphs": [
+            "Dale joked that he was barely staying awake during qualifying and still came away with fourth on the grid. He was proud of how the Aetherwing cars finished and said a GMeA sweep would have made the result even better. He was happy to see both team owners finish in the top five."
+          ]
+        },
+        {
+          "name": "William Whittemore",
+          "role": "Aetherwing eMotorsports · No. 33 · Qualifying P5 · Stage 1 P5 · Stage 2 P4 · Finish P6 · Lost 1 position",
+          "sponsor": "Scatterbrain",
+          "paragraphs": [
+            "Whittemore identified pit road as the No. 33 team’s strength. He said the car gained positions on nearly every stop and that the team executed its strategy well.",
+            "He acknowledged that he could have left more room for the No. 05 toward the end. He reported earning three stage points and was encouraged to see his teammate contend for the win."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "owners-desk",
+      "label": "From the owner’s desk",
+      "kind": "editorial",
+      "headline": "A united field, a stronger Aetherwing",
+      "deck": "Hailey Bell reflects on the teamwork and racing that followed last week’s call for mutual respect.",
+      "paragraphs": [
+        "Team owner Hailey Bell described the weekend as a step forward for Aetherwing, with both Cup drivers present and working together to put themselves in contention. She was particularly encouraged by the cooperation she saw across much of the field.",
+        "Bell said several organizations working together made the racing more enjoyable and competitive. In her view, the incidents and disciplinary matters did not overshadow an excellent evening on track.",
+        "She was proud of William Whittemore, Dakota Sullivan Racing and everyone who contributed. The weekend gave Aetherwing a chance to put last week’s message, that the team wanted to be competitors, not spectators, into practice."
+      ],
+      "draftQuotes": [
+        {
+          "name": "Hailey Bell",
+          "role": "Owner, Aetherwing eMotorsports",
+          "pull": "We are not here to play games. We are here to compete.",
+          "paragraphs": [
+            "This weekend was a tremendous step in the right direction for Aetherwing eMotorsports. Both of our Cup Series drivers were present, our communication was strong, and we worked collectively to put ourselves in competitive positions.",
+            "What impressed me most, however, was the cooperation demonstrated throughout much of the field. Multiple organizations worked together, and the racing felt considerably more enjoyable and competitive as a result.",
+            "While there were still incidents and disciplinary matters involving individual competitors, those situations did not overshadow what was otherwise an excellent evening of racing.",
+            "This is precisely the type of competition I wanted to see following the concerns I expressed in last week's edition. Drivers were working together, creating opportunities and demonstrating that competitive racing does not have to come at the expense of mutual respect.",
+            "I am incredibly proud of Will, our partners at Dakota Sullivan Racing and everyone who contributed to our collective performance. We demonstrated what can be accomplished when we communicate effectively, support one another and compete with a shared purpose.",
+            "Last week, I said that we wanted to be competitors, not spectators. This weekend, we demonstrated exactly what that meant.",
+            "Aetherwing took flight at Monza, and we proved that we are not here to play games. We are here to compete."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "partnership",
+      "label": "Partnership spotlight",
+      "kind": "partnership",
+      "headline": "Aetherwing and Dakota Sullivan Racing build together",
+      "paragraphs": [
+        "The weekend strengthened the racing partnership between Aetherwing eMotorsports and Dakota Sullivan Racing. Their combined entries earned a pole, a podium and four top-five finishes across Green Bay and Monza.",
+        "At Monza, Aetherwing’s Hailey Bell and William Whittemore and Dakota Sullivan Racing’s Dale all finished in the top six. Whittemore’s help was part of what allowed Bell to challenge for the win.",
+        "Dakota Sullivan Racing is an independent partner organization. Dale competes for Dakota Sullivan Racing."
+      ]
+    },
+    {
+      "id": "paint-spotlight",
+      "label": "Partner & paint scheme spotlight",
+      "kind": "sponsors",
+      "headline": "The liveries behind the results",
+      "paragraphs": [
+        "Bell’s GHOST Energy WARHEADS Sour Berry Dodge debuted at Green Bay, where she reached second at halfway and finished fourth. Dale retained his Goodwrench Service and HP / NAPA schemes from the preceding weekend."
+      ],
+      "partners": [
+        {
+          "name": "GHOST Energy — WARHEADS Sour Berry",
+          "role": "Hailey Bell · Aetherwing eMotorsports",
+          "detail": "Green Bay · Dodge · Finish P4"
+        },
+        {
+          "name": "Goodwrench Service",
+          "role": "Dale · Dakota Sullivan Racing",
+          "detail": "Green Bay · Chevrolet · Finish P5"
+        },
+        {
+          "name": "Intel",
+          "role": "Hailey Bell · Aetherwing eMotorsports",
+          "detail": "Monza · Finish P3"
+        },
+        {
+          "name": "HP / NAPA",
+          "role": "Dale · Dakota Sullivan Racing",
+          "detail": "Monza · Finish P5"
+        },
+        {
+          "name": "Scatterbrain",
+          "role": "William Whittemore · Aetherwing eMotorsports · No. 33",
+          "detail": "Monza · Finish P6"
+        }
+      ]
+    },
+    {
+      "id": "championship-watch",
+      "label": "Championship watch",
+      "kind": "standings",
+      "headline": "A 211-point weekend",
+      "deck": "Aetherwing eMotorsports and Dakota Sullivan Racing added 211 championship points across Cup and the Open Series.",
+      "paragraphs": [
+        "At Monza, Hailey Bell’s podium brought her 44 more Cup points and a season total of 211. Dale added 38 points for Dakota Sullivan Racing to reach 231, narrowing his lead over Bell from 26 points to 20. William Whittemore added 39 points to bring his total to 84.",
+        "Following Green Bay, Dale added 46 Open Series points to remain third with 310. Bell moved from fifth to fourth and added 44 points to reach 206. Both drivers are out of championship contention and remain focused on improving their season results. Payson and JJ (JJElliott2004) are the two remaining contenders, separated by 34 points."
+      ],
+      "tables": [
+        {
+          "title": "UARL L.L. Bean Cup Series · Featured drivers",
+          "columns": [
+            "Driver",
+            "Team",
+            "Position",
+            "Previous points",
+            "Current points",
+            "Gain"
+          ],
+          "rows": [
+            [
+              "Dale",
+              "DSR",
+              "P8",
+              "193",
+              "231",
+              "+38"
+            ],
+            [
+              "Hailey Bell",
+              "AEM",
+              "P9",
+              "167",
+              "211",
+              "+44"
+            ],
+            [
+              "William Whittemore",
+              "AEM",
+              "P16",
+              "45",
+              "84",
+              "+39"
+            ]
+          ]
+        },
+        {
+          "title": "UARL L.L. Bean Cup Series · Full standings",
+          "columns": [
+            "Position",
+            "Driver",
+            "Points"
+          ],
+          "rows": [
+            [
+              "1",
+              "lancejuly28",
+              "491"
+            ],
+            [
+              "2",
+              "JJElliott2004",
+              "254"
+            ],
+            [
+              "3",
+              "UN88475544",
+              "345"
+            ],
+            [
+              "4",
+              "IIKyle5Larson",
+              "313"
+            ],
+            [
+              "5",
+              "GuillermoChase",
+              "262"
+            ],
+            [
+              "6",
+              "pa05",
+              "293"
+            ],
+            [
+              "7",
+              "John_Hunter38",
+              "210"
+            ],
+            [
+              "8",
+              "58bbwapache",
+              "231"
+            ],
+            [
+              "9",
+              "Aokikoto",
+              "211"
+            ],
+            [
+              "10",
+              "frogboy4783",
+              "173"
+            ],
+            [
+              "11",
+              "kingofgamez_YT",
+              "90"
+            ],
+            [
+              "12",
+              "FueledByMayonnaise",
+              "83"
+            ],
+            [
+              "13",
+              "DJ_Mons3rTrucks",
+              "82"
+            ],
+            [
+              "14",
+              "NoodlesLuv2011",
+              "74"
+            ],
+            [
+              "15",
+              "TBDAN1E",
+              "60"
+            ],
+            [
+              "16",
+              "Raceartstudios",
+              "84"
+            ],
+            [
+              "17",
+              "Muffin",
+              "43"
+            ],
+            [
+              "18",
+              "ComoDW",
+              "42"
+            ],
+            [
+              "19",
+              "Planefan638",
+              "28"
+            ],
+            [
+              "20",
+              "codydgoforth",
+              "2"
+            ]
+          ],
+          "rowHighlights": [
+            11,
+            13,
+            14,
+            18,
+            19
+          ],
+          "caption": "Positions and red highlights follow the supplied Cup standings sheet. The meaning of the highlights is unconfirmed."
+        },
+        {
+          "title": "UARL Bangor Savings Bank Open Series · Featured drivers",
+          "columns": [
+            "Driver",
+            "Team",
+            "Previous position",
+            "Current position",
+            "Previous points",
+            "Current points",
+            "Gain"
+          ],
+          "rows": [
+            [
+              "Dale",
+              "DSR",
+              "P3",
+              "P3",
+              "264",
+              "310",
+              "+46"
+            ],
+            [
+              "Hailey Bell",
+              "AEM",
+              "P5",
+              "P4",
+              "162",
+              "206",
+              "+44"
+            ]
+          ]
+        },
+        {
+          "title": "UARL Bangor Savings Bank Open Series · Full standings",
+          "columns": [
+            "Position",
+            "Driver",
+            "Points",
+            "Status"
+          ],
+          "rows": [
+            [
+              "1",
+              "pa05 (Payson)",
+              "488",
+              "In contention"
+            ],
+            [
+              "2",
+              "JJElliott2004 (JJ)",
+              "454",
+              "In contention"
+            ],
+            [
+              "3",
+              "daleapache88 (Dale)",
+              "310",
+              "Eliminated"
+            ],
+            [
+              "4",
+              "Aokikoto (Hailey)",
+              "206",
+              "Eliminated"
+            ],
+            [
+              "5",
+              "UN88475544",
+              "190",
+              "Eliminated"
+            ],
+            [
+              "6",
+              "Dune *",
+              "154",
+              "Eliminated"
+            ],
+            [
+              "7",
+              "IIKyle5Larson (Rocky)",
+              "130",
+              "Suspended"
+            ],
+            [
+              "8",
+              "DJMonst3rTrucks",
+              "111",
+              "Eliminated"
+            ],
+            [
+              "9",
+              "bowlingsham1 (WowShamWow44)",
+              "54",
+              "Eliminated"
+            ],
+            [
+              "10",
+              "Kanevme (Jayden)",
+              "42",
+              "Eliminated"
+            ],
+            [
+              "11",
+              "GuillermoChase",
+              "40",
+              "Eliminated"
+            ],
+            [
+              "12",
+              "TaylorKeseth17 (Taylor)",
+              "0",
+              "Eliminated"
+            ],
+            [
+              "13",
+              "Pxssls",
+              "0",
+              "Eliminated"
+            ],
+            [
+              "14",
+              "codydgoforth",
+              "0",
+              "Eliminated"
+            ],
+            [
+              "15",
+              "FueledByMayonnaise (Fat)",
+              "0",
+              "Eliminated"
+            ]
+          ],
+          "caption": "Light red denotes elimination from championship contention. Dark red denotes suspension for the remainder of the season."
+        }
+      ],
+      "comparisons": [
+        {
+          "title": "Cup points before and after Monza",
+          "caption": "Previous-week points and current totals for the featured Cup drivers.",
+          "rows": [
+            {
+              "name": "Dale",
+              "previous": 193,
+              "current": 231
+            },
+            {
+              "name": "Hailey Bell",
+              "previous": 167,
+              "current": 211
+            },
+            {
+              "name": "William Whittemore",
+              "previous": 45,
+              "current": 84
+            }
+          ]
+        },
+        {
+          "title": "Open Series points before and after Green Bay",
+          "caption": "Previous-week points and current totals for the featured Open Series drivers.",
+          "rows": [
+            {
+              "name": "Dale",
+              "previous": 264,
+              "current": 310
+            },
+            {
+              "name": "Hailey Bell",
+              "previous": 162,
+              "current": 206
+            }
+          ]
+        }
+      ],
+      "stats": [
+        {
+          "value": "+88",
+          "label": "Hailey Bell",
+          "detail": "Cup +44 · Open +44"
+        },
+        {
+          "value": "+84",
+          "label": "Dale",
+          "detail": "Cup +38 · Open +46"
+        },
+        {
+          "value": "+39",
+          "label": "William Whittemore",
+          "detail": "Cup +39"
+        }
+      ]
+    },
+    {
+      "id": "next-on-track",
+      "label": "Next on track",
+      "kind": "schedule",
+      "headline": "Eyes on Eldora and Greece",
+      "paragraphs": [
+        "After Green Bay and Monza, Aetherwing eMotorsports and Dakota Sullivan Racing will look to carry their momentum into Eldora and Greece.",
+        "Both teams will build on the communication and teamwork they showed this weekend as they work to improve with each race."
+      ],
+      "events": [
+        {
+          "name": "Heartland Dirt Crown",
+          "series": "UARL Bangor Savings Bank Super Late Models",
+          "venue": "Eldora Speedway",
+          "date": "2026-12-13",
+          "time": "5:00 PM ET",
+          "tentative": true
+        },
+        {
+          "name": "Olympian 300",
+          "series": "UARL L.L. Bean Cup Series",
+          "venue": "Greece Speedway",
+          "date": "2026-12-13",
+          "time": "7:00 PM ET",
+          "tentative": true
+        }
+      ],
+      "note": "Expected dates and times are based on the regular Sunday schedule and need league confirmation. The published race calendar may show different dates."
+    },
+    {
+      "id": "supporters",
+      "label": "To our supporters",
+      "kind": "closing",
+      "headline": "A message to our supporters",
+      "quotes": [
+        {
+          "name": "Hailey Bell",
+          "role": "Owner, Aetherwing eMotorsports",
+          "emphasis": "the fun is just beginning.",
+          "paragraphs": [
+            "We appreciate you all for all of the support. I hope y’all are excited after this week, the fun is just beginning."
+          ]
+        }
+      ]
+    }
+  ]
+}

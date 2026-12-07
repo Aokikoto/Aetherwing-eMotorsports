@@ -25,8 +25,8 @@ assert.equal(issue.date, '2026-12-07');
 
 const monzaClassification = [
   ['1', 'Haydon', '2', '2', '8', '1'], ['2', 'Lance', '1', '1', '1', '2'],
-  ['3', 'Hailey Bell', '7', '4', '6', '3'], ['4', 'Payson', '8', '7', '5', '4'],
-  ['5', 'Dale', '4', '8', '7', '5'], ['6', 'William Whittemore', '5', '5', '4', '6'],
+  ['3', 'Hailey', '7', '4', '6', '3'], ['4', 'Payson', '8', '7', '5', '4'],
+  ['5', 'Dale', '4', '8', '7', '5'], ['6', 'Will', '5', '5', '4', '6'],
   ['7', 'Rocky', '6', '6', '2', '7'], ['8', 'Frog', '—', '9', 'DNF', '8'],
   ['9', 'JJ', '3', '3', '3', '9']
 ];
@@ -98,7 +98,7 @@ try {
     ['JJ', '—', '—', '3', '1', '1'],
     ['Dune', '—', '—', '2', '4', '2'],
     ['Payson', '—', '—', '4', '5', '3'],
-    ['Hailey Bell', 'AEM', 'Dodge', '5', '2', '4'],
+    ['Hailey', 'AEM', 'Dodge', '5', '2', '4'],
     ['Dale', 'DSR', 'Chevrolet', '1', '3', '5'],
   ]);
   assert.doesNotMatch(await paper.innerText(), /JamesRacer22/i, 'Race reporting uses JJ’s requested display name');
@@ -151,6 +151,8 @@ try {
   assert.ok(pole < fifth, 'P1 appears above P5');
   const monza = charts.filter({ has: page.locator('[data-chart-series="frog"]') });
   assert.equal(await monza.count(), 1, 'Monza has one progression chart');
+  assert.equal(await monza.locator('[data-chart-key="hailey-bell"] strong').textContent(), 'Hailey');
+  assert.equal(await monza.locator('[data-chart-key="william-whittemore"] strong').textContent(), 'Will');
   const frog = monza.locator('[data-chart-series="frog"]');
   assert.equal(await frog.locator('[data-chart-line]').count(), 0, 'Frog’s missing checkpoints never create a line');
   assert.equal(await frog.locator('[data-chart-marker]').count(), 2, 'Frog has a Stage 1 result and a separate final classification');

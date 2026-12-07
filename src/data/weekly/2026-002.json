@@ -970,19 +970,16 @@
           "series": "UARL Bangor Savings Bank Super Late Models",
           "venue": "Eldora Speedway",
           "date": "2026-12-13",
-          "time": "5:00 PM ET",
-          "tentative": true
+          "time": "5:00 PM ET"
         },
         {
           "name": "Olympian 300",
           "series": "UARL L.L. Bean Cup Series",
           "venue": "Greece Speedway",
           "date": "2026-12-13",
-          "time": "7:00 PM ET",
-          "tentative": true
+          "time": "7:00 PM ET"
         }
-      ],
-      "note": "Expected dates and times are based on the regular Sunday schedule and need league confirmation. The published race calendar may show different dates."
+      ]
     },
     {
       "id": "supporters",

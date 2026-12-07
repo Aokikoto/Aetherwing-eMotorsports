@@ -120,7 +120,12 @@ try {
   const schedule = await paper.locator('#next-on-track').innerText();
   assert.match(schedule, /Heartland Dirt Crown/);
   assert.match(schedule, /Olympian 300/);
-  assert.match(schedule, /Tentative/i);
+  assert.match(schedule, /Eldora Speedway/);
+  assert.match(schedule, /Greece Speedway/);
+  assert.match(schedule, /December 13, 2026/);
+  assert.match(schedule, /Heartland Dirt Crown\s+Eldora Speedway\s+December 13, 2026 · 5:00 PM ET/);
+  assert.match(schedule, /Olympian 300\s+Greece Speedway\s+December 13, 2026 · 7:00 PM ET/);
+  assert.doesNotMatch(schedule, /Tentative|Expected start/i);
 
   const charts = paper.locator('[data-weekly-chart]');
   const greenBayChart = paper.locator('#green-bay [data-weekly-chart]');

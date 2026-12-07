@@ -52,7 +52,7 @@ We appreciate everyone’s support and we promise you all that the **REAL fun is
 
 Review the draft at `/news/weekly/2026-002/` in Astro development mode. The production build omits the draft and continues featuring Issue 001. The archive, homepage, and adjacent-edition links will update when the approved issue is published and the site is rebuilt.
 
-- Confirm the December 13 events and start times with UARL. The draft marks both as tentative because the site calendar differs.
+- The December 13 events and venues are confirmed for this issue. The standing Sunday start times are 5:00 PM ET for Late Models and 7:00 PM ET for Cup.
 - Supply the Monza screenshot or an accurate Intel Cup and GHOST Energy WARHEADS Dodge render for any photo placements. The draft uses a text cover.
 - The draft includes the proposed owner statement for review. When its wording is approved, move it from `draftQuotes` to `quotes`. Keep the existing reported driver commentary until each driver approves any proposed direct quotation.
 - Confirm Bell’s exact Monza stage-point total before adding it. Whittemore’s total is identified as driver-reported.

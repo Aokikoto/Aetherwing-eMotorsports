@@ -9,6 +9,7 @@ export interface WeeklyTable {
   title: string;
   columns: string[];
   rows: string[][];
+  rowHighlights?: number[];
   caption?: string;
 }
 
@@ -26,6 +27,29 @@ export interface WeeklyQuote {
   emphasis?: string;
 }
 
+export interface WeeklyProgression {
+  title: string;
+  caption: string;
+  checkpoints: Array<{ id: string; label: string }>;
+  maxPosition: number;
+  showPodium?: boolean;
+  series: Array<{
+    id: string;
+    name: string;
+    color: string;
+    featured?: boolean;
+    positions: Array<number | null>;
+    classifiedFinal?: boolean;
+    note?: string;
+  }>;
+}
+
+export interface WeeklyComparison {
+  title: string;
+  caption: string;
+  rows: Array<{ name: string; previous: number; current: number }>;
+}
+
 export interface WeeklySection {
   id: string;
   label: string;
@@ -38,6 +62,9 @@ export interface WeeklySection {
   tables?: WeeklyTable[];
   stats?: WeeklyStat[];
   quotes?: WeeklyQuote[];
+  draftQuotes?: WeeklyQuote[];
+  progression?: WeeklyProgression;
+  comparisons?: WeeklyComparison[];
   commentary?: Array<{
     name: string;
     role: string;
@@ -53,7 +80,7 @@ export interface WeeklySection {
   events?: Array<{
     name: string;
     series: string;
-    round: string;
+    round?: string;
     venue: string;
     date: string;
     time: string;
@@ -67,6 +94,7 @@ export interface WeeklyEdition {
   volume: string;
   issue: string;
   date: string;
+  coverage?: { start: string; end: string };
   status: 'draft' | 'published';
   type: 'regular' | 'special' | 'season-preview' | 'season-review';
   label?: string;
@@ -112,4 +140,8 @@ const dateLabel = new Intl.DateTimeFormat('en-US', {
 
 export function formatWeeklyDate(isoDate: string) {
   return dateLabel.format(new Date(`${isoDate}T00:00:00Z`));
+}
+
+export function formatWeeklyCoverage(start: string, end: string) {
+  return dateLabel.formatRange(new Date(`${start}T00:00:00Z`), new Date(`${end}T00:00:00Z`));
 }

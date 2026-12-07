@@ -1,0 +1,92 @@
+---
+import type { WeeklyProgression } from '../../lib/weekly';
+
+interface Props { id: string; chart: WeeklyProgression; }
+const { id, chart } = Astro.props;
+const { checkpoints, maxPosition, series } = chart;
+const left = 39;
+const right = 405;
+const top = 23;
+const rowHeight = 34;
+const bottom = top + (maxPosition - 1) * rowHeight;
+const x = (index: number) => left + index * (right - left) / (checkpoints.length - 1);
+const y = (position: number) => top + (position - 1) * rowHeight;
+const positions = Array.from({ length: maxPosition }, (_, index) => index + 1);
+const hasFeatured = series.some(driver => driver.featured) && series.some(driver => !driver.featured);
+
+// Join adjacent, recorded checkpoints only. A revised classification after a
+// retirement is a result marker, not part of the driver's active progression.
+const activeAt = (driver: WeeklyProgression['series'][number], at: number) =>
+  driver.classifiedFinal && at === checkpoints.length - 1 ? null : driver.positions[at];
+---
+<figure class="weekly-progress" data-weekly-chart>
+  <figcaption id={`${id}-chart-caption`}>
+    <strong>{chart.title}</strong>
+    <small>{chart.caption}</small>
+  </figcaption>
+  <label class="weekly-progress__controls" data-chart-controls hidden>
+    Chart view
+    <select aria-label="Chart view">
+      <option value="all">All drivers</option>
+      {hasFeatured && <option value="featured">Featured drivers</option>}
+      {series.map(driver => <option value={`driver:${driver.id}`}>{driver.name}</option>)}
+    </select>
+  </label>
+  <svg class="weekly-progress__plot" viewBox={`0 0 444 ${bottom + 45}`} role="img" aria-labelledby={`${id}-chart-caption`}>
+    {chart.showPodium && <rect class="weekly-progress__podium" x={left} y={top - 13} width={right - left} height={rowHeight * 2 + 26} />}
+    {positions.map(position => <g>
+      <line class="weekly-progress__rule" x1={left} x2={right} y1={y(position)} y2={y(position)} />
+      <text class="weekly-progress__axis" x={left - 8} y={y(position) + 4} text-anchor="end">P{position}</text>
+    </g>)}
+    {checkpoints.map((checkpoint, index) => <g>
+      <line class="weekly-progress__rule" x1={x(index)} x2={x(index)} y1={top} y2={bottom} />
+      <text class="weekly-progress__axis" x={x(index)} y={bottom + 27} text-anchor="middle">{checkpoint.label}</text>
+    </g>)}
+    {[...series.filter(driver => !driver.featured), ...series.filter(driver => driver.featured)].map(driver =>
+      <g data-chart-series={driver.id} data-featured={driver.featured ? 'true' : undefined} style={`--driver-color:${driver.color}`}>
+        {checkpoints.slice(1).map((_, index) => {
+          const from = activeAt(driver, index);
+          const to = activeAt(driver, index + 1);
+          if (from == null || to == null) return;
+          return <line data-chart-line x1={x(index)} y1={y(from)} x2={x(index + 1)} y2={y(to)} />;
+        })}
+        {checkpoints.map((checkpoint, index) => {
+          const position = driver.positions[index];
+          if (position == null) return;
+          const classified = driver.classifiedFinal && index === checkpoints.length - 1;
+          const description = `${driver.name} · ${checkpoint.label} P${position}${classified ? ' · classified after retirement' : ''}`;
+          return classified
+            ? <rect data-chart-marker data-checkpoint={checkpoint.id} data-classified="true" x={x(index) - 4.5} y={y(position) - 4.5} width="9" height="9" transform={`rotate(45 ${x(index)} ${y(position)})`}><title>{description}</title></rect>
+            : <circle data-chart-marker data-checkpoint={checkpoint.id} cx={x(index)} cy={y(position)} r={driver.featured ? 4.5 : 3.7}><title>{description}</title></circle>;
+        })}
+      </g>
+    )}
+  </svg>
+  <ul class="weekly-progress__legend" aria-label="Drivers and recorded positions">
+    {series.map(driver =>
+      <li data-chart-key={driver.id} data-featured={driver.featured ? 'true' : undefined} style={`--driver-color:${driver.color}`}>
+        <strong>{driver.name}</strong>
+        <span>{driver.note ?? driver.positions.map(position => position == null ? '—' : `P${position}`).join(' → ')}</span>
+      </li>
+    )}
+  </ul>
+</figure>
+
+<script>
+  for (const chart of document.querySelectorAll('[data-weekly-chart]')) {
+    const controls = chart.querySelector<HTMLElement>('[data-chart-controls]');
+    const select = controls?.querySelector('select');
+    if (!controls || !select) continue;
+    controls.hidden = false;
+    const update = () => {
+      const view = select.value;
+      for (const driver of chart.querySelectorAll<HTMLElement | SVGElement>('[data-chart-series], [data-chart-key]')) {
+        const id = driver.dataset.chartSeries ?? driver.dataset.chartKey;
+        const visible = view === 'all' || (view === 'featured' && driver.dataset.featured === 'true') || view === `driver:${id}`;
+        driver.toggleAttribute('hidden', !visible);
+      }
+    };
+    select.addEventListener('change', update);
+    update();
+  }
+</script>

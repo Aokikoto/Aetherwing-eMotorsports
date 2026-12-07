@@ -1,0 +1,25 @@
+---
+import type { WeeklyComparison } from '../../lib/weekly';
+
+interface Props { comparison: WeeklyComparison; }
+const { comparison } = Astro.props;
+const max = Math.max(1, ...comparison.rows.flatMap(row => [row.previous, row.current]));
+---
+<figure class="weekly-comparison">
+  <figcaption><strong>{comparison.title}</strong><small>{comparison.caption}</small></figcaption>
+  <ul>
+    {comparison.rows.map(row => <li>
+      <strong>{row.name}</strong>
+      <div class="weekly-comparison__bar">
+        <span>Previous</span>
+        <meter min="0" max={max} value={row.previous} aria-label={`${row.name} previous points`}>{row.previous}</meter>
+        <b>{row.previous}</b>
+      </div>
+      <div class="weekly-comparison__bar weekly-comparison__bar--current">
+        <span>Current</span>
+        <meter min="0" max={max} value={row.current} aria-label={`${row.name} current points`}>{row.current}</meter>
+        <b>{row.current}</b>
+      </div>
+    </li>)}
+  </ul>
+</figure>

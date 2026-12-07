@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { access, mkdir, mkdtemp, readFile, rm } from 'node:fs/promises';
+import { access, mkdir, mkdtemp, readdir, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -11,13 +11,19 @@ const modules = process.env.ADMIN_BROWSER_TEST_MODULES || '/opt/codex/runtimes/c
 const { chromium } = await import(pathToFileURL(path.join(modules, 'playwright-core/index.mjs')));
 const { dev } = await import('astro');
 const root = new URL('../', import.meta.url);
-const issue = JSON.parse(await readFile(new URL('src/data/weekly/2026-001.json', root), 'utf8'));
+const editionsDirectory = new URL('src/data/weekly/', root);
+const issue = JSON.parse(await readFile(new URL('2026-001.json', editionsDirectory), 'utf8'));
 const archivePath = '/news/weekly/';
 const logoPath = '/images/weekly/aetherwing-weekly-logo.png';
 const hasLogo = await access(new URL(`public${logoPath}`, root)).then(() => true, () => false);
 const issuePath = `${archivePath}${issue.slug}/`;
 const easternDate = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 const isPublic = issue.status === 'published' && issue.date <= easternDate;
+const editionFiles = (await readdir(editionsDirectory)).filter(name => name.endsWith('.json'));
+const editions = await Promise.all(editionFiles.map(async name => JSON.parse(await readFile(new URL(name, editionsDirectory), 'utf8'))));
+const latest = editions.filter(edition => edition.status === 'published' && edition.date <= easternDate)
+  .sort((a, b) => b.date.localeCompare(a.date) || b.slug.localeCompare(a.slug))[0];
+const featuredPath = latest ? `${archivePath}${latest.slug}/` : archivePath;
 
 async function checkProduction(dist) {
   const issueOutput = path.join(dist, issuePath, 'index.html');
@@ -25,7 +31,7 @@ async function checkProduction(dist) {
   assert.match(archive, /Aetherwing Weekly/i);
   for (const page of ['index.html', 'news/index.html']) {
     const html = await readFile(path.join(dist, page), 'utf8');
-    assert.ok(html.includes(`href="${archivePath}"`) || (isPublic && html.includes(`href="${issuePath}"`)), `${page} references the publication`);
+    assert.ok(html.includes(`href="${featuredPath}"`), `${page} links to the newest edition or unpublished archive`);
     if (!isPublic) assert.ok(!html.includes(issue.headline), `${page} does not reveal the unpublished headline`);
   }
 
@@ -98,12 +104,11 @@ try {
     const response = await page.goto(origin + pathname, { waitUntil: 'domcontentloaded' });
     assert.equal(response?.status(), 200, pathname);
     if (pathname !== archivePath) {
-      const publicationLinks = page.locator(`main a[href="${archivePath}"], main a[href="${issuePath}"]`);
-      assert.ok(await publicationLinks.count(), `${pathname} references Aetherwing Weekly`);
+      await page.locator(`main a[href="${featuredPath}"]`).first().waitFor();
     }
     if (!isPublic) {
       assert.equal(await page.locator(`a[href="${issuePath}"]`).count(), 0, `${pathname} keeps the draft out of listings`);
-    } else {
+    } else if (pathname === archivePath) {
       await page.locator(`main a[href="${issuePath}"]`).first().waitFor();
     }
   }

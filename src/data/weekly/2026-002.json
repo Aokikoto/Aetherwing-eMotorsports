@@ -70,11 +70,11 @@
       "paragraphs": [
         "Aetherwing eMotorsports and Dakota Sullivan Racing secured a second consecutive pair of top-five Super Late Models finishes. Dale qualified on pole for Dakota Sullivan Racing despite arriving with virtually no practice.",
         "Hailey Bell qualified fifth in her first competitive Super Late Models start in a Dodge and climbed to second by halfway. Dale was third at the break, putting both teams inside the top three.",
-        "Bell battled Payson for much of the second half and finished fourth, directly behind him. Dale came home fifth. Both drivers described the race as enjoyable after a frustrating previous weekend."
+        "JJ won ahead of Dune and Payson. Bell battled Payson for much of the second half and finished fourth, directly behind him. Dale came home fifth. Both drivers described the race as enjoyable after a frustrating previous weekend."
       ],
       "tables": [
         {
-          "title": "North Country Classic · Featured results",
+          "title": "North Country Classic · Full field results",
           "columns": [
             "Driver",
             "Team",
@@ -84,6 +84,30 @@
             "Finish"
           ],
           "rows": [
+            [
+              "JJ",
+              "—",
+              "—",
+              "P3",
+              "P1",
+              "P1"
+            ],
+            [
+              "Dune",
+              "—",
+              "—",
+              "P2",
+              "P4",
+              "P2"
+            ],
+            [
+              "Payson",
+              "—",
+              "—",
+              "P4",
+              "P5",
+              "P3"
+            ],
             [
               "Hailey Bell",
               "AEM",
@@ -101,12 +125,12 @@
               "P5"
             ]
           ],
-          "caption": "Recorded results for Aetherwing eMotorsports and Dakota Sullivan Racing."
+          "caption": "Dale took pole with a 31.031-second lap. Team and manufacturer are listed where supplied."
         }
       ],
       "progression": {
         "title": "North Country Classic progression",
-        "caption": "Recorded qualifying, halfway and final results for the two featured drivers. Lines do not represent continuous running positions.",
+        "caption": "Recorded qualifying, halfway and final results for all five drivers. Lines do not represent continuous running positions.",
         "checkpoints": [
           {
             "id": "qualifying",
@@ -123,6 +147,36 @@
         ],
         "maxPosition": 5,
         "series": [
+          {
+            "id": "jj",
+            "name": "JJ",
+            "color": "#8b2e63",
+            "positions": [
+              3,
+              1,
+              1
+            ]
+          },
+          {
+            "id": "dune",
+            "name": "Dune",
+            "color": "#3d566a",
+            "positions": [
+              2,
+              4,
+              2
+            ]
+          },
+          {
+            "id": "payson",
+            "name": "Payson",
+            "color": "#16734d",
+            "positions": [
+              4,
+              5,
+              3
+            ]
+          },
           {
             "id": "hailey-bell",
             "name": "Hailey Bell",
@@ -301,7 +355,7 @@
             ],
             [
               "9",
-              "JJ (JamesRacer22)",
+              "JJ",
               "3",
               "3",
               "3",
@@ -430,7 +484,7 @@
           },
           {
             "id": "jj",
-            "name": "JJ (JamesRacer22)",
+            "name": "JJ",
             "color": "#8b2e63",
             "positions": [
               3,
@@ -449,7 +503,7 @@
       "headline": "Monza race control and notable incidents",
       "deck": "Monza Speed Festival 350",
       "paragraphs": [
-        "Following post-race disciplinary action, JJ (JamesRacer22) was moved from fourth to ninth in the revised classification. Hailey Bell, Payson and William Whittemore each received a reported 1/3 penalty for reckless driving.",
+        "Following post-race disciplinary action, JJ was moved from fourth to ninth in the revised classification. Hailey Bell, Payson and William Whittemore each received a reported 1/3 penalty for reckless driving.",
         "Frog’s race ended on Lap 19 when his car rolled beyond the retaining wall through Turns 3 and 4. He was classified eighth.",
         "Bell ran out of fuel just past pit entry with four laps left in Stage 2. She respawned and later recovered to finish third overall.",
         "Whittemore acknowledged his closing-stage mistake involving Payson’s No. 05 and said he could have given him more racing room."
@@ -479,7 +533,7 @@
               "Reckless driving"
             ],
             [
-              "JJ (JamesRacer22)",
+              "JJ",
               "4/3",
               "Reckless driving, pit road misconduct and disputes during and after the race"
             ]

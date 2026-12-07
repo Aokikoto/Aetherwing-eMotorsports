@@ -28,7 +28,7 @@ const monzaClassification = [
   ['3', 'Hailey Bell', '7', '4', '6', '3'], ['4', 'Payson', '8', '7', '5', '4'],
   ['5', 'Dale', '4', '8', '7', '5'], ['6', 'William Whittemore', '5', '5', '4', '6'],
   ['7', 'Rocky', '6', '6', '2', '7'], ['8', 'Frog', '—', '9', 'DNF', '8'],
-  ['9', 'JJ (JamesRacer22)', '3', '3', '3', '9']
+  ['9', 'JJ', '3', '3', '3', '9']
 ];
 const cupStandings = [
   ['lancejuly28', '491'], ['JJElliott2004', '254'], ['UN88475544', '345'], ['IIKyle5Larson', '313'],
@@ -93,10 +93,15 @@ try {
   const positional = value => value.replace(/^P(?=\d)/i, '');
   const fullMonza = rows.find(table => table.length === 9 && table.some(row => row.includes('Frog')));
   assert.deepEqual(fullMonza?.map(row => row.map((value, index) => index === 1 ? value : positional(value))), monzaClassification);
-  const greenBay = rows.find(table => table.length === 2 && table.some(row => row.includes('Dodge')));
+  const greenBay = rows.find(table => table.length === 5 && table.some(row => row.includes('Dodge')));
   assert.deepEqual(greenBay?.map(row => row.map(positional)), [
-    ['Hailey Bell', 'AEM', 'Dodge', '5', '2', '4'], ['Dale', 'DSR', 'Chevrolet', '1', '3', '5']
+    ['JJ', '—', '—', '3', '1', '1'],
+    ['Dune', '—', '—', '2', '4', '2'],
+    ['Payson', '—', '—', '4', '5', '3'],
+    ['Hailey Bell', 'AEM', 'Dodge', '5', '2', '4'],
+    ['Dale', 'DSR', 'Chevrolet', '1', '3', '5'],
   ]);
+  assert.doesNotMatch(await paper.innerText(), /JamesRacer22/i, 'Race reporting uses JJ’s requested display name');
   const withPositions = table => table.map((row, index) => [String(index + 1), ...row]);
   for (const [label, standings] of [['Cup', cupStandings], ['Open', openStandings]]) {
     const table = rows.find(entries => entries.length === standings.length && entries[0].includes(standings[0][0]));
@@ -129,9 +134,18 @@ try {
 
   const charts = paper.locator('[data-weekly-chart]');
   const greenBayChart = paper.locator('#green-bay [data-weekly-chart]');
-  assert.equal(await greenBayChart.locator('[data-chart-series]').count(), 2);
-  assert.equal(await greenBayChart.locator('[data-chart-marker]').count(), 6);
-  assert.equal(await greenBayChart.locator('[data-chart-line]').count(), 4);
+  assert.equal(await greenBayChart.locator('[data-chart-series]').count(), 5);
+  assert.equal(await greenBayChart.locator('[data-chart-marker]').count(), 15);
+  assert.equal(await greenBayChart.locator('[data-chart-line]').count(), 10);
+  const greenBayLegend = await greenBayChart.locator('.weekly-progress__legend li').evaluateAll(items =>
+    items.map(item => Array.from(item.children, child => child.textContent.trim()))
+  );
+  assert.deepEqual(greenBayLegend, greenBay.map(([name, , , qualifying, halfway, finish]) =>
+    [name, `${qualifying} → ${halfway} → ${finish}`]
+  ), 'Green Bay chart matches every driver’s three positions');
+  const greenBayView = greenBayChart.getByLabel('Chart view', { exact: true });
+  await greenBayView.selectOption('featured');
+  assert.equal(await greenBayChart.locator('[data-chart-series]:visible').count(), 2, 'Green Bay featured view shows Bell and Dale');
   const pole = Number(await greenBayChart.locator('text').filter({ hasText: /^P1$/ }).getAttribute('y'));
   const fifth = Number(await greenBayChart.locator('text').filter({ hasText: /^P5$/ }).getAttribute('y'));
   assert.ok(pole < fifth, 'P1 appears above P5');
@@ -161,6 +175,7 @@ try {
   await page.emulateMedia({ media: 'print' });
   assert.ok(!await view.isVisible(), 'Print hides interactive chart controls');
   assert.equal(await visibleSeries(), 9, 'Print includes the full progression even after filtering');
+  assert.equal(await greenBayChart.locator('[data-chart-series]:visible').count(), 5, 'Print includes the full Green Bay field');
   const pdf = await page.pdf({ preferCSSPageSize: true, printBackground: true });
   assert.ok((pdf.toString('latin1').match(/\/Type\s*\/Page\b/g) || []).length > 1, 'Issue prints as multiple pages');
   const extraction = spawnSync('pdftotext', ['-layout', '-', '-'], { input: pdf, encoding: 'utf8' });

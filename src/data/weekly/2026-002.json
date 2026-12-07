@@ -109,7 +109,7 @@
               "P3"
             ],
             [
-              "Hailey Bell",
+              "Hailey",
               "AEM",
               "Dodge",
               "P5",
@@ -179,7 +179,7 @@
           },
           {
             "id": "hailey-bell",
-            "name": "Hailey Bell",
+            "name": "Hailey",
             "color": "#4A6FFF",
             "positions": [
               5,
@@ -307,7 +307,7 @@
             ],
             [
               "3",
-              "Hailey Bell",
+              "Hailey",
               "7",
               "4",
               "6",
@@ -331,7 +331,7 @@
             ],
             [
               "6",
-              "William Whittemore",
+              "Will",
               "5",
               "5",
               "4",
@@ -413,7 +413,7 @@
           },
           {
             "id": "hailey-bell",
-            "name": "Hailey Bell",
+            "name": "Hailey",
             "color": "#4A6FFF",
             "positions": [
               7,
@@ -448,7 +448,7 @@
           },
           {
             "id": "william-whittemore",
-            "name": "William Whittemore",
+            "name": "Will",
             "color": "#16734d",
             "positions": [
               5,

@@ -111,9 +111,14 @@ try {
   const highlighted = await standings.locator('tr.weekly-table__source-highlight th').allTextContents();
   assert.deepEqual(highlighted.map(positional), ['12', '14', '15', '19', '20'], 'Cup marks are retained in source order');
   assert.equal(await standings.locator('td.weekly-standing-suspended').textContent(), 'Suspended');
-  assert.equal(await standings.locator('meter[aria-label="William Whittemore previous points"]').getAttribute('value'), '45');
-  assert.equal(await standings.locator('meter[aria-label="William Whittemore current points"]').getAttribute('value'), '84');
+  assert.equal(await standings.locator('meter[aria-label="Will previous points"]').getAttribute('value'), '45');
+  assert.equal(await standings.locator('meter[aria-label="Will current points"]').getAttribute('value'), '84');
   const weekend = await paper.locator('#weekend').innerText();
+  const issueText = await paper.innerText();
+  for (const fullName of ['Hailey Bell', 'William Whittemore']) {
+    assert.ok(weekend.includes(fullName), `${fullName} is introduced in the opening story`);
+    assert.equal(issueText.split(fullName).length - 1, 1, `${fullName} appears once in the edition`);
+  }
   assert.match(weekend, /Average finish\s*4\.6/i);
   assert.match(weekend, /Championship points gained\s*\+211/i);
   assert.match(await paper.locator('#supporters blockquote').innerText(), /We appreciate you all for all of the support\.\s*I hope y’all are excited after this week,\s*the fun is just beginning\./);
@@ -145,7 +150,7 @@ try {
   ), 'Green Bay chart matches every driver’s three positions');
   const greenBayView = greenBayChart.getByLabel('Chart view', { exact: true });
   await greenBayView.selectOption('featured');
-  assert.equal(await greenBayChart.locator('[data-chart-series]:visible').count(), 2, 'Green Bay featured view shows Bell and Dale');
+  assert.equal(await greenBayChart.locator('[data-chart-series]:visible').count(), 2, 'Green Bay featured view shows Hailey and Dale');
   const pole = Number(await greenBayChart.locator('text').filter({ hasText: /^P1$/ }).getAttribute('y'));
   const fifth = Number(await greenBayChart.locator('text').filter({ hasText: /^P5$/ }).getAttribute('y'));
   assert.ok(pole < fifth, 'P1 appears above P5');

@@ -4,7 +4,7 @@ The public archive is `/news/weekly/`. Each released edition has its own permane
 
 ## Prepare and review an issue
 
-Regular editions are dated Monday in Eastern Time.
+Regular editions are dated Monday in Eastern Time. Introduce Aetherwing drivers by full name in the opening story, then use their preferred short names in the rest of the edition.
 
 - Add a JSON file to `src/data/weekly/` using `2026-001.json` as a reference. Give the issue a unique slug, volume, issue number, proposed publication date, and a `draft` status. Use the section types needed for that issue.
 - Use approved direct quotations and record the speaker’s name and affiliation. Report unapproved driver comments in indirect speech. Check race results, standings, sponsor names, and event details against the sources before changing the status.

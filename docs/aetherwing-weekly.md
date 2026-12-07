@@ -48,13 +48,13 @@ Read the full edition at https://aetherwing.net/news/weekly/2026-001/
 
 We appreciate everyone’s support and we promise you all that the **REAL fun is about to begin.**
 
-## Issue 002 review
+## Issue 002 release
 
-Review the draft at `/news/weekly/2026-002/` in Astro development mode. The production build omits the draft and continues featuring Issue 001. The archive, homepage, and adjacent-edition links will update when the approved issue is published and the site is rebuilt.
+Issue 002 is dated December 7, 2026 and is available at `/news/weekly/2026-002/` in the published build. The archive and homepage feature it, and Issue 001 links forward to it.
 
 - The December 13 events and venues are confirmed for this issue. The standing Sunday start times are 5:00 PM ET for Late Models and 7:00 PM ET for Cup.
-- Supply the Monza screenshot or an accurate Intel Cup and GHOST Energy WARHEADS Dodge render for any photo placements. The draft uses a text cover.
-- The draft includes the proposed owner statement for review. When its wording is approved, move it from `draftQuotes` to `quotes`. Keep the existing reported driver commentary until each driver approves any proposed direct quotation.
+- Supply the Monza screenshot or an accurate Intel Cup and GHOST Energy WARHEADS Dodge render for any photo placements. The issue uses a text cover.
+- The owner’s statement uses the approved review wording. Driver feedback appears as attributed reporting. Seek individual driver approval before adding edited statements as direct quotations.
 - Confirm Bell’s exact Monza stage-point total before adding it. Whittemore’s total is identified as driver-reported.
 
 ### Issue 002 announcement draft

@@ -48,6 +48,7 @@ const standingsLegends = {
   ],
 };
 const pullQuote = quotes?.find(quote => quote.pull)?.pull;
+const hasInterviews = section.commentary?.some(driver => driver.quote);
 ---
 <section class={`weekly-section weekly-section--${section.kind}`} id={section.id} aria-labelledby={`${section.id}-title`}>
   <header class:list={['weekly-section__header', {'weekly-section__header--logo': section.logo}]}>
@@ -109,17 +110,25 @@ const pullQuote = quotes?.find(quote => quote.pull)?.pull;
   {section.cutoff && <WeeklyCutoff chart={section.cutoff} />}
   {section.breakdowns?.map(chart => <WeeklyBreakdown chart={chart} />)}
   {proposedStatement && <p class="weekly-note">Proposed owner statement for approval</p>}
+  {quotes?.length && section.interviewQuestion && <p class="weekly-interview-question">{section.interviewQuestion}</p>}
   {pullQuote && <p class="weekly-pull" aria-hidden="true">“{pullQuote}”</p>}
   {quotes?.map(quote => <WeeklyQuote quote={quote} editorial={section.kind === 'editorial'} />)}
   {section.commentary && section.commentary.length > 0 && <div class="weekly-commentary">
-    <h3>From the cockpit</h3>
-    <div class="weekly-commentary__columns">
+    <h3>{section.interviewQuestion ? 'Driver interviews' : 'From the cockpit'}</h3>
+    {section.interviewQuestion && <p class="weekly-interview-question">{section.interviewQuestion}</p>}
+    <div class:list={['weekly-commentary__columns', { 'weekly-commentary__columns--interviews': hasInterviews }]}>
       {section.commentary.map(driver => <div>
-        <h4>{driver.name}</h4><p class="weekly-byline">{driver.role}{driver.sponsor && <> · {driver.sponsor}</>}</p>
-        {driver.paragraphs.map(paragraph => <p>{paragraph}</p>)}
+        {driver.quote
+          ? <WeeklyQuote quote={{ ...driver.quote, name: driver.name, role: driver.sponsor ? `${driver.role} · ${driver.sponsor}` : driver.role }} />
+          : <><h4>{driver.name}</h4><p class="weekly-byline">{driver.role}{driver.sponsor && <> · {driver.sponsor}</>}</p></>}
+        {driver.paragraphs?.map(paragraph => <p>{paragraph}</p>)}
       </div>)}
     </div>
   </div>}
+  {section.attribution && <footer class="weekly-section__attribution">
+    <strong>{section.attribution.name}</strong>
+    <span>{section.attribution.role}</span>
+  </footer>}
   {section.partners && section.partners.length > 0 && <ul class="weekly-partners">
     {section.partners.map(partner => <li>
       {partner.image && <WeeklyPhoto photo={partner.image} />}

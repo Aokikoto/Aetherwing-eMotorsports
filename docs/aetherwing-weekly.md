@@ -83,7 +83,7 @@ Use after confirming that the published URL and its link preview work.
 Issue 003 is dated December 14, 2026 and uses `/news/weekly/2026-003/`.
 
 - The December 20 race preview marks the fixtures as subject to confirmation. Its start times follow the standing Sunday schedule of 5:00 PM ET for Late Models and 7:00 PM ET for Cup.
-- The edition uses attributed reporting for the driver and owner feedback and closes with a message from the publication.
+- The edition includes the original driver and owner responses, with minor punctuation and spelling edits. Will’s Greece response uses an ellipsis where the team corrected the source statement. The closing message is signed editorial copy.
 - The cover and Paint Booth use the supplied HEATWAVE No. 33 render. Firework’s spotlight uses the supplied Dollar Tree and Ziploc No. 43 render. The other liveries appear by sponsor name.
 
 ### Issue 003 Discord announcement draft

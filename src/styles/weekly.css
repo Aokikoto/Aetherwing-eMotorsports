@@ -341,6 +341,7 @@
   .weekly-section__body--results .weekly-stats + .weekly-scoreboards { margin-top: 1rem; }
 }
 @media screen and (min-width: 850px) {
+  .weekly-commentary__columns--interviews:has(> div:nth-child(3):last-child) { grid-template-rows: max-content 1fr; }
   .weekly-commentary__columns--interviews:has(> div:nth-child(3):last-child) > div:first-child { grid-row: span 2; }
   .weekly-edition {
     display: grid;

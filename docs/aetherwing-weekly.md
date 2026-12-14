@@ -77,3 +77,43 @@ Use after confirming that the published URL and its link preview work.
 > Read the race reports, driver perspectives, progression graphics, owner’s editorial, paint schemes, and championship standings at https://aetherwing.net/news/weekly/2026-002/
 >
 > We appreciate you all for all of the support. I hope y’all are excited after this week, **the fun is just beginning.**
+
+## Issue 003 review
+
+Review Issue 003 in Astro development mode at `/news/weekly/2026-003/`. Its release date is December 14, 2026. Keep its status as `draft` until final editorial approval. The public homepage and archive will continue to feature Issue 002 until then.
+
+- Verify the December 20 event details before release. The preview lists 5:00 PM ET for Late Models and 7:00 PM ET for Cup, following the standing Sunday schedule. The repository calendar has different fixtures.
+- The edition uses attributed reporting for the driver and owner feedback. Approve the unsigned closing message before adding the owner’s attribution.
+- The cover and Paint Booth use the supplied HEATWAVE No. 33 render. Firework’s spotlight uses the supplied Dollar Tree and Ziploc No. 43 render. The other liveries appear by sponsor name.
+
+### Issue 003 Discord announcement draft
+
+Post in the dedicated Weekly channel after confirming the public URL and its preview.
+
+> # 📰 AETHERWING WEEKLY — ISSUE 003
+>
+> ## THE ROAD AHEAD
+>
+> The third edition of Aetherwing Weekly is here!
+>
+> This week, Aetherwing eMotorsports and Dakota Sullivan Racing celebrate a double-podium weekend, welcome a new driver and turn their attention toward the upcoming championship battles.
+>
+> **In this edition:** Eldora and Greece race coverage, podiums for Will and Dale, 227 combined championship points, driver reflections, updated standings, Chase and Season 7 outlook, Firework’s No. 43 debut, Will’s HEATWAVE Christmas Special, and the Late Models finale preview.
+>
+> With three Cup Series regular-season races remaining, the road to the Chase continues. Thank you for supporting Aetherwing eMotorsports!
+>
+> 📰 **Read Issue 003:** https://aetherwing.net/news/weekly/2026-003/
+>
+> *The official digital newspaper of Aetherwing eMotorsports.*
+
+### Issue 003 social sharing copy
+
+> **THE ROAD AHEAD** 📰
+>
+> Two podiums. Four top-five finishes. 227 combined points. One new driver.
+>
+> Issue 003 of Aetherwing Weekly explores the weekend at Eldora and Greece, the upcoming championship battles and what the future may hold for our drivers.
+>
+> Read the latest edition: https://aetherwing.net/news/weekly/2026-003/
+>
+> #Aetherwing #AetherwingWeekly #eMotorsports

@@ -26,7 +26,7 @@ const coverage = edition.coverage && formatWeeklyCoverage(edition.coverage.start
 const sectionLabel = (section: (typeof edition.sections)[number]) => section.kind === 'race' ? section.headline : section.label;
 const canonical = new URL(getWeeklyEditionUrl(edition.slug), Astro.site);
 ---
-<WeeklyPaper title={edition.headline} description={edition.summary} draft={draft}>
+<WeeklyPaper title={edition.headline} description={edition.summary} seoTitle={edition.seoTitle} author={edition.author} draft={draft}>
   <div class="weekly-reader__frame" data-weekly-issue>
     <main id="weekly-paper" class="weekly-paper">
       <div class="weekly-toolbar">
@@ -46,6 +46,7 @@ const canonical = new URL(getWeeklyEditionUrl(edition.slug), Astro.site);
             <p class="weekly-kicker">Front page</p>
             <h1>{edition.headline}</h1>
             <p class="weekly-front__deck">{edition.subheadline}</p>
+            {edition.author && <p class="weekly-front__byline">By {edition.author}</p>}
           </div>
           {edition.cover && <WeeklyPhoto photo={edition.cover} cover />}
           <nav class="weekly-contents" aria-label="In this edition">

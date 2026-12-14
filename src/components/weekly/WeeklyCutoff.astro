@@ -1,0 +1,93 @@
+---
+import type { WeeklyCutoff } from '../../lib/weekly';
+
+interface Props { chart: WeeklyCutoff; }
+const { chart } = Astro.props;
+const rows = chart.rows.map(row => ({ ...row, margin: row.points - chart.cutoff }));
+const scale = Math.max(1, ...rows.map(row => Math.abs(row.margin)));
+---
+<figure class="weekly-cutoff" data-weekly-cutoff>
+  <figcaption>
+    <strong>{chart.title}</strong>
+    <small>Chase cutoff · {chart.cutoff} points</small>
+    <small>{chart.caption}</small>
+  </figcaption>
+  <div class="weekly-cutoff__axis" aria-hidden="true">
+    <span>Below cutoff</span><span>Above cutoff</span>
+  </div>
+  <ul>
+    {rows.map(row => <li>
+      <div class="weekly-cutoff__heading">
+        <strong>{row.name}</strong>
+        <span>P{row.position} · {row.points} points</span>
+        <b>{row.margin > 0 ? `+${row.margin} above cutoff` : row.margin < 0 ? `${row.margin} below cutoff` : 'At cutoff'}</b>
+      </div>
+      <div class="weekly-cutoff__track" aria-hidden="true">
+        <span class:list={['weekly-cutoff__bar', { 'weekly-cutoff__bar--below': row.margin < 0 }]}
+          style={{ width: `${50 * Math.abs(row.margin) / scale}%` }}></span>
+      </div>
+    </li>)}
+  </ul>
+</figure>
+
+<style>
+  .weekly-cutoff {
+    margin: 1.2rem 0 1.6rem;
+    padding: .7rem 0 0;
+    border-top: 1px solid var(--rule);
+    font: .86rem/1.35 var(--weekly-body);
+    font-variant-numeric: tabular-nums;
+  }
+
+  figcaption strong { font: 700 1.2rem/1.2 var(--weekly-display); }
+  figcaption small { display: block; margin-top: .25rem; color: var(--muted); }
+
+  ul {
+    display: grid;
+    gap: .65rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li { break-inside: avoid; }
+  .weekly-cutoff__axis {
+    display: flex;
+    justify-content: space-between;
+    gap: .5rem;
+    margin: .75rem 0 .35rem;
+    color: var(--muted);
+  }
+
+  .weekly-cutoff__heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .12rem .5rem;
+    padding-bottom: .18rem;
+  }
+
+  .weekly-cutoff__heading span { color: var(--muted); }
+  .weekly-cutoff__heading b { margin-inline-start: auto; }
+
+  .weekly-cutoff__track {
+    position: relative;
+    height: .7rem;
+    background: color-mix(in srgb, var(--paper), var(--rule) 30%);
+  }
+
+  .weekly-cutoff__track::after {
+    position: absolute;
+    inset: 0 auto 0 50%;
+    width: 1px;
+    background: var(--ink);
+    content: '';
+  }
+
+  .weekly-cutoff__bar { position: absolute; inset: 0 auto 0 50%; background: #2c614c; }
+  .weekly-cutoff__bar--below { inset-inline: auto 50%; background: var(--accent); }
+
+  @media print {
+    .weekly-cutoff { break-inside: avoid; print-color-adjust: exact; }
+  }
+</style>

@@ -78,12 +78,12 @@ Use after confirming that the published URL and its link preview work.
 >
 > We appreciate you all for all of the support. I hope y’all are excited after this week, **the fun is just beginning.**
 
-## Issue 003 review
+## Issue 003 release
 
-Review Issue 003 in Astro development mode at `/news/weekly/2026-003/`. Its release date is December 14, 2026. Keep its status as `draft` until final editorial approval. The public homepage and archive will continue to feature Issue 002 until then.
+Issue 003 is dated December 14, 2026 and uses `/news/weekly/2026-003/`.
 
-- Verify the December 20 event details before release. The preview lists 5:00 PM ET for Late Models and 7:00 PM ET for Cup, following the standing Sunday schedule. The repository calendar has different fixtures.
-- The edition uses attributed reporting for the driver and owner feedback. Approve the unsigned closing message before adding the owner’s attribution.
+- The December 20 race preview marks the fixtures as subject to confirmation. Its start times follow the standing Sunday schedule of 5:00 PM ET for Late Models and 7:00 PM ET for Cup.
+- The edition uses attributed reporting for the driver and owner feedback and closes with a message from the publication.
 - The cover and Paint Booth use the supplied HEATWAVE No. 33 render. Firework’s spotlight uses the supplied Dollar Tree and Ziploc No. 43 render. The other liveries appear by sponsor name.
 
 ### Issue 003 Discord announcement draft

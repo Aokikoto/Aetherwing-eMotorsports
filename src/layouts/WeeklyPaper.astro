@@ -6,10 +6,13 @@ import '../styles/weekly.css';
 interface Props {
   title: string;
   description: string;
+  seoTitle?: string;
+  author?: string;
   draft: boolean;
 }
 
-const { title, description, draft } = Astro.props;
+const { title, description, seoTitle, author, draft } = Astro.props;
+const documentTitle = seoTitle ?? `${title} | Aetherwing Weekly`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const socialImage = new URL(weeklyLogoUrl, Astro.site);
 ---
@@ -19,7 +22,8 @@ const socialImage = new URL(weeklyLogoUrl, Astro.site);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f4efe4" />
-    <title>{title} | Aetherwing Weekly</title>
+    <title>{documentTitle}</title>
+    {author && <meta name="author" content={author} />}
     <meta name="description" content={description} />
     <link rel="icon" href="/favicon/favicon.svg" type="image/svg+xml" />
     {draft ? <meta name="robots" content="noindex, nofollow" /> : <>
@@ -27,7 +31,7 @@ const socialImage = new URL(weeklyLogoUrl, Astro.site);
       <meta property="og:type" content="website" />
       <meta property="og:site_name" content="Aetherwing Weekly" />
       <meta property="og:url" content={canonical.href} />
-      <meta property="og:title" content={title} />
+      <meta property="og:title" content={seoTitle ?? title} />
       <meta property="og:description" content={description} />
       <meta property="og:image" content={socialImage.href} />
       <meta property="og:image:type" content="image/png" />
@@ -35,7 +39,7 @@ const socialImage = new URL(weeklyLogoUrl, Astro.site);
       <meta property="og:image:height" content={String(weeklyLogoHeight)} />
       <meta property="og:image:alt" content="Aetherwing Weekly logo" />
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content={`${title} | Aetherwing Weekly`} />
+      <meta name="twitter:title" content={documentTitle} />
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={socialImage.href} />
       <meta name="twitter:image:alt" content="Aetherwing Weekly logo" />

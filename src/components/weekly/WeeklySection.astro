@@ -5,6 +5,8 @@ import WeeklyPhoto from './WeeklyPhoto.astro';
 import WeeklyQuote from './WeeklyQuote.astro';
 import WeeklyChart from './WeeklyChart.astro';
 import WeeklyComparison from './WeeklyComparison.astro';
+import WeeklyBreakdown from './WeeklyBreakdown.astro';
+import WeeklyCutoff from './WeeklyCutoff.astro';
 
 interface Props { section: Section; draft?: boolean; }
 const { section, draft = false } = Astro.props;
@@ -14,7 +16,7 @@ const tables = section.tables ?? [];
 const hasProse = !proposedStatement && Boolean(section.paragraphs?.length);
 const hasStats = Boolean(section.stats?.length);
 function pointsChart(table: WeeklyTable) {
-  if (section.kind !== 'standings' || section.comparisons?.length) return;
+  if (section.kind !== 'standings' || section.comparisons?.length || section.cutoff || table.statusStyle) return;
   const points = table.columns.findIndex(column => /^(?:points|pts\.?)$/i.test(column));
   const driver = table.columns.findIndex(column => column.toLowerCase() === 'driver');
   if (points < 0 || driver < 0) return;
@@ -26,10 +28,25 @@ function pointsChart(table: WeeklyTable) {
   const max = Math.max(...rows.map(row => row.points));
   if (max > 0) return { rows, max };
 }
-function standingStatus(text = '') {
-  if (/^eliminated\b/i.test(text)) return 'weekly-standing-eliminated';
+function standingStatus(text = '', style?: WeeklyTable['statusStyle']) {
+  if (style === 'chase' && /^locked in$/i.test(text)) return 'weekly-standing-locked';
+  if (/^eliminated\b/i.test(text)) return style === 'chase' ? 'weekly-standing-out' : 'weekly-standing-eliminated';
   if (/^suspended\b/i.test(text)) return 'weekly-standing-suspended';
 }
+
+const standingsLegends = {
+  chase: [
+    { label: 'Locked into the Chase', className: 'weekly-standing-locked' },
+    { label: 'Still eligible', className: 'weekly-standing-neutral' },
+    { label: 'Eliminated', className: 'weekly-standing-out' },
+    { label: 'Chase cutoff', className: 'weekly-standing-divider' },
+  ],
+  'late-models': [
+    { label: 'Championship contender', className: 'weekly-standing-neutral' },
+    { label: 'Eliminated', className: 'weekly-standing-eliminated' },
+    { label: 'Suspended', className: 'weekly-standing-suspended' },
+  ],
+};
 const pullQuote = quotes?.find(quote => quote.pull)?.pull;
 ---
 <section class={`weekly-section weekly-section--${section.kind}`} id={section.id} aria-labelledby={`${section.id}-title`}>
@@ -55,12 +72,20 @@ const pullQuote = quotes?.find(quote => quote.pull)?.pull;
           const chart = pointsChart(table);
           return <div class="weekly-scoreboard">
             <div class="weekly-table-wrap" role="region" aria-label={table.title} tabindex="0">
-              <table class="weekly-table">
-                <caption>{table.title}{table.caption && <small>{table.caption}</small>}</caption>
+              <table class:list={['weekly-table', { 'weekly-table--status': table.statusStyle }]}>
+                <caption>
+                  {table.title}{table.caption && <small>{table.caption}</small>}
+                  {table.statusStyle && <ul class="weekly-standing-legend" aria-label="Standings color legend">
+                    {standingsLegends[table.statusStyle].map(({ label, className }) => <li class={className}>{label}</li>)}
+                  </ul>}
+                </caption>
                 <thead><tr>{table.columns.map(column => <th scope="col">{column}</th>)}</tr></thead>
-                <tbody>{table.rows.map((row, index) => <tr class:list={{ 'weekly-table__source-highlight': table.rowHighlights?.includes(index) }}>
+                <tbody>{table.rows.map((row, index) => <tr class:list={{
+                  'weekly-table__source-highlight': table.rowHighlights?.includes(index),
+                  'weekly-table__cutoff': table.dividerAfter === index + 1,
+                }}>
                   <th scope="row">{row[0]}</th>
-                  {row.slice(1).map(cell => <td class={section.kind === 'standings' ? standingStatus(cell) : undefined}>{cell}</td>)}
+                  {row.slice(1).map(cell => <td class={section.kind === 'standings' ? standingStatus(cell, table.statusStyle) : undefined}>{cell}</td>)}
                 </tr>)}</tbody>
               </table>
             </div>
@@ -81,6 +106,8 @@ const pullQuote = quotes?.find(quote => quote.pull)?.pull;
   {section.comparisons && <div class="weekly-comparisons">
     {section.comparisons.map(comparison => <WeeklyComparison comparison={comparison} />)}
   </div>}
+  {section.cutoff && <WeeklyCutoff chart={section.cutoff} />}
+  {section.breakdowns?.map(chart => <WeeklyBreakdown chart={chart} />)}
   {proposedStatement && <p class="weekly-note">Proposed owner statement for approval</p>}
   {pullQuote && <p class="weekly-pull" aria-hidden="true">“{pullQuote}”</p>}
   {quotes?.map(quote => <WeeklyQuote quote={quote} editorial={section.kind === 'editorial'} />)}

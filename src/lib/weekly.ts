@@ -10,6 +10,8 @@ export interface WeeklyTable {
   columns: string[];
   rows: string[][];
   rowHighlights?: number[];
+  statusStyle?: 'chase' | 'late-models';
+  dividerAfter?: number;
   caption?: string;
 }
 
@@ -50,6 +52,20 @@ export interface WeeklyComparison {
   rows: Array<{ name: string; previous: number; current: number }>;
 }
 
+export interface WeeklyBreakdown {
+  title: string;
+  caption: string;
+  components: Array<{ label: string; color: string }>;
+  rows: Array<{ name: string; values: number[] }>;
+}
+
+export interface WeeklyCutoff {
+  title: string;
+  caption: string;
+  cutoff: number;
+  rows: Array<{ name: string; position: number; points: number }>;
+}
+
 export interface WeeklySection {
   id: string;
   label: string;
@@ -65,6 +81,8 @@ export interface WeeklySection {
   draftQuotes?: WeeklyQuote[];
   progression?: WeeklyProgression;
   comparisons?: WeeklyComparison[];
+  breakdowns?: WeeklyBreakdown[];
+  cutoff?: WeeklyCutoff;
   commentary?: Array<{
     name: string;
     role: string;
@@ -101,6 +119,8 @@ export interface WeeklyEdition {
   headline: string;
   subheadline: string;
   summary: string;
+  seoTitle?: string;
+  author?: string;
   cover?: WeeklyPhoto;
   sections: WeeklySection[];
 }

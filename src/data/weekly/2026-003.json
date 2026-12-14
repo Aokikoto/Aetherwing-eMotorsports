@@ -1,0 +1,1346 @@
+{
+  "slug": "2026-003",
+  "volume": "01",
+  "issue": "003",
+  "date": "2026-12-14",
+  "coverage": {
+    "start": "2026-12-07",
+    "end": "2026-12-13"
+  },
+  "status": "draft",
+  "type": "regular",
+  "label": "Regular edition",
+  "headline": "The Road Ahead",
+  "subheadline": "Two podiums, a new driver and a championship pursuit fueled by the desire to improve.",
+  "summary": "Aetherwing eMotorsports and Dakota Sullivan Racing secure two podium finishes at Eldora and Greece, welcome a new driver, and look toward the Chase and Season 7.",
+  "seoTitle": "The Road Ahead | Aetherwing Weekly Issue 003",
+  "author": "Aetherwing eMotorsports Editorial Team",
+  "cover": {
+    "src": "/images/weekly/2026-003/will-no-33-heatwave-christmas.webp",
+    "alt": "Will’s red, white and green No. 33 HEATWAVE Visual Christmas Special",
+    "caption": "Will drove the No. 33 HEATWAVE Visual Christmas Special to third at Greece Speedway.",
+    "credit": "Aetherwing eMotorsports"
+  },
+  "sections": [
+    {
+      "id": "weekend",
+      "label": "Weekend at a glance",
+      "kind": "welcome",
+      "headline": "A double-podium weekend",
+      "paragraphs": [
+        "Aetherwing eMotorsports and its independent partner team, Dakota Sullivan Racing, returned to competition on Sunday, December 13, at Eldora Speedway and Greece Speedway. Together they earned two podiums, four top-five finishes and 227 championship points across Super Late Models and Cup.",
+        "Dale took third in the Heartland Dirt Crown at Eldora, while Will earned a podium of his own in the Olympian 300 at Greece. Hailey Bell finished fifth in both races and expressed frustration with her current competitiveness and the circumstances surrounding her Late Models result.",
+        "The weekend also marked Firework’s arrival in Aetherwing’s No. 43 Cup entry. The Super Late Models finale is next, with three regular-season Cup races remaining. For some drivers, those races are an opportunity to build momentum toward another season. For others, they are a chance to find the improvement and renewed confidence they need to continue."
+      ],
+      "stats": [
+        {
+          "label": "Race entries",
+          "value": 6
+        },
+        {
+          "label": "Drivers represented",
+          "value": 4
+        },
+        {
+          "label": "Podium finishes",
+          "value": 2
+        },
+        {
+          "label": "Top-five finishes",
+          "value": 4
+        },
+        {
+          "label": "DNFs",
+          "value": 1
+        },
+        {
+          "label": "Average classified finish",
+          "value": "5.50"
+        },
+        {
+          "label": "Combined points gained",
+          "value": 227
+        },
+        {
+          "label": "Aetherwing points gained",
+          "value": 152
+        },
+        {
+          "label": "DSR points gained",
+          "value": 75
+        },
+        {
+          "label": "New drivers",
+          "value": 1
+        }
+      ],
+      "note": "Weekend totals include entries from both teams. The average includes Firework’s ninth-place classification after his voluntary retirement. The combined points figure summarizes the weekend across two separate series."
+    },
+    {
+      "id": "eldora",
+      "label": "Super Late Models",
+      "kind": "race",
+      "headline": "Down and dirty at Eldora",
+      "deck": "Heartland Dirt Crown · UARL Bangor Savings Bank Super Late Models · Eldora Speedway · December 13, 2026 · Penultimate race",
+      "logo": {
+        "src": "https://i.ibb.co/Dh00n1L/imageedit-1-6460712268.png",
+        "alt": "UARL Bangor Savings Bank Super Late Models logo"
+      },
+      "paragraphs": [
+        "Dakota Sullivan Racing returned to the podium at Eldora. Dale qualified fourth, held fourth at halfway and advanced to third at the finish. He enjoyed the race despite several rollovers and rated the event eight out of ten.",
+        "Aetherwing’s Hailey qualified fifth and finished fifth at both halfway and the finish. She found an effective line fairly quickly and enjoyed the circuit’s pace, but incidents with other drivers left her frustrated about racecraft and accountability. According to Hailey, another competitor rejoining the racing surface compromised her chance of a stronger finish.",
+        "The result extended Hailey and Dale’s streak to three consecutive Super Late Models races in which both finished in the top five."
+      ],
+      "tables": [
+        {
+          "title": "Heartland Dirt Crown results",
+          "columns": [
+            "Driver",
+            "Team",
+            "Qualifying",
+            "Halfway",
+            "Finish",
+            "Change"
+          ],
+          "rows": [
+            [
+              "Hailey",
+              "AEM",
+              "5",
+              "5",
+              "5",
+              "0"
+            ],
+            [
+              "Dale",
+              "DSR",
+              "4",
+              "4",
+              "3",
+              "+1"
+            ]
+          ]
+        }
+      ],
+      "progression": {
+        "title": "Eldora race progression",
+        "caption": "Qualifying, halfway and finish for the two featured drivers. The axis shows reported positions through fifth. Lines connect checkpoints only.",
+        "checkpoints": [
+          {
+            "id": "qualifying",
+            "label": "Qualifying"
+          },
+          {
+            "id": "halfway",
+            "label": "Halfway"
+          },
+          {
+            "id": "final",
+            "label": "Finish"
+          }
+        ],
+        "maxPosition": 5,
+        "series": [
+          {
+            "id": "hailey",
+            "name": "Hailey",
+            "color": "#4A6FFF",
+            "positions": [
+              5,
+              5,
+              5
+            ],
+            "featured": true
+          },
+          {
+            "id": "dale",
+            "name": "Dale",
+            "color": "#9b5400",
+            "positions": [
+              4,
+              4,
+              3
+            ],
+            "featured": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "eldora-cockpit",
+      "label": "Eldora driver reflections",
+      "kind": "race",
+      "headline": "A quick line and a difficult night",
+      "commentary": [
+        {
+          "name": "Hailey",
+          "role": "Aetherwing eMotorsports · Qualified P5 · Halfway P5 · Finished P5",
+          "sponsor": "GHOST Energy x WARHEADS Sour Berry",
+          "paragraphs": [
+            "Hailey said the circuit had good pace and a line she could find naturally. She reported getting caught up in incidents with all but one of the other drivers and said an unsafe rejoin left her with a last-place finish.",
+            "She wants to judge her results by her own performance and said she can accept losing a good finish through her own mistake. Her frustration was with losing those opportunities repeatedly through other drivers’ mistakes, particularly when the drivers involved did not acknowledge them. She felt her patience with that pattern was wearing thin."
+          ]
+        },
+        {
+          "name": "Dale",
+          "role": "Dakota Sullivan Racing · Qualified P4 · Halfway P4 · Finished P3 · Race rating 8/10",
+          "sponsor": "Goodwrench Service",
+          "paragraphs": [
+            "Dale said there was good racing at Eldora. He twice misjudged his clearance across Hailey’s front bumper and flipped his own car. He joked that the rollovers had him looking more like a skateboarder for a while, and said he had fun despite them.",
+            "Dale’s clearance incidents did not compromise Hailey’s race. A different driver was involved in the rejoin she identified as costing her a better finish."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "late-models-trend",
+      "label": "Three-week performance",
+      "kind": "race",
+      "headline": "Three starts, three top fives apiece",
+      "paragraphs": [
+        "Across the first three Weekly editions at Charlotte, Green Bay and Eldora, Hailey and Dale each finished in the Super Late Models top five three times. Both averaged a classified finish of 4.33."
+      ],
+      "tables": [
+        {
+          "title": "Three-week Late Models performance tracker",
+          "columns": [
+            "Driver",
+            "Charlotte",
+            "Green Bay",
+            "Eldora",
+            "Average"
+          ],
+          "rows": [
+            [
+              "Hailey",
+              "4",
+              "4",
+              "5",
+              "4.33"
+            ],
+            [
+              "Dale",
+              "5",
+              "5",
+              "3",
+              "4.33"
+            ]
+          ]
+        }
+      ],
+      "progression": {
+        "title": "Three-week Late Models performance",
+        "caption": "Recorded finishing positions across Charlotte, Green Bay and Eldora. Both drivers averaged 4.33.",
+        "checkpoints": [
+          {
+            "id": "charlotte",
+            "label": "Charlotte"
+          },
+          {
+            "id": "green-bay",
+            "label": "Green Bay"
+          },
+          {
+            "id": "eldora",
+            "label": "Eldora"
+          }
+        ],
+        "maxPosition": 5,
+        "series": [
+          {
+            "id": "hailey",
+            "name": "Hailey",
+            "color": "#4A6FFF",
+            "positions": [
+              4,
+              4,
+              5
+            ],
+            "featured": true
+          },
+          {
+            "id": "dale",
+            "name": "Dale",
+            "color": "#9b5400",
+            "positions": [
+              5,
+              5,
+              3
+            ],
+            "featured": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "greece",
+      "label": "Cup Series",
+      "kind": "race",
+      "headline": "Will climbs to the podium",
+      "deck": "Olympian 300 · UARL L.L. Bean Cup Series · Greece Speedway · December 13, 2026 · Race winner Payson",
+      "logo": {
+        "src": "https://i.ibb.co/fVpW30nH/IMG-8123.png",
+        "alt": "UARL L.L. Bean Cup Series logo"
+      },
+      "paragraphs": [
+        "Will recovered from a disappointing qualifying session at Greece Speedway to finish third for Aetherwing eMotorsports. He started seventh in the No. 33, moved up to fifth in Stage 1 and took fifth again in Stage 2 despite a spin near the end of the stage. He kept advancing to take the podium and earn 44 championship points.",
+        "Hailey qualified fifth, finished sixth in both preliminary stages and returned to fifth at the finish. She accepted the result but said it had reinforced her concern about competing at the front away from drafting tracks.",
+        "Dale qualified fourth and battled with Will early in the race before gradually losing positions. The Dakota Sullivan Racing driver finished eighth and earned 32 championship points.",
+        "Firework qualified sixth and took seventh in Stage 1 on his Aetherwing debut. He voluntarily retired during Stage 2 and was classified ninth, earning 30 championship points in the No. 43.",
+        "Payson led the majority of the race and took the win. Hailey praised his performance."
+      ],
+      "tables": [
+        {
+          "title": "Olympian 300 results",
+          "columns": [
+            "Driver",
+            "Team",
+            "Qual.",
+            "Stage 1",
+            "Stage 2",
+            "Finish",
+            "Points gained"
+          ],
+          "rows": [
+            [
+              "Hailey",
+              "AEM",
+              "5",
+              "6",
+              "6",
+              "5",
+              "38"
+            ],
+            [
+              "Will",
+              "AEM",
+              "7",
+              "5",
+              "5",
+              "3",
+              "44"
+            ],
+            [
+              "Firework",
+              "AEM",
+              "6",
+              "7",
+              "DNF (9)",
+              "DNF (9)",
+              "30"
+            ],
+            [
+              "Dale",
+              "DSR",
+              "4",
+              "9",
+              "7",
+              "8",
+              "32"
+            ]
+          ],
+          "caption": "Firework voluntarily retired in Stage 2 and was classified ninth. Results shown are for the four featured drivers."
+        }
+      ],
+      "progression": {
+        "title": "Greece race progression",
+        "caption": "Qualifying, stage and finish results for four featured drivers. Lines connect recorded checkpoints. Firework voluntarily retired during Stage 2. The diamond shows his ninth-place classification.",
+        "checkpoints": [
+          {
+            "id": "qualifying",
+            "label": "Qualifying"
+          },
+          {
+            "id": "stage-1",
+            "label": "Stage 1"
+          },
+          {
+            "id": "stage-2",
+            "label": "Stage 2"
+          },
+          {
+            "id": "final",
+            "label": "Finish"
+          }
+        ],
+        "maxPosition": 9,
+        "showPodium": true,
+        "series": [
+          {
+            "id": "hailey",
+            "name": "Hailey",
+            "color": "#4A6FFF",
+            "positions": [
+              5,
+              6,
+              6,
+              5
+            ],
+            "featured": true
+          },
+          {
+            "id": "will",
+            "name": "Will",
+            "color": "#16734d",
+            "positions": [
+              7,
+              5,
+              5,
+              3
+            ],
+            "featured": true
+          },
+          {
+            "id": "firework",
+            "name": "Firework",
+            "color": "#87549b",
+            "positions": [
+              6,
+              7,
+              null,
+              9
+            ],
+            "featured": true,
+            "classifiedFinal": true,
+            "note": "Qualified P6 · Stage 1 P7 · Voluntarily retired during Stage 2 · Classified P9"
+          },
+          {
+            "id": "dale",
+            "name": "Dale",
+            "color": "#9b5400",
+            "positions": [
+              4,
+              9,
+              7,
+              8
+            ],
+            "featured": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "greece-cockpit",
+      "label": "Greece driver reflections",
+      "kind": "race",
+      "headline": "A podium and a search for pace",
+      "commentary": [
+        {
+          "name": "Hailey",
+          "role": "Aetherwing eMotorsports · Qualified P5 · Finished P5 · +38 points",
+          "sponsor": "Rheem",
+          "paragraphs": [
+            "Hailey described fifth as a fairly typical result and said she would have liked to score more points. She was happy for Payson, who led most of the race, and found it refreshing to see a different driver win.",
+            "Her frustration was with her ability to challenge for wins, particularly outside drafting races. She said she often finds herself racing between the same drivers and wants to find the pace to contend elsewhere too. For her, running fifth feels different from being in contention at the front."
+          ]
+        },
+        {
+          "name": "Will",
+          "role": "Aetherwing eMotorsports · No. 33 · Qualified P7 · Finished P3 · +44 points",
+          "sponsor": "HEATWAVE Visual Christmas Special",
+          "paragraphs": [
+            "Will was pleased to recover from a difficult qualifying session and an end-of-stage spin. He said the team earned stage points narrowly and felt the podium made it a good day for the No. 33."
+          ]
+        },
+        {
+          "name": "Dale",
+          "role": "Dakota Sullivan Racing · Qualified P4 · Finished P8 · +32 points",
+          "sponsor": "HP / NAPA",
+          "paragraphs": [
+            "Dale said he was surprised to qualify fourth again and enjoyed battling Will early before fading through the field. The cautions helped, and he took responsibility for an incident with Payson in the closing laps. He considered it an average race with a few good moments."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "road-ahead",
+      "label": "Chase and Season 7",
+      "kind": "editorial",
+      "headline": "The Road Ahead",
+      "deck": "Chase ambitions and Season 7 intentions",
+      "paragraphs": [
+        "Three Cup regular-season races remain. Hailey, Will and Dale are weighing different championship goals and what they want from another season."
+      ],
+      "commentary": [
+        {
+          "name": "Hailey",
+          "role": "Seeking a reason to continue · P8 · 249 points · 42 above the cutoff",
+          "paragraphs": [
+            "Hailey believes consistent attendance can put her in the Chase, although she would feel more secure with a win. She wants to finish third or better, while recognizing she has work to do to contend at that level away from drafting tracks.",
+            "Her Season 7 plans remain undecided. She said her decision depends on whether she can find meaningful improvement, become more competitive and enjoy racing again. She has made no decision to leave UARL or withdraw from future competition."
+          ]
+        },
+        {
+          "name": "Will",
+          "role": "Consistency is key · P11 · 128 points · 79 below the cutoff",
+          "paragraphs": [
+            "Will is one position below the Chase cutoff and believes consistent top-five finishes could put him in contention across the three remaining races. Weekly top fives are his goal.",
+            "He is strongly interested in returning next season. He has enjoyed his recent run and wants to sustain that momentum while pursuing his first victory."
+          ]
+        },
+        {
+          "name": "Dale",
+          "role": "Looking toward Season 7 · P6 · 263 points · 56 above the cutoff",
+          "paragraphs": [
+            "Dale aims to make the most of every finishing position as he works to stay above the Chase cutoff. He plans to return next season in the No. 20 under the GMeA banner. Dakota Sullivan Racing remains an independent Aetherwing partner."
+          ]
+        }
+      ],
+      "tables": [
+        {
+          "title": "Season 7 driver outlook",
+          "columns": [
+            "Driver",
+            "Current team",
+            "Season 7 intentions"
+          ],
+          "rows": [
+            [
+              "Hailey",
+              "AEM",
+              "Undecided"
+            ],
+            [
+              "Will",
+              "AEM",
+              "Strong interest in returning"
+            ],
+            [
+              "Dale",
+              "DSR",
+              "Planning return, No. 20"
+            ],
+            [
+              "Firework",
+              "AEM",
+              "Not discussed"
+            ]
+          ],
+          "caption": "Individual driver intentions only."
+        }
+      ]
+    },
+    {
+      "id": "firework",
+      "label": "Inside Aetherwing",
+      "kind": "team",
+      "headline": "Aetherwing welcomes Firework",
+      "deck": "Firework · REALFRWK · No. 43 Aetherwing Cup car",
+      "photo": {
+        "src": "/images/weekly/2026-003/firework-no-43.webp",
+        "alt": "Firework’s blue No. 43 Dollar Tree and Ziploc Cup car",
+        "caption": "Firework debuted in Aetherwing’s Dollar Tree and Ziploc No. 43 at the Olympian 300.",
+        "credit": "Aetherwing eMotorsports"
+      },
+      "paragraphs": [
+        "Firework joined UARL looking for a ride and made his Aetherwing Cup Series debut at Greece Speedway on December 13. He joins Hailey and Will in the organization’s current Cup lineup. Team owner Hailey asked him to enjoy the experience and focus on putting together strong performances.",
+        "Driving the Dollar Tree and Ziploc No. 43, Firework qualified sixth and finished seventh in Stage 1. He voluntarily retired in Stage 2 and was classified ninth in both the stage and the final result. He earned 30 points on debut.",
+        "Firework’s official championship position remains unconfirmed. His username, REALFRWK, does not appear in the supplied standings."
+      ],
+      "stats": [
+        {
+          "label": "Car number",
+          "value": "43"
+        },
+        {
+          "label": "Debut",
+          "value": "Greece",
+          "detail": "Olympian 300"
+        },
+        {
+          "label": "Qualifying",
+          "value": "P6"
+        },
+        {
+          "label": "Stage 1",
+          "value": "P7"
+        },
+        {
+          "label": "Final classification",
+          "value": "P9",
+          "detail": "Voluntary retirement in Stage 2"
+        },
+        {
+          "label": "Points gained",
+          "value": 30
+        }
+      ]
+    },
+    {
+      "id": "paint-booth",
+      "label": "Paint Booth",
+      "kind": "sponsors",
+      "headline": "Christmas comes early",
+      "deck": "Will put the No. 33 HEATWAVE Visual Christmas Special on the podium at Greece.",
+      "photo": {
+        "src": "/images/weekly/2026-003/will-no-33-heatwave-christmas.webp",
+        "alt": "Three-quarter view of Will’s No. 33 with a holiday wreath on the hood and HEATWAVE lettering on the side",
+        "caption": "The No. 33’s Christmas scheme featured a red-and-green palette and a wreath on the hood.",
+        "credit": "Aetherwing eMotorsports"
+      },
+      "paragraphs": [
+        "Will brought a festive HEATWAVE Visual scheme to Greece Speedway. The Christmas-themed No. 33 went from seventh on the grid to third at the finish.",
+        "Hailey represented Rheem in the Cup race. Firework debuted with Dollar Tree and Ziploc, while Dale retained his HP / NAPA Cup scheme. Hailey and Dale also brought their existing Super Late Models liveries back to Eldora."
+      ],
+      "tables": [
+        {
+          "title": "Heartland Dirt Crown sponsor showcase",
+          "columns": [
+            "Driver",
+            "Team",
+            "Paint scheme"
+          ],
+          "rows": [
+            [
+              "Hailey",
+              "AEM",
+              "GHOST Energy x WARHEADS Sour Berry"
+            ],
+            [
+              "Dale",
+              "DSR",
+              "Goodwrench Service"
+            ]
+          ]
+        },
+        {
+          "title": "Olympian 300 sponsor showcase",
+          "columns": [
+            "Driver",
+            "Team",
+            "Paint scheme"
+          ],
+          "rows": [
+            [
+              "Hailey",
+              "AEM",
+              "Rheem"
+            ],
+            [
+              "Will",
+              "AEM",
+              "HEATWAVE Visual Christmas Special"
+            ],
+            [
+              "Firework",
+              "AEM",
+              "Dollar Tree / Ziploc"
+            ],
+            [
+              "Dale",
+              "DSR",
+              "HP / NAPA"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cup-championship",
+      "label": "Championship watch · Cup",
+      "kind": "standings",
+      "headline": "The Chase is getting closer",
+      "deck": "Three regular-season races remain, with five Chase berths still available.",
+      "paragraphs": [
+        "Dale climbed from eighth to sixth in the Cup standings for Dakota Sullivan Racing, and Hailey moved from ninth to eighth for Aetherwing. Both are above the Chase cutoff and remain eligible to qualify.",
+        "Will made the biggest positional gain among the three, moving from 16th to 11th. He sits one spot and 79 points below the 207-point cutoff. Closing that gap in three races requires averaging about 26.3 points per race more than the cutoff gains. An exact tie may require a tiebreaker.",
+        "Five drivers have locked into the Chase. Seven other eligible drivers are competing for the final five places."
+      ],
+      "stats": [
+        {
+          "value": "207",
+          "label": "Cutoff points",
+          "detail": "Between P10 and P11"
+        },
+        {
+          "value": "3",
+          "label": "Regular-season races left"
+        },
+        {
+          "value": "5",
+          "label": "Chase places available"
+        }
+      ],
+      "tables": [
+        {
+          "title": "Official UARL L.L. Bean Cup Series standings",
+          "columns": [
+            "Pos.",
+            "Driver",
+            "Points",
+            "Status"
+          ],
+          "statusStyle": "chase",
+          "dividerAfter": 10,
+          "rows": [
+            [
+              "1",
+              "lancejuly28",
+              "546",
+              "Locked In"
+            ],
+            [
+              "2",
+              "JJElliott2004",
+              "440",
+              "Locked In"
+            ],
+            [
+              "3",
+              "pa05",
+              "356",
+              "Locked In"
+            ],
+            [
+              "4",
+              "UN88475544",
+              "345",
+              "Locked In"
+            ],
+            [
+              "5",
+              "IIKyle5Larson",
+              "313",
+              "Locked In"
+            ],
+            [
+              "6",
+              "58bbwapache",
+              "263",
+              "Above Cutoff"
+            ],
+            [
+              "7",
+              "GuillermoChase",
+              "262",
+              "Above Cutoff"
+            ],
+            [
+              "8",
+              "Aokikoto",
+              "249",
+              "Above Cutoff"
+            ],
+            [
+              "9",
+              "John_Hunter38",
+              "210",
+              "Above Cutoff"
+            ],
+            [
+              "10",
+              "frogboy4783",
+              "207",
+              "Above Cutoff"
+            ],
+            [
+              "11",
+              "Raceartstudios",
+              "128",
+              "Below Cutoff"
+            ],
+            [
+              "12",
+              "DJ_Mons3rTrucks",
+              "122",
+              "Below Cutoff"
+            ],
+            [
+              "13",
+              "kingofgamez_YT",
+              "90",
+              "Eliminated"
+            ],
+            [
+              "14",
+              "FueledByMayonnaise",
+              "83",
+              "Eliminated"
+            ],
+            [
+              "15",
+              "NoodlesLuv2011",
+              "74",
+              "Eliminated"
+            ],
+            [
+              "16",
+              "TBDAN1E",
+              "60",
+              "Eliminated"
+            ],
+            [
+              "17",
+              "Muffin",
+              "43",
+              "Eliminated"
+            ],
+            [
+              "18",
+              "ComoDW",
+              "42",
+              "Eliminated"
+            ],
+            [
+              "19",
+              "Planefan638",
+              "28",
+              "Eliminated"
+            ],
+            [
+              "20",
+              "codydgoforth",
+              "2",
+              "Eliminated"
+            ]
+          ]
+        },
+        {
+          "title": "Aetherwing & DSR Chase tracker",
+          "caption": "Above-cutoff positions remain provisional until officially locked.",
+          "columns": [
+            "Driver",
+            "Previous pos.",
+            "Current pos.",
+            "Change",
+            "Points",
+            "Points gained",
+            "Cutoff margin"
+          ],
+          "rows": [
+            [
+              "Dale",
+              "8",
+              "6",
+              "+2",
+              "263",
+              "+32",
+              "+56"
+            ],
+            [
+              "Hailey",
+              "9",
+              "8",
+              "+1",
+              "249",
+              "+38",
+              "+42"
+            ],
+            [
+              "Will",
+              "16",
+              "11",
+              "+5",
+              "128",
+              "+44",
+              "−79"
+            ]
+          ]
+        }
+      ],
+      "note": "Firework (REALFRWK) earned 30 points at Greece. His official championship position remains unconfirmed. Standings display names include Dale (58bbwapache), Hailey (Aokikoto), Will (Raceartstudios), and Payson (pa05).",
+      "cutoff": {
+        "title": "Chase cutoff tracker",
+        "caption": "Three regular-season races remain. Margins measure points above or below the current P10 cutoff. Hailey and Dale remain eligible.",
+        "cutoff": 207,
+        "rows": [
+          {
+            "name": "Dale",
+            "position": 6,
+            "points": 263
+          },
+          {
+            "name": "Hailey",
+            "position": 8,
+            "points": 249
+          },
+          {
+            "name": "Will",
+            "position": 11,
+            "points": 128
+          }
+        ]
+      }
+    },
+    {
+      "id": "late-models-championship",
+      "label": "Championship watch · Late Models",
+      "kind": "standings",
+      "headline": "Two drivers. One championship.",
+      "deck": "Payson and JJ are separated by 36 points heading into the Bowman Gray Stadium finale.",
+      "paragraphs": [
+        "The Bangor Savings Bank Super Late Models championship comes down to Payson and JJ at Bowman Gray Stadium. Payson leads with 536 points, 36 clear of JJ’s 500.",
+        "Dale and Hailey remain third and fourth, respectively, and are eliminated from championship contention. The finale gives both an opportunity to finish their season with another strong run."
+      ],
+      "stats": [
+        {
+          "value": "536",
+          "label": "Payson’s points"
+        },
+        {
+          "value": "500",
+          "label": "JJ’s points"
+        },
+        {
+          "value": "36",
+          "label": "Championship gap"
+        },
+        {
+          "value": "1",
+          "label": "Race remaining",
+          "detail": "Bowman Gray Stadium"
+        }
+      ],
+      "tables": [
+        {
+          "title": "Official Bangor Savings Bank Super Late Models standings",
+          "columns": [
+            "Pos.",
+            "Driver",
+            "Points",
+            "Status"
+          ],
+          "statusStyle": "late-models",
+          "rows": [
+            [
+              "1",
+              "pa05 (Payson)",
+              "536",
+              "Contender"
+            ],
+            [
+              "2",
+              "JJElliott2004 (JJ)",
+              "500",
+              "Contender"
+            ],
+            [
+              "3",
+              "daleapache88 (Dale)",
+              "353",
+              "Eliminated"
+            ],
+            [
+              "4",
+              "Aokikoto (Hailey)",
+              "246",
+              "Eliminated"
+            ],
+            [
+              "5",
+              "UN88475544",
+              "190",
+              "Eliminated"
+            ],
+            [
+              "6",
+              "DJMons3rTrucks",
+              "174",
+              "Eliminated"
+            ],
+            [
+              "7",
+              "Dune *",
+              "154",
+              "Eliminated"
+            ],
+            [
+              "8",
+              "IIKyle5Larson (Rocky)",
+              "130",
+              "Suspended"
+            ],
+            [
+              "9",
+              "bowlingsham1 (WowShamWow44)",
+              "54",
+              "Eliminated"
+            ],
+            [
+              "10",
+              "Kanevme (Jayden)",
+              "42",
+              "Eliminated"
+            ],
+            [
+              "11",
+              "GuillermoChase",
+              "40",
+              "Eliminated"
+            ],
+            [
+              "12",
+              "TaylorKenseth17 (Taylor)",
+              "0",
+              "Eliminated"
+            ],
+            [
+              "13",
+              "Pxssls",
+              "0",
+              "Eliminated"
+            ],
+            [
+              "14",
+              "codydgoforth",
+              "0",
+              "Eliminated"
+            ],
+            [
+              "15",
+              "FueledByMayonnaise (Fat)",
+              "0",
+              "Eliminated"
+            ]
+          ]
+        },
+        {
+          "title": "Aetherwing & DSR points tracker",
+          "columns": [
+            "Driver",
+            "Previous pos.",
+            "Current pos.",
+            "Previous points",
+            "Current points",
+            "Gain"
+          ],
+          "rows": [
+            [
+              "Dale",
+              "3",
+              "3",
+              "310",
+              "353",
+              "+43"
+            ],
+            [
+              "Hailey",
+              "4",
+              "4",
+              "206",
+              "246",
+              "+40"
+            ]
+          ]
+        }
+      ],
+      "note": "Rocky is suspended for the remainder of the Super Late Models season.",
+      "breakdowns": [
+        {
+          "title": "Late Models championship battle",
+          "caption": "Payson leads JJ by 36 points with one race remaining at Bowman Gray Stadium.",
+          "components": [
+            {
+              "label": "Championship points",
+              "color": "#426a83"
+            }
+          ],
+          "rows": [
+            {
+              "name": "Payson",
+              "values": [
+                536
+              ]
+            },
+            {
+              "name": "JJ",
+              "values": [
+                500
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "weekend-performance",
+      "label": "Weekend statistics",
+      "kind": "standings",
+      "headline": "Performance by the numbers",
+      "deck": "Aetherwing and Dakota Sullivan Racing gained 227 points across six entries at Eldora and Greece.",
+      "tables": [
+        {
+          "title": "Weekly points gains",
+          "columns": [
+            "Driver",
+            "Team",
+            "Late Models",
+            "Cup Series",
+            "Combined"
+          ],
+          "rows": [
+            [
+              "Hailey",
+              "AEM",
+              "40",
+              "38",
+              "78"
+            ],
+            [
+              "Dale",
+              "DSR",
+              "43",
+              "32",
+              "75"
+            ],
+            [
+              "Will",
+              "AEM",
+              "—",
+              "44",
+              "44"
+            ],
+            [
+              "Firework",
+              "AEM",
+              "—",
+              "30",
+              "30"
+            ],
+            [
+              "Total",
+              "Combined",
+              "83",
+              "144",
+              "227"
+            ]
+          ]
+        },
+        {
+          "title": "Organization points breakdown",
+          "columns": [
+            "Organization",
+            "Late Models",
+            "Cup Series",
+            "Combined"
+          ],
+          "rows": [
+            [
+              "Aetherwing eMotorsports",
+              "40",
+              "112",
+              "152"
+            ],
+            [
+              "Dakota Sullivan Racing",
+              "43",
+              "32",
+              "75"
+            ],
+            [
+              "Total",
+              "83",
+              "144",
+              "227"
+            ]
+          ]
+        },
+        {
+          "title": "Weekend results",
+          "columns": [
+            "Organization",
+            "Entries",
+            "Podiums",
+            "Top fives",
+            "DNFs",
+            "Avg. finish"
+          ],
+          "rows": [
+            [
+              "Aetherwing",
+              "4",
+              "1",
+              "3",
+              "1",
+              "5.50"
+            ],
+            [
+              "DSR",
+              "2",
+              "1",
+              "1",
+              "0",
+              "5.50"
+            ],
+            [
+              "Combined",
+              "6",
+              "2",
+              "4",
+              "1",
+              "5.50"
+            ]
+          ]
+        },
+        {
+          "title": "Individual finishes",
+          "columns": [
+            "Driver",
+            "Late Models",
+            "Cup Series"
+          ],
+          "rows": [
+            [
+              "Hailey",
+              "P5",
+              "P5"
+            ],
+            [
+              "Dale",
+              "P3",
+              "P8"
+            ],
+            [
+              "Will",
+              "—",
+              "P3"
+            ],
+            [
+              "Firework",
+              "—",
+              "P9 (DNF)"
+            ]
+          ]
+        }
+      ],
+      "note": "Gains for returning drivers are measured against Issue 002. The team owner supplied Firework’s 30 points. The combined points are an editorial statistic across two separate championships. Average classified finish includes Firework’s ninth place after he voluntarily retired.",
+      "breakdowns": [
+        {
+          "title": "Weekly points gains",
+          "caption": "Bars show the Late Models and Cup Series contributions separately. Combined totals summarize the weekend across two championships.",
+          "components": [
+            {
+              "label": "Late Models",
+              "color": "#426a83"
+            },
+            {
+              "label": "Cup Series",
+              "color": "#8b2e42"
+            }
+          ],
+          "rows": [
+            {
+              "name": "Hailey",
+              "values": [
+                40,
+                38
+              ]
+            },
+            {
+              "name": "Dale",
+              "values": [
+                43,
+                32
+              ]
+            },
+            {
+              "name": "Will",
+              "values": [
+                0,
+                44
+              ]
+            },
+            {
+              "name": "Firework",
+              "values": [
+                0,
+                30
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Organizational points",
+          "caption": "The combined weekend figure is 227 points across separate series.",
+          "components": [
+            {
+              "label": "Aetherwing eMotorsports",
+              "color": "#426a83"
+            },
+            {
+              "label": "Dakota Sullivan Racing",
+              "color": "#9b5400"
+            }
+          ],
+          "rows": [
+            {
+              "name": "Aetherwing eMotorsports",
+              "values": [
+                152,
+                0
+              ]
+            },
+            {
+              "name": "Dakota Sullivan Racing",
+              "values": [
+                0,
+                75
+              ]
+            },
+            {
+              "name": "Combined",
+              "values": [
+                152,
+                75
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next-on-track",
+      "label": "Next stop",
+      "kind": "schedule",
+      "headline": "From the Madhouse to the Tricky Triangle",
+      "deck": "Sunday, December 20, 2026",
+      "paragraphs": [
+        "The Super Late Models season concludes at Bowman Gray Stadium. Payson and JJ will contest the championship, while Hailey and Dale have one more opportunity to build on their fourth- and third-place standings positions.",
+        "The Cup Series heads to Pocono Raceway for the first of three remaining regular-season races. Hailey and Dale look to strengthen their places above the Chase cutoff, and Will continues to pursue a berth. A start for Firework would give the newest Aetherwing driver another chance to develop with the team."
+      ],
+      "events": [
+        {
+          "name": "Madhouse Championship Finale",
+          "series": "UARL Bangor Savings Bank Super Late Models",
+          "venue": "Bowman Gray Stadium",
+          "date": "2026-12-20",
+          "time": "5:00 PM ET",
+          "tentative": true
+        },
+        {
+          "name": "Mountain Peak 400",
+          "series": "UARL L.L. Bean Cup Series",
+          "venue": "Pocono Raceway",
+          "date": "2026-12-20",
+          "time": "7:00 PM ET",
+          "tentative": true
+        }
+      ],
+      "note": "Start times follow the standing Sunday schedule. Verify the December 20 event details before publication."
+    },
+    {
+      "id": "owners-desk",
+      "label": "From the owner’s desk",
+      "kind": "editorial",
+      "headline": "Building toward the Chase",
+      "paragraphs": [
+        "Aetherwing owner Hailey said the team's championship prospects still give her reason for optimism, even as she looks for more pace in her own races. She highlighted Will’s recent performances and believes his position one place below the cutoff gives him a chance to qualify over the final three regular-season events.",
+        "Hailey said she wants both drivers to qualify for the Chase and give Aetherwing its strongest possible chance to compete for a championship. She sees improving individual performances, finishing consistently and building on the team’s cooperation as ways to make the most of those opportunities."
+      ]
+    },
+    {
+      "id": "supporters",
+      "label": "To our supporters",
+      "kind": "closing",
+      "headline": "See you at the racetrack",
+      "paragraphs": [
+        "As always, we sincerely appreciate the continued support of our fans, partners and everyone who follows Aetherwing eMotorsports.",
+        "While not every race goes the way we hope, every weekend presents another opportunity to learn, improve and grow together.",
+        "With the Super Late Models season finale approaching and the Cup Series Chase drawing closer, there is still plenty to look forward to.",
+        "We’re excited to see what the remainder of this season holds.",
+        "Thank you for being part of our journey.",
+        "We’ll see you at the racetrack!"
+      ]
+    }
+  ]
+}

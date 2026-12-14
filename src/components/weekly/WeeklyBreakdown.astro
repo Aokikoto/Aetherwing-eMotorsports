@@ -1,0 +1,90 @@
+---
+import type { WeeklyBreakdown } from '../../lib/weekly';
+
+interface Props { chart: WeeklyBreakdown; }
+const { chart } = Astro.props;
+const rows = chart.rows.map(row => ({
+  ...row,
+  total: row.values.reduce((sum, value) => sum + value, 0),
+}));
+const scale = Math.max(1, ...rows.map(row => row.total));
+---
+<figure class="weekly-breakdown" data-weekly-breakdown>
+  <figcaption><strong>{chart.title}</strong><small>{chart.caption}</small></figcaption>
+  <ul class="weekly-breakdown__key" aria-label="Series color legend">
+    {chart.components.map(component => <li>
+      <span aria-hidden="true" style={{ backgroundColor: component.color }}></span>
+      {component.label}
+    </li>)}
+  </ul>
+  <ul class="weekly-breakdown__rows">
+    {rows.map(row => <li>
+      <div class="weekly-breakdown__heading">
+        <strong>{row.name}</strong>
+        <b>{row.total} {row.total === 1 ? 'point' : 'points'}</b>
+      </div>
+      <div class="weekly-breakdown__track" aria-hidden="true">
+        {chart.components.map((component, index) => <span style={{
+          width: `${100 * row.values[index] / scale}%`,
+          backgroundColor: component.color,
+        }}></span>)}
+      </div>
+      <dl class="weekly-breakdown__values">
+        {chart.components.map((component, index) => <div>
+          <dt>{component.label}</dt><dd>{row.values[index]}</dd>
+        </div>)}
+      </dl>
+    </li>)}
+  </ul>
+</figure>
+
+<style>
+  .weekly-breakdown {
+    margin: 1.2rem 0 1.6rem;
+    padding: .7rem 0 0;
+    border-top: 1px solid var(--rule);
+    font: .86rem/1.35 var(--weekly-body);
+    font-variant-numeric: tabular-nums;
+  }
+
+  figcaption strong { font: 700 1.2rem/1.2 var(--weekly-display); }
+  figcaption small { display: block; margin-top: .25rem; color: var(--muted); }
+  ul { margin: 0; padding: 0; list-style: none; }
+
+  .weekly-breakdown__key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .3rem 1rem;
+    margin-block: .75rem;
+    color: var(--muted);
+  }
+
+  .weekly-breakdown__key li { display: flex; align-items: center; gap: .3rem; }
+  .weekly-breakdown__key span { width: .75rem; height: .75rem; }
+  .weekly-breakdown__rows { display: grid; gap: .65rem; }
+  .weekly-breakdown__rows li { break-inside: avoid; }
+
+  .weekly-breakdown__heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .5rem;
+  }
+
+  .weekly-breakdown__heading b { white-space: nowrap; }
+  .weekly-breakdown__track {
+    display: flex;
+    height: .7rem;
+    margin-top: .22rem;
+    background: color-mix(in srgb, var(--paper), var(--rule) 30%);
+  }
+
+  .weekly-breakdown__values, .weekly-breakdown__values div { display: flex; gap: .2rem .9rem; }
+  .weekly-breakdown__values { flex-wrap: wrap; margin: .25rem 0 0; color: var(--muted); }
+  .weekly-breakdown__values div { gap: .3rem; }
+  .weekly-breakdown__values dd { margin: 0; color: var(--ink); }
+
+  @media print {
+    .weekly-breakdown { break-inside: avoid; print-color-adjust: exact; }
+  }
+</style>

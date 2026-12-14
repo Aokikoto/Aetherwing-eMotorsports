@@ -107,6 +107,7 @@
   margin: 0;
 }
 .weekly-front__deck { color: var(--muted); font-size: clamp(1.13rem, 2vw, 1.45rem); line-height: 1.42; max-width: 40ch; margin: 1.28rem 0 0; }
+.weekly-front__byline { margin: .95rem 0 0; font: 700 .84rem/1.4 var(--weekly-body); }
 .weekly-photo { margin: 0 0 1.15rem; break-inside: avoid; }
 .weekly-photo img {
   display: block;
@@ -155,6 +156,24 @@
 .weekly-standing-eliminated { color: #702b25; background: #f0d7d1; }
 .weekly-standing-suspended { color: white; background: #702b25; }
 .weekly-standing-suspended :is(dd,small) { color: inherit; }
+.weekly-standing-locked { background: #dce7ef; color: #17384d; }
+.weekly-standing-out { background: #6c242a; color: #fff8f4; }
+.weekly-table .weekly-table__cutoff > * { border-bottom: 3px solid #286641; }
+.weekly-standing-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem .55rem;
+  list-style: none;
+  padding: 0;
+  margin: .55rem 0 .25rem;
+  font: 700 .75rem/1.25 var(--weekly-body);
+}
+.weekly-standing-legend li { padding: .25rem .4rem; border: 1px solid transparent; }
+.weekly-standing-legend .weekly-standing-neutral { border-color: var(--rule); }
+.weekly-standing-legend .weekly-standing-divider { border-bottom: 3px solid #286641; }
+@media print {
+  .weekly-table--status { print-color-adjust: exact; }
+}
 .weekly-stats { display: flex; flex-wrap: wrap; margin: 1.3rem 0 0; border-block: 1px solid var(--rule); }
 .weekly-stats div { flex: 1 1 9rem; padding: .7rem .9rem; border-left: 1px solid var(--rule); break-inside: avoid; }
 .weekly-stats dt { font: 700 .72rem/1.2 var(--weekly-body); text-transform: uppercase; letter-spacing: .08em; }

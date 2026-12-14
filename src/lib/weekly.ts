@@ -26,6 +26,7 @@ export interface WeeklyQuote {
   name: string;
   role: string;
   pull?: string;
+  pulls?: string[];
   emphasis?: string;
 }
 
@@ -79,6 +80,8 @@ export interface WeeklySection {
   stats?: WeeklyStat[];
   quotes?: WeeklyQuote[];
   draftQuotes?: WeeklyQuote[];
+  interviewQuestion?: string;
+  attribution?: Pick<WeeklyQuote, 'name' | 'role'>;
   progression?: WeeklyProgression;
   comparisons?: WeeklyComparison[];
   breakdowns?: WeeklyBreakdown[];
@@ -87,7 +90,8 @@ export interface WeeklySection {
     name: string;
     role: string;
     sponsor?: string;
-    paragraphs: string[];
+    paragraphs?: string[];
+    quote?: Pick<WeeklyQuote, 'paragraphs' | 'pulls'>;
   }>;
   partners?: Array<{
     name: string;

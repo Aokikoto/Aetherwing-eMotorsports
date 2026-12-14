@@ -176,18 +176,32 @@
           "name": "Hailey",
           "role": "Aetherwing eMotorsports · Qualified P5 · Halfway P5 · Finished P5",
           "sponsor": "GHOST Energy x WARHEADS Sour Berry",
-          "paragraphs": [
-            "Hailey said the circuit had good pace and a line she could find naturally. She reported getting caught up in incidents with all but one of the other drivers and said an unsafe rejoin left her with a last-place finish.",
-            "She wants to judge her results by her own performance and said she can accept losing a good finish through her own mistake. Her frustration was with losing those opportunities repeatedly through other drivers’ mistakes, particularly when the drivers involved did not acknowledge them. She felt her patience with that pattern was wearing thin."
-          ]
+          "quote": {
+            "paragraphs": [
+              "I mean, racing was good, fast, and easy to find a line that works. It just really sucks that people can’t drive and can’t own up to their mistakes, and I was involved in incompetence with every driver except one. I finished last because I got taken out by someone who can’t figure out how to merge back into the racing correctly.",
+              "I’m sick of always being a victim to other people’s mistakes, and I’m the one having to suffer their fuck-ups while they go and finish great. I’m beyond sick and tired of that crap.",
+              "I want to run my own races and finish good under my own circumstances, not get absolutely screwed over by idiotic people who can’t drive and somehow always takes ME out."
+            ],
+            "pulls": [
+              "I want to run my own races and finish good under my own circumstances"
+            ]
+          }
         },
         {
           "name": "Dale",
           "role": "Dakota Sullivan Racing · Qualified P4 · Halfway P4 · Finished P3 · Race rating 8/10",
           "sponsor": "Goodwrench Service",
+          "quote": {
+            "paragraphs": [
+              "Eldora: Well, all of us got a little down and dirty. The penultimate race had some pretty decent racing (even though I accidentally fucked you over). I decided that I was gonna turn into a skater boy and flipped a few times. Overall, though, I was having fun that race.",
+              "8/10"
+            ],
+            "pulls": [
+              "I decided that I was gonna turn into a skater boy and flipped a few times."
+            ]
+          },
           "paragraphs": [
-            "Dale said there was good racing at Eldora. He twice misjudged his clearance across Hailey’s front bumper and flipped his own car. He joked that the rollovers had him looking more like a skateboarder for a while, and said he had fun despite them.",
-            "Dale’s clearance incidents did not compromise Hailey’s race. A different driver was involved in the rejoin she identified as costing her a better finish."
+            "Hailey later clarified the contact with Dale. “He didn’t compromise my race. He accidentally self-cleared himself off of my front bumper twice, which is how he flipped and……yeah.” She identified a different competitor’s rejoin as the incident that cost her a better finish."
           ]
         }
       ]
@@ -429,26 +443,41 @@
           "name": "Hailey",
           "role": "Aetherwing eMotorsports · Qualified P5 · Finished P5 · +38 points",
           "sponsor": "Rheem",
-          "paragraphs": [
-            "Hailey described fifth as a fairly typical result and said she would have liked to score more points. She was happy for Payson, who led most of the race, and found it refreshing to see a different driver win.",
-            "Her frustration was with her ability to challenge for wins, particularly outside drafting races. She said she often finds herself racing between the same drivers and wants to find the pace to contend elsewhere too. For her, running fifth feels different from being in contention at the front."
-          ]
+          "quote": {
+            "paragraphs": [
+              "I can’t really complain about this race. It was about as average as a Cup race could go for me. Wish I were more in the points than I was, but I’ll take what I’m given. I’m glad that Payson got the win after leading most of the laps. It’s nice to finally see someone else dominate and win for once. I’d like to be up there too sometimes that’s not on a drafting track, but I guess that’s one thing that’s more of a dream than it can be a reality.",
+              "Honestly, I’m not mad about where we ran or finished. I’m more frustrated because I feel like I’m not performing like I want to. I’m always behind the same drivers and in front of the same drivers. It’s not like I’m ever doing anything spectacular to where I’m ahead of people that I’m usually behind.",
+              "It frustrates me the most seeing the same exact people figure out every week how to be in the front all the time and I’m just there just to be there. I’m not here to complain and bitch about everything, but I’m just frustrated that my runs and results on non-Superspeedway tracks are set in stone at mid to lower part of the field and I can’t seem to ever improve.",
+              "I feel as though I am definitely NOT competitive or ever in anything when I’m at a non-drafting track and that frustrates me bigly."
+            ],
+            "pulls": [
+              "I feel as though I am definitely NOT competitive or ever in anything when I’m at a non-drafting track and that frustrates me bigly"
+            ]
+          }
         },
         {
           "name": "Will",
           "role": "Aetherwing eMotorsports · No. 33 · Qualified P7 · Finished P3 · +44 points",
           "sponsor": "HEATWAVE Visual Christmas Special",
-          "paragraphs": [
-            "Will was pleased to recover from a difficult qualifying session. He said the team earned stage points narrowly and felt the podium made it a good day for the No. 33."
-          ]
+          "quote": {
+            "paragraphs": [
+              "Well, last night was a rough start. However, we eventually climbed our way up the field after a terrible qualifying, finished P3 at the end […] Stage points were achieved today, but barely. The 33 team overall had a good day today."
+            ]
+          }
         },
         {
           "name": "Dale",
           "role": "Dakota Sullivan Racing · Qualified P4 · Finished P8 · +32 points",
           "sponsor": "HP / NAPA",
-          "paragraphs": [
-            "Dale said he was surprised to qualify fourth again and enjoyed battling Will early before fading through the field. The cautions helped, and he took responsibility for an incident with Payson in the closing laps. He considered it an average race with a few good moments."
-          ]
+          "quote": {
+            "paragraphs": [
+              "Greece: OHHHHH BOY. My ass started P4 SOMEHOW AGAIN, and for a good bit of the first few laps I was actually battling with Will. But then I started fading. And fading. And fading.",
+              "Thankfully, the cautions helped me. I accidentally fucked Payson over in the last laps and felt very bad. Overall, it was an okay race."
+            ],
+            "pulls": [
+              "But then I started fading. And fading. And fading."
+            ]
+          }
         }
       ]
     },
@@ -464,26 +493,56 @@
       "commentary": [
         {
           "name": "Hailey",
-          "role": "Seeking a reason to continue · P8 · 249 points · 42 above the cutoff",
+          "role": "Seeking a reason to continue · P8 · 249 points · 42 above the cutoff · Aetherwing eMotorsports",
           "paragraphs": [
             "Hailey believes consistent attendance can put her in the Chase, although she would feel more secure with a win. She wants to finish third or better, while recognizing she has work to do to contend at that level away from drafting tracks.",
             "Her Season 7 plans remain undecided. She said her decision depends on whether she can find meaningful improvement, become more competitive and enjoy racing again. She has made no decision to leave UARL or withdraw from future competition."
-          ]
+          ],
+          "quote": {
+            "paragraphs": [
+              "Honestly, I think I can just show up and I’ll make it. I’ll be happy and a lot more comfortable if I have a win to help. However, when it’s always the same few people in front dominating everything, a win is not possible for me.",
+              "Next season, I’m not 100% sure where I will go. We’ll just have to wait and see how the rest of this current season plays out. I’d like to finish at least P3 in the Chase, but I don’t see that happening. I DEFINITELY do not see me winning a championship anytime soon.",
+              "I want to see an improvement and a reason to keep going rather than come back, repeat this same thing and be frustrated and miserable because of it."
+            ],
+            "pulls": [
+              "I want to see an improvement and a reason to keep going"
+            ]
+          }
         },
         {
           "name": "Will",
-          "role": "Consistency is key · P11 · 128 points · 79 below the cutoff",
+          "role": "Consistency is key · P11 · 128 points · 79 below the cutoff · Aetherwing eMotorsports · No. 33",
           "paragraphs": [
             "Will is one position below the Chase cutoff and believes consistent top-five finishes could put him in contention across the three remaining races. Weekly top fives are his goal.",
             "He is strongly interested in returning next season. He has enjoyed his recent run and wants to sustain that momentum while pursuing his first victory."
-          ]
+          ],
+          "quote": {
+            "paragraphs": [
+              "79 points away from the Chase with 3 races left in the regular season. I'm just gonna have to be consistent these next 3 races and put up top 5s every week. As long as I can manage that, I'll be in pretty good shape to make the Chase. Consistency is key.",
+              "And I'm absolutely thinking about returning next season. I've had some fun these last 3 races.",
+              "I'm looking forward to keep that train moving and hopefully eventually grabbing that first W."
+            ],
+            "pulls": [
+              "consistency is key",
+              "I'm looking forward to keep that train moving and hopefully eventually grabbing that first W"
+            ]
+          }
         },
         {
           "name": "Dale",
-          "role": "Looking toward Season 7 · P6 · 263 points · 56 above the cutoff",
+          "role": "Looking toward Season 7 · P6 · 263 points · 56 above the cutoff · Dakota Sullivan Racing",
           "paragraphs": [
             "Dale aims to make the most of every finishing position as he works to stay above the Chase cutoff. He plans to return next season in the No. 20 under the GMeA banner. Dakota Sullivan Racing remains an independent Aetherwing partner."
-          ]
+          ],
+          "quote": {
+            "paragraphs": [
+              "I’m trying to rack up as many non-last place finishes as humanly possible but it’s not gonna be easy.",
+              "Next season I am planning on returning under the GMeA banner and will be running the No. 20 car."
+            ],
+            "pulls": [
+              "I’m trying to rack up as many non-last place finishes as humanly possible but it’s not gonna be easy."
+            ]
+          }
         }
       ],
       "tables": [
@@ -518,7 +577,8 @@
           ],
           "caption": "Individual driver intentions only."
         }
-      ]
+      ],
+      "interviewQuestion": "How are you making attempts to make/stay in the Chase, and what are your thoughts of returning next season if that’s something you’re interested in?"
     },
     {
       "id": "firework",
@@ -563,6 +623,17 @@
         {
           "label": "Points gained",
           "value": 30
+        }
+      ],
+      "interviewQuestion": "How did Firework's move to Aetherwing come about, and what are your expectations for him as the team's newest driver?",
+      "quotes": [
+        {
+          "name": "Hailey Bell",
+          "role": "Owner, Aetherwing eMotorsports",
+          "paragraphs": [
+            "He joined the league and wanted a ride.",
+            "Expectations are to just have fun and run good."
+          ]
         }
       ]
     },
@@ -1326,6 +1397,20 @@
       "paragraphs": [
         "Aetherwing owner Hailey said the team's championship prospects still give her reason for optimism, even as she looks for more pace in her own races. She highlighted Will’s recent performances and believes his position one place below the cutoff gives him a chance to qualify over the final three regular-season events.",
         "Hailey said she wants both drivers to qualify for the Chase and give Aetherwing its strongest possible chance to compete for a championship. She sees improving individual performances, finishing consistently and building on the team’s cooperation as ways to make the most of those opportunities."
+      ],
+      "interviewQuestion": "What do you want to see from the organization next weekend and throughout the remainder of the regular season?",
+      "quotes": [
+        {
+          "name": "Hailey Bell",
+          "role": "Owner, Aetherwing eMotorsports",
+          "paragraphs": [
+            "Continue to improve and make it into the Chase and give ourselves the best shot for a championship.",
+            "Proud of Will for his recent performance. He is now one spot below the cutoff. With 3 races left, I think he has more than enough time to make it in. Can’t wait to see what me and him can do together in the Chase."
+          ],
+          "pulls": [
+            "Can’t wait to see what me and him can do together in the Chase"
+          ]
+        }
       ]
     },
     {
@@ -1340,7 +1425,11 @@
         "We’re excited to see what the remainder of this season holds.",
         "Thank you for being part of our journey.",
         "We’ll see you at the racetrack!"
-      ]
+      ],
+      "attribution": {
+        "name": "Hailey Bell",
+        "role": "Owner, Aetherwing eMotorsports"
+      }
     }
   ]
 }

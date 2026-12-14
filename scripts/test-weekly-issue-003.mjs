@@ -142,6 +142,63 @@ try {
   assert.match(body, /voluntarily retired/i);
   assert.match(body, /independent (?:partner |team|organization)/i);
   assert.match(body, /\bGMeA\b/);
+
+  const interviews = [
+    ['eldora-cockpit', [
+      ['Hailey', ['incompetence with every driver except one', 'takes ME out'], [
+        'I want to run my own races and finish good under my own circumstances'
+      ]],
+      ['Dale', ['having fun that race.', '8/10'], [
+        'I decided that I was gonna turn into a skater boy and flipped a few times.'
+      ]]
+    ]],
+    ['greece-cockpit', [
+      ['Hailey', ['I’m glad that Payson got the win', 'the same exact people figure out every week'], [
+        'I feel as though I am definitely NOT competitive or ever in anything when I’m at a non-drafting track and that frustrates me bigly'
+      ]],
+      ['Will', ['finished P3 at the end', 'Stage points were achieved today, but barely.', 'The 33 team overall had a good day today.']],
+      ['Dale', ['OHHHHH BOY.', 'SOMEHOW AGAIN', 'I accidentally fucked Payson over in the last laps and felt very bad.'], [
+        'But then I started fading. And fading. And fading.'
+      ]]
+    ]],
+    ['road-ahead', [
+      ['Hailey', ['I’m not 100% sure where I will go', 'I DEFINITELY do not see me winning a championship anytime soon.'], [
+        'I want to see an improvement and a reason to keep going'
+      ]],
+      ['Will', ['79 points away from the Chase with 3 races left', "And I'm absolutely thinking about returning next season."], [
+        'consistency is key',
+        "I'm looking forward to keep that train moving and hopefully eventually grabbing that first W"
+      ]],
+      ['Dale', ['returning under the GMeA banner and will be running the No. 20 car.'], [
+        'I’m trying to rack up as many non-last place finishes as humanly possible but it’s not gonna be easy.'
+      ]]
+    ]],
+    ['firework', [['Hailey Bell', ['He joined the league and wanted a ride.', 'Expectations are to just have fun and run good.']]]],
+    ['owners-desk', [['Hailey Bell', ['give ourselves the best shot for a championship', 'He is now one spot below the cutoff.'], [
+      'Can’t wait to see what me and him can do together in the Chase'
+    ]]]]
+  ];
+  for (const [id, responses] of interviews) {
+    const quotes = paper.locator(`#${id} .weekly-quote`);
+    assert.deepEqual(await quotes.locator('figcaption strong').allTextContents(), responses.map(([speaker]) => speaker), `${id} interview speakers and order`);
+    for (const [index, [speaker, phrases, pulls = []]] of responses.entries()) {
+      const quote = quotes.nth(index);
+      const statement = clean(await quote.locator('blockquote').innerText());
+      for (const phrase of phrases) assert.ok(statement.includes(phrase), `${id} ${speaker} retains “${phrase}”`);
+      for (const pull of pulls) assert.ok(statement.toLowerCase().includes(pull.toLowerCase()), `${id} pulls directly from ${speaker}’s interview`);
+      assert.deepEqual(await quote.locator('.weekly-quote__pulls p').allTextContents(), pulls.map(pull => `“${pull}”`), `${id} ${speaker} displays every requested excerpt`);
+    }
+  }
+  assert.match(await paper.locator('#eldora-cockpit').innerText(), /Hailey later clarified the contact with Dale.*He didn’t compromise my race/s);
+  for (const id of ['greece', 'greece-cockpit']) {
+    assert.doesNotMatch(await paper.locator(`#${id}`).innerText(), /\b(?:spin(?:ning|s)?|spun)\b/i, 'Will’s Greece spin correction stays in effect');
+  }
+  const closing = paper.locator('#supporters');
+  assert.equal(await closing.locator('blockquote').count(), 0, 'The signed closing is editorial prose');
+  assert.match(await closing.locator('.weekly-prose').innerText(), /We’ll see you at the racetrack!/);
+  assert.equal(await closing.locator('.weekly-section__attribution strong').innerText(), 'Hailey Bell');
+  assert.equal(await closing.locator('.weekly-section__attribution span').innerText(), 'Owner, Aetherwing eMotorsports');
+
   const rows = await paper.locator('table').evaluateAll(tables => tables.map(table =>
     Array.from(table.tBodies[0].rows, row => Array.from(row.cells, cell => cell.textContent.trim()))
   ));
@@ -217,6 +274,8 @@ try {
     await page.setViewportSize({ width, height: 900 });
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `Issue fits at ${width}px`);
     assert.ok(await chartView.isVisible(), `Chart stays interactive at ${width}px`);
+    assert.equal(await paper.locator('.weekly-quote blockquote:visible').count(), 10, `All interviews stay visible at ${width}px`);
+    assert.equal(await paper.locator('.weekly-quote__pulls p:visible').count(), 9, `All pull quotes stay visible at ${width}px`);
   }
 
   await page.emulateMedia({ media: 'print' });
@@ -230,9 +289,17 @@ try {
     assert.match(extraction.stdout, /page\s+1\s+of\s+\d+/i);
     assert.match(extraction.stdout, /The Road Ahead/i);
     assert.match(extraction.stdout, /Firework/);
+    const printed = clean(extraction.stdout);
+    for (const phrase of [
+      'gonna turn into a skater boy', 'OHHHHH BOY.', 'that frustrates me bigly', 'Stage points were achieved today, but barely.',
+      'hopefully eventually grabbing that first W', 'Expectations are to just have fun and run good.',
+      'Can’t wait to see what me and him can do together in the Chase', 'We’ll see you at the racetrack! Hailey Bell Owner, Aetherwing eMotorsports'
+    ]) {
+      assert.ok(printed.includes(phrase), `The PDF retains “${phrase}”`);
+    }
   }
   assert.deepEqual(errors, []);
-  console.log('PASS: Issue 003 release gating, exact racing data, retirement chart, responsive reader, and print.');
+  console.log('PASS: Issue 003 release gating, exact racing data, original interviews, retirement chart, responsive reader, and print.');
 } finally {
   await browser?.close();
   await server?.stop();

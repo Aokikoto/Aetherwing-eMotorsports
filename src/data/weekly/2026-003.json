@@ -7,7 +7,7 @@
     "start": "2026-12-07",
     "end": "2026-12-13"
   },
-  "status": "draft",
+  "status": "published",
   "type": "regular",
   "label": "Regular edition",
   "headline": "The Road Ahead",
@@ -1295,8 +1295,8 @@
       "headline": "From the Madhouse to the Tricky Triangle",
       "deck": "Sunday, December 20, 2026",
       "paragraphs": [
-        "The Super Late Models season concludes at Bowman Gray Stadium. Payson and JJ will contest the championship, while Hailey and Dale have one more opportunity to build on their fourth- and third-place standings positions.",
-        "The Cup Series heads to Pocono Raceway for the first of three remaining regular-season races. Hailey and Dale look to strengthen their places above the Chase cutoff, and Will continues to pursue a berth. A start for Firework would give the newest Aetherwing driver another chance to develop with the team."
+        "The Super Late Models season finale is expected to take place at Bowman Gray Stadium. Payson and JJ will contest the championship, while Hailey and Dale have one more opportunity to build on their fourth- and third-place standings positions.",
+        "The Cup Series is expected to head to Pocono Raceway for the first of three remaining regular-season races. Hailey and Dale look to strengthen their places above the Chase cutoff, and Will continues to pursue a berth. A start for Firework would give the newest Aetherwing driver another chance to develop with the team."
       ],
       "events": [
         {
@@ -1316,7 +1316,7 @@
           "tentative": true
         }
       ],
-      "note": "Start times follow the standing Sunday schedule. Verify the December 20 event details before publication."
+      "note": "The December 20 fixtures are subject to confirmation. Start times follow the standing Sunday schedule."
     },
     {
       "id": "owners-desk",

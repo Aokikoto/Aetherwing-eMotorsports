@@ -52,12 +52,14 @@ if (process.argv[2]) {
   const dist = path.resolve(process.argv[2]);
   await access(path.join(dist, previousPath, 'index.html'));
   const issueFile = path.join(dist, issuePath, 'index.html');
-  if (isPublic) await access(issueFile);
-  else await assert.rejects(access(issueFile), { code: 'ENOENT' }, 'Draft has no production route');
-  for (const entry of ['index.html', 'news/index.html', 'news/weekly/index.html']) {
-    const html = await readFile(path.join(dist, entry), 'utf8');
-    if (isPublic) assert.ok(html.includes(issuePath), `${entry} links to the latest issue`);
-    else {
+  if (isPublic) {
+    await access(issueFile);
+    const archive = await readFile(path.join(dist, archivePath, 'index.html'), 'utf8');
+    assert.ok(archive.includes(issuePath), 'The archive includes the published issue');
+  } else {
+    await assert.rejects(access(issueFile), { code: 'ENOENT' }, 'Draft has no production route');
+    for (const entry of ['index.html', 'news/index.html', 'news/weekly/index.html']) {
+      const html = await readFile(path.join(dist, entry), 'utf8');
       assert.ok(!html.includes(issuePath), `${entry} excludes the unpublished route`);
       assert.ok(!html.toLowerCase().includes(issue.headline.toLowerCase()), `${entry} excludes the unpublished headline`);
     }

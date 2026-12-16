@@ -1,0 +1,75 @@
+---
+import events from '../data/iracing-special-events-2027.json';
+
+const dateLabel = new Intl.DateTimeFormat('en-US', {
+  month: 'short',
+  day: 'numeric',
+  timeZone: 'UTC',
+});
+---
+<section class="section special-events" id="iracing-special-events-2027" aria-labelledby="special-events-title">
+  <div class="shell">
+    <div class="section-head">
+      <h2 class="section-title" id="special-events-title">2027 iRacing Special Events</h2>
+      <p class="lede">Browse iRacing’s event windows, tracks, and eligible car classes. See the <a href="https://www.iracing.com/special-events/">official iRacing calendar</a> for session times.</p>
+    </div>
+
+    <ol class="event-list" role="list">
+      {events.map(({ startDate, endDate, name, venue, classes, format }) => {
+        const sameMonth = startDate.slice(0, 7) === endDate.slice(0, 7);
+        return (
+          <li>
+            <p class="event-window"><time datetime={startDate}>{dateLabel.format(new Date(startDate))}</time>{sameMonth ? '–' : ' – '}<time datetime={endDate}>{sameMonth ? Number(endDate.slice(-2)) : dateLabel.format(new Date(endDate))}</time></p>
+            <div>
+              <h3>{name}</h3>
+              <p>{venue}</p>
+            </div>
+            <p class="event-classes">
+              {classes.join(', ')}
+              {format && <strong>{format}</strong>}
+            </p>
+          </li>
+        );
+      })}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .special-events { scroll-margin-top: 6rem; }
+  .special-events .section-title { font-size: clamp(2.75rem, 5vw, 4.5rem); }
+  .special-events .lede a { color: #a9dfff; }
+  .event-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border: 1px solid #363a3e;
+    background: #0b0d0f;
+  }
+  .event-list li {
+    display: grid;
+    grid-template-columns: 9rem minmax(0, 1fr) minmax(0, .65fr);
+    align-items: baseline;
+    gap: .4rem 1.25rem;
+    padding: .85rem clamp(1rem, 3vw, 1.65rem);
+  }
+  .event-list li + li { border-top: 1px solid #282c30; }
+  .event-list :is(h3, p) { margin: 0; }
+  .event-list h3 {
+    color: #f4f4f2;
+    font: italic 900 1.4rem/1.15 var(--font-condensed);
+  }
+  .event-list p { color: #b9bfc5; }
+  .event-list .event-window {
+    color: #f4f4f2;
+    font: 700 .88rem/1.5 var(--font-mono);
+  }
+  .event-classes strong {
+    display: block;
+    color: #a9dfff;
+    font: 700 .78rem/1.5 var(--font-mono);
+  }
+  @media (max-width: 680px) {
+    .event-list li { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

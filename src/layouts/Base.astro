@@ -28,7 +28,7 @@ const canonical=new URL(Astro.url.pathname,Astro.site).href;
   <div class="ux-app">
     <div class="ux-stage">
       <SiteHeader />
-      <div class="aw-season-banner" data-season-banner role="note" aria-label="Seasonal theme" hidden><i class="aw-season-banner__icon" data-season-icon aria-hidden="true"></i><span data-season-title></span><b data-season-subtitle></b></div>
+      <div class="aw-season-banner" data-season-banner role="note" aria-label="Seasonal theme" hidden><i class="aw-season-banner__icon" data-season-icon aria-hidden="true"></i><span data-season-title></span><b data-season-subtitle></b></div><script is:inline>window.__AETHERWING_APPLY_SEASON__&&window.__AETHERWING_APPLY_SEASON__()</script>
       <main id="main" class="ux-main"><noscript><p class="live-data-note">Bundled snapshot · enable JavaScript to load current published racing data.</p></noscript><slot/></main>
       <footer class="ux-footer">
         <div class="ux-footer__inner">

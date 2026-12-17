@@ -8,6 +8,15 @@
    (--season-primary/-secondary/-tertiary, --site-bg-art) so every
    seasonal takeover and Anniversary Week carries through.
    ========================================================= */
+/* Size-matched fallbacks: while Saira Condensed and Barlow download (display=swap),
+   text wraps the same as it will in the real fonts, so the page does not jump
+   when they arrive. Ratios measured against Arial (Liberation Sans/Roboto as stand-ins);
+   Share Tech Mono runs about 90% of a standard monospace width. */
+@font-face{font-family:'AW Display Fallback';font-style:normal;font-weight:100 900;src:local('Arial Bold'),local('Arial-BoldMT'),local('Liberation Sans Bold'),local('LiberationSans-Bold'),local('Roboto Bold'),local('Roboto-Bold');size-adjust:72%}
+@font-face{font-family:'AW Display Fallback';font-style:italic;font-weight:100 900;src:local('Arial Bold Italic'),local('Arial-BoldItalicMT'),local('Liberation Sans Bold Italic'),local('LiberationSans-BoldItalic'),local('Roboto Bold Italic'),local('Roboto-BoldItalic');size-adjust:73%}
+@font-face{font-family:'AW Body Fallback';font-style:normal;font-weight:100 500;src:local('Arial'),local('ArialMT'),local('Liberation Sans'),local('LiberationSans'),local('Roboto'),local('Roboto-Regular');size-adjust:96%}
+@font-face{font-family:'AW Body Fallback';font-style:normal;font-weight:600 900;src:local('Arial Bold'),local('Arial-BoldMT'),local('Liberation Sans Bold'),local('LiberationSans-Bold'),local('Roboto Bold'),local('Roboto-Bold');size-adjust:91%}
+@font-face{font-family:'AW Mono Fallback';font-style:normal;font-weight:100 900;src:local('Courier New'),local('CourierNewPSMT'),local('Menlo'),local('Menlo-Regular'),local('Liberation Mono'),local('LiberationMono'),local('DejaVu Sans Mono'),local('Roboto Mono');size-adjust:90%}
 :root{
   --ux-accent:var(--season-primary,#e10600);
   --ux-accent-2:var(--season-secondary,#4a6fff);
@@ -15,13 +24,15 @@
   --ux-s1:rgba(17,20,25,.9);--ux-s2:rgba(23,27,33,.94);--ux-s3:#1d2229;--ux-sink:rgba(7,8,10,.72);
   --ux-line:rgba(255,255,255,.08);--ux-line-2:rgba(255,255,255,.15);
   --ux-ink:#f3f4f6;--ux-ink-2:#b8bec6;--ux-ink-3:#808892;
-  --ux-display:'Saira Condensed','Arial Narrow',Arial,sans-serif;
-  --ux-body:'Barlow',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --ux-mono:'Share Tech Mono',ui-monospace,monospace;
+  --ux-display:'Saira Condensed','AW Display Fallback','Arial Narrow',Arial,sans-serif;
+  --ux-body:'Barlow','AW Body Fallback',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --ux-mono:'Share Tech Mono','AW Mono Fallback',ui-monospace,monospace;
   --ux-r:6px;--ux-r-sm:4px;
   --ux-pad:clamp(16px,3.2vw,40px);--ux-max:1240px;
   --ux-stripe:linear-gradient(90deg,var(--ux-accent) 0 38%,#f1f1f1 38% 48%,#7a8087 48% 56%,var(--ux-accent) 56% 72%,var(--ux-accent-2) 72%);
   --ux-ease:cubic-bezier(.2,.8,.2,1);
+  /* Race status colors are functional, not seasonal: they stay the same under every theme. */
+  --ux-status-live:#2fd27a;--ux-status-caution:#f5c518;--ux-status-red:#ff4b3e;--ux-status-postponed:#f0a33a;--ux-status-done:#aab1b9;
 }
 html[data-anniversary-retro="true"]{--ux-accent:var(--retro-red,#e2242b);--ux-accent-2:var(--retro-blue,#2aa8ff);--ux-display:Arial,Helvetica,sans-serif}
 
@@ -195,3 +206,26 @@ html[data-content-state] :is(.aw-next,.ux-upnext-shell):not([data-schedule-state
 .ux .header-chip:not([data-schedule-state="ready"]) b{color:var(--ux-ink-2);font-size:.74rem;letter-spacing:.08em}
 html:not([data-content-state]) :is([data-race-chip],[data-sheet-next])[data-schedule-state="loading"]{display:none!important}
 @media(prefers-reduced-motion:reduce){[data-schedule-state="loading"] .aw-sched-status p:before{animation:none}}
+
+/* Race status semantics. "In progress" comes from the schedule window (no
+   telemetry), so it reads as a time state, never a flag, and keeps the same
+   green under every seasonal theme. Text always carries the state too. */
+:root:not(#ux) .ux .header-chip.is-live{border-color:var(--ux-status-live)}
+:root:not(#ux) .ux .header-chip.is-live i{background:var(--ux-status-live)}
+:root:not(#ux) .ux .header-chip.is-live small{color:var(--ux-status-live)}
+:root:not(#ux) .aw-next.is-live{box-shadow:0 0 0 1px var(--ux-status-live)!important}
+:root:not(#ux) .aw-next.is-live .aw-next__state{color:var(--ux-status-live)}
+:root:not(#ux) .aw-next.is-live .aw-next__state i{background:var(--ux-status-live)}
+:root:not(#ux) .aw-next.is-live .aw-next__live{border-color:color-mix(in srgb,var(--ux-status-live) 55%,transparent);background:color-mix(in srgb,var(--ux-status-live) 8%,#0b0c0f);color:#e9fbf1;font:700 clamp(1.05rem,3.6vw,1.35rem)/1.1 var(--ux-display);letter-spacing:.06em;text-align:center;padding:0 12px}
+:root:not(#ux) .aw-session__inner[data-state="live"] .aw-session__state{color:var(--ux-status-live)}
+:root:not(#ux) .aw-session__inner[data-state="live"] .aw-session__state i{background:var(--ux-status-live)}
+:root:not(#ux) .aw-sheet__next.is-live{border-left-color:var(--ux-status-live)}
+:root:not(#ux) .aw-sheet__next.is-live .aw-sheet__next-clock{color:var(--ux-status-live)}
+
+/* Standalone action links ("Race result →", "View profile ↗", back links) get a
+   24px hit area (WCAG 2.2 target size) without changing how they look. */
+:root:not(#ux) :is(.story-panel,.results-list>article,.aw-lineup__plate,.aw-calendar__recent)>a[href],
+:root:not(#ux) :is(.wrap>a.eyebrow,a.bell-driver-hero__back,a.race-track-source){display:inline-flex;align-items:center;min-height:24px}
+/* The page-intro accent stripe sits on the bottom edge of .wrap; a button that ends the intro
+   (event pages) was sitting on top of it. Give it room. */
+:root:not(#ux) .ux-main .page-intro .wrap>.btn:last-child{margin-bottom:1.1rem}

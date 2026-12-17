@@ -62,3 +62,11 @@
   font-display: swap;
   src: url("/fonts/weekly/share-tech-mono-latin-400-normal.woff2") format("woff2");
 }
+
+/* Size-matched fallbacks (same as ux.css, which this reader does not load), so text
+   wraps the same before and after the fonts above arrive. */
+@font-face{font-family:'AW Display Fallback';font-style:normal;font-weight:100 900;src:local('Arial Bold'),local('Arial-BoldMT'),local('Liberation Sans Bold'),local('LiberationSans-Bold'),local('Roboto Bold'),local('Roboto-Bold');size-adjust:72%}
+@font-face{font-family:'AW Display Fallback';font-style:italic;font-weight:100 900;src:local('Arial Bold Italic'),local('Arial-BoldItalicMT'),local('Liberation Sans Bold Italic'),local('LiberationSans-BoldItalic'),local('Roboto Bold Italic'),local('Roboto-BoldItalic');size-adjust:73%}
+@font-face{font-family:'AW Body Fallback';font-style:normal;font-weight:100 500;src:local('Arial'),local('ArialMT'),local('Liberation Sans'),local('LiberationSans'),local('Roboto'),local('Roboto-Regular');size-adjust:96%}
+@font-face{font-family:'AW Body Fallback';font-style:normal;font-weight:600 900;src:local('Arial Bold'),local('Arial-BoldMT'),local('Liberation Sans Bold'),local('LiberationSans-Bold'),local('Roboto Bold'),local('Roboto-Bold');size-adjust:91%}
+@font-face{font-family:'AW Mono Fallback';font-style:normal;font-weight:100 900;src:local('Courier New'),local('CourierNewPSMT'),local('Menlo'),local('Menlo-Regular'),local('Liberation Mono'),local('LiberationMono'),local('DejaVu Sans Mono'),local('Roboto Mono');size-adjust:90%}

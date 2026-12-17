@@ -4,9 +4,9 @@
   --muted: #525b55;
   --rule: #a7a799;
   --accent: #a13427;
-  --weekly-display: var(--ux-display, 'Saira Condensed', 'Arial Narrow', Arial, sans-serif);
-  --weekly-body: var(--ux-body, 'Barlow', system-ui, -apple-system, 'Segoe UI', sans-serif);
-  --weekly-mono: var(--ux-mono, 'Share Tech Mono', ui-monospace, monospace);
+  --weekly-display: var(--ux-display, 'Saira Condensed', 'AW Display Fallback', 'Arial Narrow', Arial, sans-serif);
+  --weekly-body: var(--ux-body, 'Barlow', 'AW Body Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif);
+  --weekly-mono: var(--ux-mono, 'Share Tech Mono','AW Mono Fallback',ui-monospace, monospace);
   color: var(--ink);
   font-family: var(--weekly-body);
 }
@@ -436,4 +436,11 @@
   .weekly-reader .weekly-progress [data-chart-series][hidden] { display: inline !important; }
   .weekly-reader .weekly-progress [data-chart-key][hidden] { display: flex !important; }
   .weekly-end { margin-bottom: 0; }
+}
+a.weekly-text-link { display: inline-flex; align-items: center; min-height: 24px; }
+
+/* Phones: the toolbar buttons are revealed by script and wrap onto a second row, which pushed
+   the paper down after first paint. Reserve that row up front when scripting is on. */
+@media (scripting: enabled) and (max-width: 419px) {
+  .weekly-toolbar__actions { flex-basis: 100%; min-height: 35px; }
 }

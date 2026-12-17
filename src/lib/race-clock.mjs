@@ -128,10 +128,17 @@ export function countdownParts(event, now = new Date()) {
 
 export const pad = (value) => String(value).padStart(2, '0');
 
+// The schedule can say a session should be running; it cannot say what flag
+// is out. In-progress wording stays schedule-based and never names a flag.
+export function isEventWindow(event = {}) {
+  return Boolean(event.endDate && event.endDate !== event.date) || (!event.startAt && !/\d:\d/.test(event.time || ''));
+}
+export const inProgressLabel = (event) => (isEventWindow(event) ? 'Event window open' : 'Session in progress');
+
 export function compactCountdown(event, now = new Date()) {
   const c = countdownParts(event, now);
   if(c.pending)return 'TIME TBD';
-  if (c.live) return 'LIVE';
+  if (c.live) return 'NOW';
   if (c.d > 0) return `${c.d}D ${pad(c.h)}H`;
   if (c.h > 0) return `${c.h}H ${pad(c.m)}M`;
   return `${c.m}M ${pad(c.s)}S`;

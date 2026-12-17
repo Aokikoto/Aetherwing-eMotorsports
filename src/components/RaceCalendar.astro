@@ -65,7 +65,7 @@ const initialResults = results;
   const completed=(e,now=new Date())=>e.completed===true||/\b(completed|finished)\b/i.test(String(e.status||''))||Boolean(resultFor(e))||(!e.timePending&&end(e)<now);
   const dateLabel=(e,full=false)=>{const d=new Date(`${e.date}T12:00:00Z`);return e.tbd||isNaN(d)?'DATE TBD':full&&e.displayDate?`${e.displayDate} · ${d.getUTCFullYear()}`:d.toLocaleDateString('en-US',{month:'short',day:'numeric',...(full?{year:'numeric'}:{}),timeZone:'UTC'}).toUpperCase();};
   const chronological=(a,b)=>(Number.isFinite(+start(a))?+start(a):Infinity)-(Number.isFinite(+start(b))?+start(b):Infinity);
-  const relative=(ms)=>!Number.isFinite(ms)?'DATE TBD':ms<=0?'LIVE':`${Math.max(1,Math.ceil(ms/86400000))}D`;
+  const relative=(ms)=>!Number.isFinite(ms)?'DATE TBD':ms<=0?'NOW':`${Math.max(1,Math.ceil(ms/86400000))}D`;
   const routeSlug=(e)=>{const slugify=v=>String(v||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/&/g,' and ').replace(/[’']/g,'').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-+|-+$/g,'').toLowerCase();const explicit=slugify(e.routeId||e.eventId||'');if(explicit)return explicit;const league=slugify(e.league||'event')||'event',round=String(e.round||'').match(/(\d+)/);if(round)return `${league}-round-${Number(round[1])}`;return `${league}-${slugify(e.date||'tbd')||'tbd'}`;};
   const url=(e)=>`/event/${routeSlug(e)}/`;
   const syncCanonical=()=>{
@@ -129,13 +129,13 @@ const initialResults = results;
     }).join(''):showFull?'<p class="aw-calendar__empty">No events have been published for this program.</p>':'<p class="aw-calendar__empty">No upcoming races. <a href="#calendar-list" data-calendar-open-full>View full schedule →</a></p>';
     // Include live track/time/status changes without replacing focused links on every clock tick.
     if(renderedList!==markup){renderedList=markup;list.innerHTML=markup;}
-    if(!current){delete hero.dataset.event;hero.innerHTML=`<span class="eyebrow">${esc(names.get(selected)||'ALL SERIES')}</span><h3>SEASON COMPLETE</h3><p>No upcoming events in this program.</p><a href="#calendar-list" data-calendar-open-full>View full schedule →</a>`;}
-    else if(!Number.isFinite(+start(current))){delete hero.dataset.event;hero.innerHTML=`<span class="eyebrow">${esc(names.get(selected)||'ALL SERIES')}</span><h3>DATE TBD</h3><p>${esc(current.title)}</p><a href="${esc(url(current))}">Race weekend →</a>`;}
+    if(!current){delete hero.dataset.event;hero.removeAttribute('data-in-progress');hero.innerHTML=`<span class="eyebrow">${esc(names.get(selected)||'ALL SERIES')}</span><h3>SEASON COMPLETE</h3><p>No upcoming events in this program.</p><a href="#calendar-list" data-calendar-open-full>View full schedule →</a>`;}
+    else if(!Number.isFinite(+start(current))){delete hero.dataset.event;hero.removeAttribute('data-in-progress');hero.innerHTML=`<span class="eyebrow">${esc(names.get(selected)||'ALL SERIES')}</span><h3>DATE TBD</h3><p>${esc(current.title)}</p><a href="${esc(url(current))}">Race weekend →</a>`;}
     else{
       const id=JSON.stringify([selected,current]);
       if(hero.dataset.event!==id){hero.dataset.event=id;hero.innerHTML=`<div class="aw-calendar__hero-top"><span data-calendar-state>UPCOMING</span><small>${esc(current.leagueName||current.league)} · ${esc(current.round||current.status||'RACE')}</small></div><div><p>NEXT IN ${esc(selected==='all'?'AETHERWING':names.get(selected)||selected)}</p><h3>${esc(current.track||current.title)}</h3><h4>${esc(current.title)}</h4><strong data-calendar-clock>—</strong><small>${dateLabel(current)} · ${esc(current.time||'TIME TBD')}</small></div><a href="${esc(url(current))}">Race weekend →</a>`;}
       const diff=Math.max(0,start(current)-now),d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);
-      hero.querySelector('[data-calendar-state]').textContent=current.timePending?'START TIME PENDING':diff===0?'RACE DAY / LIVE':'UPCOMING';hero.querySelector('[data-calendar-clock]').textContent=current.timePending?'TIME TBD':diff===0?'LIVE':`${String(d).padStart(2,'0')}D  ${String(h).padStart(2,'0')}H  ${String(m).padStart(2,'0')}M  ${String(s).padStart(2,'0')}S`;
+      hero.toggleAttribute('data-in-progress',!current.timePending&&diff===0);hero.querySelector('[data-calendar-state]').textContent=current.timePending?'START TIME PENDING':diff===0?'IN PROGRESS':'UPCOMING';hero.querySelector('[data-calendar-clock]').textContent=current.timePending?'TIME TBD':diff===0?'NOW':`${String(d).padStart(2,'0')}D  ${String(h).padStart(2,'0')}H  ${String(m).padStart(2,'0')}M  ${String(s).padStart(2,'0')}S`;
     }
     const recent=visible.filter(e=>completed(e,now)).sort((a,b)=>start(b)-start(a))[0];
     const official=recent&&resultFor(recent),driver=official?.entries?.find(e=>e.featuredDriver)||official?.entries?.[0];

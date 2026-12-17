@@ -291,6 +291,9 @@
   }
 
   document.addEventListener('visibilitychange',syncAtmospherePlayback,{passive:true});
+  // Base.astro calls this again right after the banner's markup, so the banner
+  // is filled before first paint instead of pushing the page down on DOMContentLoaded.
+  window.__AETHERWING_APPLY_SEASON__=apply;
   apply();
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply,{once:true});else apply();
   setInterval(apply,60*1000);

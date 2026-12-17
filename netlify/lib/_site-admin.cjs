@@ -4,6 +4,7 @@ const { appendReviewedResults } = require('../../src/lib/reviewed-results.mjs');
 const { reconcileNovemberSchedule, reconcileNovemberStandings } = require('../../src/lib/november-racing-context.mjs');
 const { reconcileCharterPlans } = require('../../src/lib/charter-plans.mjs');
 const { reconcileUarlReturn } = require('../../src/lib/uarl-d1-return.mjs');
+const { standingsCutoff } = require('../../src/lib/standings-metadata.mjs');
 
 function normalizedName(value='') {
   return String(value).toLowerCase().replace(/[^a-z0-9]+/g,'').replace(/^wispy$/,'hailey');
@@ -18,8 +19,9 @@ function recalcBoardRows(board) {
     row.position=`P${now}`;
     if(old){const move=old-now;row.positionChange=move;}
   });
-  if(board.gapMode==='cutoff'&&Number(board.cutoffAfter)>0&&ranked.length>Number(board.cutoffAfter)){
-    const cutoff=Number(board.cutoffAfter),lastIn=Number(ranked[cutoff-1]?.points||0),firstOut=Number(ranked[cutoff]?.points||0);
+  const cutoff=standingsCutoff(board);
+  if(board.gapMode==='cutoff'&&cutoff>0&&ranked.length>cutoff){
+    const lastIn=Number(ranked[cutoff-1]?.points||0),firstOut=Number(ranked[cutoff]?.points||0);
     ranked.forEach((row,index)=>{const points=Number(row.points||0);row.delta=index<cutoff?`+${Math.max(0,points-firstOut)}`:`${points-lastIn}`;});
   }else if(ranked.length){
     const leader=Number(ranked[0].points||0);ranked.forEach((row,index)=>{row.delta=index===0?'LEADER':`${Number(row.points||0)-leader}`;});

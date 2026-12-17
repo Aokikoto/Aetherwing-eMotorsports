@@ -1,4 +1,4 @@
-import {standingIdentity} from './standings-metadata.mjs';
+import {standingIdentity,standingsCutoff,standingsCutoffIndex,standingsCutoffLabel} from './standings-metadata.mjs';
 
 const leagueAliases={uarl:'uarl-d1',open:'uarl-open',iracing:'iracing-factory'};
 const canonicalLeague=value=>{
@@ -32,7 +32,7 @@ export function homeStandings(boards=[],drivers=[]){
   };
   const focusAssignment=focusRow?matchingAssignment(focusRow):null;
   const teamRows=rows.filter(row=>row?.highlight===true||matchingAssignment(row));
-  const cutoff=table==='chase'?0:league==='nrrs'?5:Number.isInteger(board?.cutoffAfter)&&board.cutoffAfter>0?board.cutoffAfter:0;
+  const cutoff=table==='chase'?0:standingsCutoff(board);
   const regularTitle=board?.title||'Championship standings',chaseTitle=board?.chaseTitle;
   const title=table==='chase'&&chaseTitle&&String(chaseTitle).trim().toLowerCase()!==String(regularTitle).trim().toLowerCase()?`${regularTitle} · ${chaseTitle}`:regularTitle;
   return {
@@ -41,7 +41,8 @@ export function homeStandings(boards=[],drivers=[]){
     subtitle:table==='chase'?(board?.chaseSubtitle||board?.subtitle||''):(board?.subtitle||''),
     status:table==='chase'?'Chase points':(board?.status||'Standings'),
     cutoff,
-    cutoffLabel:cutoff?(league==='nrrs'?'Chase cutoff · Top 5':board?.cutoffLabel||`Chase cutoff · Top ${cutoff}`):'',
+    cutoffIndex:cutoff?standingsCutoffIndex(board,rows):-1,
+    cutoffLabel:cutoff?standingsCutoffLabel(board):'',
     focusRow,leader,focusAssignment,focusGap,
     teamNumbers:[...new Set(teamRows.map(row=>number(row?.number)).filter(Boolean))],
     teamDrivers:[...new Set(teamRows.map(row=>standingIdentity(row)).filter(Boolean))],

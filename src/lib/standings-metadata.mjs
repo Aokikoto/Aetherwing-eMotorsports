@@ -26,6 +26,33 @@ export function standingLabels(row={}){
  return [row?.chaseLocked===true?'CHASE LOCKED':'',row?.regularSeasonChampion===true?'REGULAR-SEASON CHAMPION':''].filter(Boolean);
 }
 
+export function standingsCutoff(board){
+ if(Number.isSafeInteger(board?.chaseSpots)&&board.chaseSpots>=0)return board.chaseSpots;
+ if((board?.league||board?.id)==='nrrs')return 5;
+ return Number.isSafeInteger(board?.cutoffAfter)&&board.cutoffAfter>0?board.cutoffAfter:0;
+}
+
+export function standingsCutoffLabel(board){
+ const cutoff=standingsCutoff(board);
+ if(!cutoff)return '';
+ if(Number.isSafeInteger(board?.chaseSpots)||(board?.league||board?.id)==='nrrs')return `Chase cutoff · Top ${cutoff}`;
+ return board.cutoffLabel||`Chase cutoff · Top ${cutoff}`;
+}
+
+export function standingsCutoffIndex(board,rows=board?.rows||[]){
+ const cutoff=standingsCutoff(board);
+ if(!cutoff)return -1;
+ if(!Number.isSafeInteger(board?.chaseSpots))return cutoff<rows.length?cutoff:-1;
+ let lastQualifier=-1;
+ const firstOutside=rows.findIndex((row,index)=>{
+  const rank=Number(String(row?.position||'').trim().match(/^P?(\d+)$/i)?.[1]);
+  if(row?.unranked||!rank)return false;
+  if(rank<=cutoff)lastQualifier=index;
+  return rank>cutoff&&lastQualifier>=0;
+ });
+ return firstOutside<0?-1:lastQualifier+1;
+}
+
 // A driver can appear in both regular and Chase points. Explicit regular-row
 // metadata wins, including false/Auto. Missing fields can inherit an existing
 // Chase value before an editor adds defaults. Keep the supplied row's points.

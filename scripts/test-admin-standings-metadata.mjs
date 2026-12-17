@@ -226,6 +226,87 @@ try{
    e.set(['rows',e.indexOf('rows','Hailey'),'manufacturer'],'');const automatic=await e.png();assert.ok(automatic.some(call=>call.kind==='image'&&call.src.endsWith('/ford.png')),'Choosing Auto restores latest-result manufacturer inference');assert.deepEqual(e.errors,[]);
   }finally{e.close();}
  }
+ // The league setting controls the public division without editing standings rows.
+ {
+  const boardId='uarl-d1',setting=['chaseSpots'];
+  const selectedBoard=boards=>boards.find(board=>board.id===boardId);
+  const otherCutoffs=boards=>boards.filter(board=>board.id!==boardId).map(({id,cutoffAfter,chaseSpots})=>[id,cutoffAfter,chaseSpots]);
+  const server=backend(published=>{
+   const board=selectedBoard(published.standings);
+   board.cutoffAfter=6;board.cutoffLabel='Chase cutoff · Top 6';
+   board.rows=Array.from({length:12},(_,index)=>({
+    ...row(`Fixture Driver ${index+1}`,`${index+70}`,300-index*10),position:`P${index+1}`,
+    delta:index===0?'LEADER':`-${index*10}`,manufacturer:index===0?'Cadillac':'',
+    chaseLocked:index===0,regularSeasonChampion:index===0
+   }));
+   board.rows.splice(7,0,{
+    ...row('Unranked Fixture','99',0),position:'—',delta:'—',unranked:true,
+    manufacturer:'',chaseEligible:false,chaseLocked:false,regularSeasonChampion:false
+   });
+  });
+  const original=server.initial.standings,originalRows=selectedBoard(original).rows;
+  let e=await editor(server);
+  const publicPage=new JSDOM('<div data-standings-root></div>',{runScripts:'outside-only'});
+  try{
+   const widget=fs.readFileSync(new URL('src/pages/championships/index.astro',root),'utf8').match(/<script>([\s\S]*?)<\/script>/)?.[1];
+   assert.ok(widget,'Public Championships has its live renderer');
+   const page=publicPage.window;
+   page.eval(widget);
+   const publicBoard=()=>page.document.querySelector(`[data-board="${boardId}"]`);
+   const hydrate=()=>{
+    const datasets=require('../netlify/lib/_site-data.cjs')._test.mergeCanonical(server.stored.published);
+    page.dispatchEvent(new page.CustomEvent('aetherwing:content',{detail:datasets}));
+   };
+   const assertDividerAfter=rank=>{
+    const board=publicBoard();assert.ok(board,'The selected league’s standings hydrate');
+    const dividers=board.querySelectorAll('.standings-cutoff');
+    assert.equal(dividers.length,1,'The regular standings show one cutoff');
+    const [divider]=dividers;
+    assert.match(divider.textContent,new RegExp(`Top ${rank}\\b`,'i'));
+    assert.equal(divider.previousElementSibling.querySelector('.standing-row__position').textContent,`P${rank}`);
+    assert.equal(divider.nextElementSibling.querySelector('.standing-row__position').textContent,`P${rank+1}`);
+    assert.deepEqual([...board.querySelectorAll('.standing-row__position')].map(position=>position.textContent),originalRows.map(row=>row.position),'The cutoff preserves supplied row order, including the unranked row');
+   };
+   e.choose(boardId);
+   const cutoff=e.field(setting);
+   assert.equal(cutoff?.type,'number','The selected board offers a numeric Chase field');
+   assert.equal(cutoff.closest('.standings-import-tool'),null,'Chase size is separate from CSV import');
+   assert.deepEqual(server.actions,[],'Viewing the control does not write an override');
+   e.set(setting,10);await e.save();
+   const saved=server.stored;
+   assert.equal(selectedBoard(saved.drafts.standings).chaseSpots,10,'The board’s draft persists the entered integer');
+   assert.deepEqual(selectedBoard(saved.drafts.standings).rows,originalRows,'The draft leaves points, ranks and manual season marks intact');
+   assert.equal(Object.hasOwn(selectedBoard(saved.published.standings),'chaseSpots'),false,'Saving a draft leaves the public setting intact');
+   hydrate();assertDividerAfter(6);
+
+   await e.publish();
+   const published=server.stored.published.standings;
+   assert.equal(selectedBoard(published).chaseSpots,10);
+   assert.deepEqual(selectedBoard(published).rows,originalRows,'Publishing the cutoff does not change standings rows');
+   assert.deepEqual(otherCutoffs(published),otherCutoffs(original),'Other leagues retain their own Chase settings');
+   hydrate();assertDividerAfter(10);
+   const drawing=await e.png();
+   const dividerIndex=drawing.findIndex(call=>call.kind==='text'&&call.text==='CHASE CUTOFF · TOP 10');
+   const p10Index=drawing.findIndex(call=>call.kind==='text'&&call.text==='P10');
+   const p11Index=drawing.findIndex(call=>call.kind==='text'&&call.text==='P11');
+   assert.ok(p10Index>=0&&p10Index<dividerIndex&&dividerIndex<p11Index,'The PNG uses the same P10–P11 cutoff');
+
+   const {validate}=require('../netlify/lib/_content.cjs');
+   for(const invalid of [-1,2.5,'10',null]){
+    const values=clone(published);selectedBoard(values).chaseSpots=invalid;
+    assert.match(validate('standings',values),/whole number/i);
+   }
+
+   e.close();e=await editor(server);e.choose(boardId);
+   assert.equal(e.field(setting).value,'10','The public Chase size reloads in Admin');
+   e.set(setting,0);await e.publish();assert.equal(selectedBoard(server.stored.published.standings).chaseSpots,0);
+   hydrate();assert.equal(publicBoard().querySelector('.standings-cutoff'),null,'An explicit zero hides the public cutoff');
+   e.set(setting,'');await e.publish();
+   assert.equal(Object.hasOwn(selectedBoard(server.stored.published.standings),'chaseSpots'),false,'A blank input clears the explicit override');
+   hydrate();assertDividerAfter(6);
+   assert.deepEqual(e.errors,[]);
+  }finally{e.close();publicPage.window.close();}
+ }
  assert.deepEqual(unhandled,[],'Metadata errors must remain handled inside the isolated editor');
- console.log('PASS: manufacturer/manual-status controls, CSV manufacturer and identity matching, invalid preview isolation, regular/Chase and part-time entry metadata, private/published/reloaded parity, automatic points, and PNG labels. No live writes.');
+ console.log('PASS: manufacturer/manual-status controls, CSV manufacturer and identity matching, invalid preview isolation, regular/Chase and part-time entry metadata, Chase cutoff settings and live placement, private/published/reloaded parity, automatic points, and PNG labels. No live writes.');
 }finally{process.off('unhandledRejection',onUnhandled);}

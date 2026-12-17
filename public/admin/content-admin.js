@@ -582,8 +582,9 @@
     const ranked=board.rows.filter((row)=>!row.unranked).sort((a,b)=>Number(b.points||0)-Number(a.points||0)||String(a.driver||'').localeCompare(String(b.driver||'')));
     const unranked=board.rows.filter((row)=>row.unranked);
     ranked.forEach((row,i)=>{const now=i+1,old=before.get(`${standingName(row.driver)}|${String(row.number||'')}`);row.position=`P${now}`;if(old){const move=old-now;row.positionChange=move;}});
-    if(board.gapMode==='cutoff'&&Number(board.cutoffAfter)>0&&ranked.length>Number(board.cutoffAfter)){
-      const cut=Number(board.cutoffAfter),lastIn=Number(ranked[cut-1]?.points||0),firstOut=Number(ranked[cut]?.points||0);
+    const cut=standingCutoff(board);
+    if(board.gapMode==='cutoff'&&cut>0&&ranked.length>cut){
+      const lastIn=Number(ranked[cut-1]?.points||0),firstOut=Number(ranked[cut]?.points||0);
       ranked.forEach((row,i)=>{const pts=Number(row.points||0);row.delta=i<cut?`+${Math.max(0,pts-firstOut)}`:`${pts-lastIn}`;});
     }else if(ranked.length){const leader=Number(ranked[0].points||0);ranked.forEach((row,i)=>{row.delta=i===0?'LEADER':`${Number(row.points||0)-leader}`;});}
     board.rows=[...ranked,...unranked];
@@ -721,7 +722,7 @@
     commit();const board=current(),old=board.rows||[];
     board.rows=standingsImportPreview.map((row,index)=>{
       const match=matchedStanding(board,row,old,{numberFallback:false})||{};
-      const next={...match,position:row.position||`P${index+1}`,number:row.number||match.number||'',driver:match.driver||row.driver||'',points:Number(row.points||0),delta:row.delta||match.delta||'',positionChange:row.positionChange??match.positionChange??0,chaseEligible:typeof match.chaseEligible==='boolean'?match.chaseEligible:index<Number(board.cutoffAfter||0),highlight:Boolean(match.highlight),...(match.note?{note:match.note}:{})};
+      const next={...match,position:row.position||`P${index+1}`,number:row.number||match.number||'',driver:match.driver||row.driver||'',points:Number(row.points||0),delta:row.delta||match.delta||'',positionChange:row.positionChange??match.positionChange??0,chaseEligible:typeof match.chaseEligible==='boolean'?match.chaseEligible:index<standingCutoff(board),highlight:Boolean(match.highlight),...(match.note?{note:match.note}:{})};
       if(Object.hasOwn(row,'manufacturer'))next.manufacturer=row.manufacturer;
       delete next.pointsPending;
       delete next.unranked;
@@ -849,19 +850,41 @@
     const entries=await Promise.all(Object.entries(standingsManufacturerIconPaths).map(async ([key,src])=>[key,await loadCanvasImage(src)]));
     return Object.fromEntries(entries);
   }
-  function standingsPngCutoff(board){
-    // NRRS graphics have a five-driver Chase. Older saved Admin snapshots may
-    // still contain the historical P6 cutoff; graphics must not inherit it.
-    return board?.league==='nrrs'||board?.id==='nrrs'?5:Number(board?.cutoffAfter||0);
+  function standingCutoff(board){
+    if(Number.isSafeInteger(board?.chaseSpots)&&board.chaseSpots>=0)return board.chaseSpots;
+    // Older NRRS snapshots can still carry the obsolete six-driver cutoff.
+    if((board?.league||board?.id)==='nrrs')return 5;
+    return Number.isSafeInteger(board?.cutoffAfter)&&board.cutoffAfter>0?board.cutoffAfter:0;
+  }
+  const standingRank=row=>row?.unranked?NaN:Number(String(row?.position||'').trim().match(/^P?(\d+)$/i)?.[1]);
+  function standingsPngCutoffIndex(board,rows){
+    const cutoff=standingCutoff(board);
+    if(!cutoff)return -1;
+    if(!Number.isSafeInteger(board?.chaseSpots))return cutoff<rows.length?cutoff:-1;
+    let lastQualifier=-1;
+    const firstOutside=rows.findIndex((row,index)=>{
+      const rank=standingRank(row);
+      if(!rank)return false;
+      if(rank<=cutoff)lastQualifier=index;
+      return rank>cutoff&&lastQualifier>=0;
+    });
+    return firstOutside<0?-1:lastQualifier+1;
+  }
+  function drawStandingsCutoff(ctx,board,accentColor,x,y,width){
+    const cutoff=standingCutoff(board);
+    const label=Number.isSafeInteger(board?.chaseSpots)||(board?.league||board?.id)==='nrrs'
+      ?`Chase cutoff · Top ${cutoff}`:board.cutoffLabel||'Chase cutoff';
+    ctx.save();ctx.strokeStyle=accentColor;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,y-4);ctx.lineTo(x+width,y-4);ctx.stroke();
+    ctx.fillStyle=accentColor;ctx.font='900 13px Arial, sans-serif';ctx.textAlign='right';ctx.fillText(label.toUpperCase(),x+width,y-11);ctx.restore();
   }
   function isChaseDriver(board,row,index){
     if(board?.chaseActive!==true)return false;
     const explicit=String(row?.chaseStatus||'').trim().toUpperCase();
     if(explicit.includes('NOT IN CHASE')||explicit.includes('ELIMINATED'))return false;
-    const cutoff=standingsPngCutoff(board);
-    if(board?.league==='nrrs'||board?.id==='nrrs')return index<cutoff&&row?.chaseEligible!==false;
+    const cutoff=standingCutoff(board),rank=Number.isSafeInteger(board?.chaseSpots)?standingRank(row):index+1;
+    if(board?.league==='nrrs'||board?.id==='nrrs')return rank<=cutoff&&row?.chaseEligible!==false;
     if(explicit==='CHASE')return true;
-    return cutoff>0&&index<cutoff&&row?.chaseEligible!==false;
+    return cutoff>0&&rank<=cutoff&&row?.chaseEligible!==false;
   }
   function drawContained(ctx,image,x,y,width,height){
     if(!image?.naturalWidth||!image?.naturalHeight)return;
@@ -882,7 +905,7 @@
   }
   function paintStandingRow(ctx,row,x,y,w,h,index,board,manufacturerIcons={}){
     row=standingRowMetadata(board,row);
-    const chaseDriver=isChaseDriver(board,row,index),cutoff=standingsPngCutoff(board),outsideCut=cutoff>0&&index>=cutoff,manufacturer=standingManufacturer(board,row),manufacturerKey=standingManufacturerIconKey(board,manufacturer),manufacturerImage=manufacturerIcons[manufacturerKey]||null;
+    const chaseDriver=isChaseDriver(board,row,index),cutoff=standingCutoff(board),rank=Number.isSafeInteger(board?.chaseSpots)?standingRank(row):index+1,outsideCut=cutoff>0&&rank>cutoff,manufacturer=standingManufacturer(board,row),manufacturerKey=standingManufacturerIconKey(board,manufacturer),manufacturerImage=manufacturerIcons[manufacturerKey]||null;
     ctx.save();roundedRect(ctx,x,y,w,h-6,8);ctx.fillStyle=chaseDriver?'rgba(65,54,27,.96)':outsideCut?'rgba(10,12,14,.92)':'rgba(15,19,23,.94)';ctx.fill();
     if(chaseDriver){ctx.fillStyle='#e0c891';ctx.fillRect(x,y,7,h-6);ctx.strokeStyle='rgba(224,200,145,.48)';ctx.lineWidth=1.5;roundedRect(ctx,x+.75,y+.75,w-1.5,h-7.5,8);ctx.stroke();}
     const pad=22,posX=x+pad,moveX=x+86,numX=x+154,iconX=x+232,iconW=70,iconH=36,nameX=x+(manufacturerImage?318:235),pointsX=x+w-190,deltaX=x+w-24,midY=y+(h-6)/2,movement=standingMovement(row.positionChange);
@@ -904,13 +927,17 @@
     if(leagueLogo){roundedRect(ctx,margin,margin+22,148,132,12);ctx.fillStyle='rgba(255,255,255,.07)';ctx.fill();drawContained(ctx,leagueLogo,margin+13,margin+33,122,110);}
     const titleX=margin+(leagueLogo?178:0),titleMax=width-titleX-margin;ctx.textBaseline='alphabetic';ctx.textAlign='left';ctx.fillStyle=accentColor;ctx.font='900 18px Arial, sans-serif';ctx.fillText('OFFICIAL DRIVER STANDINGS',titleX,margin+48);fitCanvasText(ctx,seriesTitle,titleMax,58,'900','Arial Narrow, Arial, sans-serif',30);ctx.fillStyle='#f6f8fa';ctx.fillText(seriesTitle,titleX,margin+112);fitCanvasText(ctx,String(board.subtitle||''),titleMax,25,'700','Arial, sans-serif',17);ctx.fillStyle='#a8b1b7';ctx.fillText(String(board.subtitle||''),titleX,margin+151);ctx.fillStyle=accentColor;ctx.font='900 16px Arial, sans-serif';ctx.fillText('CHASE ACTIVE · REGULAR + CHASE-ONLY POINTS',titleX,margin+184);
     const bodyY=margin+headerHeight,panelW=(width-margin*2-panelGap)/2;
-    const drawPanel=(x,label,subtitle,rows,emptyMessage)=>{
+    const drawPanel=(x,label,subtitle,rows,emptyMessage,cutoffIndex=-1)=>{
       roundedRect(ctx,x,bodyY,panelW,panelHeight,14);ctx.fillStyle='rgba(9,12,15,.94)';ctx.fill();ctx.strokeStyle='rgba(255,255,255,.14)';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle=accentColor;ctx.fillRect(x,bodyY,8,panelHeight);
       ctx.textAlign='left';ctx.fillStyle='#f6f8fa';ctx.font='900 28px Arial Narrow, Arial, sans-serif';ctx.fillText(label.toUpperCase(),x+26,bodyY+38);ctx.fillStyle='#8f999f';ctx.font='800 13px Arial, sans-serif';fitCanvasText(ctx,subtitle||'',panelW-52,13,'800','Arial, sans-serif',11);ctx.fillText(String(subtitle||''),x+26,bodyY+65);
       if(!rows.length){ctx.fillStyle='#849097';ctx.font='800 18px Arial, sans-serif';ctx.fillText(String(emptyMessage||'NO POINTS PUBLISHED YET').toUpperCase(),x+26,bodyY+130);return;}
-      rows.forEach((row,index)=>paintStandingRow(ctx,row,x+18,bodyY+panelHeader+index*rowHeight,panelW-36,rowHeight,index,board,manufacturerIcons));
+      rows.forEach((row,index)=>{
+        const y=bodyY+panelHeader+index*rowHeight;
+        if(index===cutoffIndex)drawStandingsCutoff(ctx,board,accentColor,x+18,y,panelW-36);
+        paintStandingRow(ctx,row,x+18,y,panelW-36,rowHeight,index,board,manufacturerIcons);
+      });
     };
-    drawPanel(margin,'Regular Points',board.subtitle||'Full-season points',regularRows,'No regular points published yet');drawPanel(margin+panelW+panelGap,board.chaseTitle||'Chase Points',board.chaseSubtitle||'Chase-only points',chaseRows,board.chaseEmptyMessage||'No Chase-only points published yet');
+    drawPanel(margin,'Regular Points',board.subtitle||'Full-season points',regularRows,'No regular points published yet',standingsPngCutoffIndex(board,regularRows));drawPanel(margin+panelW+panelGap,board.chaseTitle||'Chase Points',board.chaseSubtitle||'Chase-only points',chaseRows,board.chaseEmptyMessage||'No Chase-only points published yet');
     const footerY=bodyY+panelHeight;ctx.strokeStyle='rgba(255,255,255,.12)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(margin,footerY+18);ctx.lineTo(width-margin,footerY+18);ctx.stroke();ctx.textBaseline='alphabetic';ctx.textAlign='left';ctx.fillStyle='#7f8a91';ctx.font='800 14px Arial, sans-serif';ctx.fillText(`${seriesTitle} · REGULAR + CHASE POINTS`,margin,footerY+53);ctx.textAlign='right';ctx.fillText(`GENERATED ${new Date().toLocaleString('en-US',{dateStyle:'medium',timeStyle:'short'})}`,width-margin,footerY+53);
     const blob=await new Promise((resolve,reject)=>canvas.toBlob((value)=>value?resolve(value):reject(new Error('PNG encoding failed.')),'image/png',1));return {blob,fileName:`${safeExportName(seriesTitle)}-standings.png`,width,height};
   }
@@ -932,14 +959,12 @@
     fitCanvasText(ctx,seriesTitle,titleMax,58,'900','Arial Narrow, Arial, sans-serif',30);ctx.fillStyle='#f6f8fa';ctx.fillText(seriesTitle,titleX,margin+112);
     const roundSummary=standingsRoundSummary(board);fitCanvasText(ctx,roundSummary,titleMax,25,'700','Arial, sans-serif',17);ctx.fillStyle='#a8b1b7';ctx.fillText(String(roundSummary),titleX,margin+151);
     const meta=standingsExportStatus(board);if(meta){ctx.fillStyle=accentColor;ctx.font='900 16px Arial, sans-serif';ctx.fillText(String(meta).toUpperCase(),titleX,margin+184);}
-    const bodyY=margin+headerHeight,colWidth=(width-margin*2-columnGap*(columns-1))/columns;
+    const bodyY=margin+headerHeight,colWidth=(width-margin*2-columnGap*(columns-1))/columns,cutoffIndex=standingsPngCutoffIndex(board,rows);
     for(let col=0;col<columns;col++){
       const x=margin+col*(colWidth+columnGap),start=col*rowsPerColumn,end=Math.min(rows.length,start+rowsPerColumn);
       for(let i=start;i<end;i++){
         const local=i-start,y=bodyY+local*rowHeight;
-        if(standingsPngCutoff(board)>0&&i===standingsPngCutoff(board)){
-          ctx.save();ctx.strokeStyle=accentColor;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,y-4);ctx.lineTo(x+colWidth,y-4);ctx.stroke();ctx.fillStyle=accentColor;ctx.font='900 13px Arial, sans-serif';ctx.textAlign='right';ctx.fillText(String(board.cutoffLabel||'CHASE CUTOFF').toUpperCase(),x+colWidth,y-11);ctx.restore();
-        }
+        if(i===cutoffIndex)drawStandingsCutoff(ctx,board,accentColor,x,y,colWidth);
         paintStandingRow(ctx,rows[i],x,y,colWidth,rowHeight,i,board,manufacturerIcons);
       }
     }
@@ -977,7 +1002,8 @@
     const regularBox=`<div class="standings-import-split"><div class="standings-import-split__head"><span>${isSunoco?'REGULAR POINTS CSV':'STANDINGS CSV'}</span><strong>${isSunoco?'FULL ROSTER / SEASON TOTAL':'CURRENT BOARD'}</strong></div><div class="standings-import-controls"><textarea data-standings-import-text rows="6" placeholder="Position,position_change,number,driver,points,gap,manufacturer\n1,0,42,Will,881,LEADER,Chevrolet\n2,-1,46,Clutch,725,-156,Ford"></textarea><div class="standings-import-actions"><label>Upload CSV / TSV<input type="file" accept=".csv,.tsv,text/csv,text/tab-separated-values,text/plain" data-standings-import-file></label><button type="button" data-standings-import-preview-button>Preview ${isSunoco?'regular ':''}import</button><button type="button" data-standings-import-apply>Apply ${isSunoco?'regular ':''}preview</button>${!isSunoco?'<button type="button" data-standings-apply-results>Apply waiting race points</button><button type="button" data-standings-recalc>Recalculate order + gaps</button><button type="button" data-standings-export>Generate standings PNG</button>':''}</div></div><div data-standings-import-preview></div></div>`;
     const chaseBox=isSunoco?`<div class="standings-import-split is-chase"><div class="standings-import-split__head"><span>CHASE-ONLY POINTS CSV</span><strong>SEPARATE FROM REGULAR POINTS</strong></div><div class="standings-import-controls"><textarea data-sunoco-chase-import-text rows="6" placeholder="Position,Number,Driver,Points,Gap,Manufacturer\nP1,42,Will,120,LEADER,Chevrolet\nP2,46,Clutch,111,-9,Ford"></textarea><div class="standings-import-actions"><label>Upload Chase CSV / TSV<input type="file" accept=".csv,.tsv,text/csv,text/tab-separated-values,text/plain" data-sunoco-chase-import-file></label><button type="button" data-sunoco-chase-import-preview-button>Preview Chase import</button><button type="button" data-sunoco-chase-import-apply>Apply Chase preview</button><button type="button" data-sunoco-chase-recalc>Recalculate Chase order + gaps</button></div></div><div data-sunoco-chase-import-preview></div></div>`:'';
     panel.innerHTML=`<div class="standings-import-head"><div><span>${isSunoco?'DUAL SUNOCO POINTS':'AUTOMATED STANDINGS'}</span><h3>Import / advance ${esc(board.title||board.id)}</h3><p>${isSunoco?'Regular points and Chase-only points are independent datasets. Paste each CSV into its own box; publishing keeps both and the generated PNG shows them side by side.':'Paste a league table from Discord, Google Sheets, or Excel. CSV/TSV and simple position-driver-points lines are detected automatically.'}</p><p>Add Manufacturer as the optional last CSV column. Leave it blank to keep the current make, or enter Auto to clear it. Use 0 or - in position_change for no movement.</p></div><strong>${board.autoPoints?'AUTO POINTS ON':'MANUAL ONLY'}</strong></div>${isSunoco?`<div class="standings-import-dual">${regularBox}${chaseBox}</div><div class="standings-import-shared-actions"><button type="button" data-standings-apply-results>Apply waiting race points</button><button type="button" data-standings-recalc>Recalculate regular order + gaps</button><button type="button" data-standings-export>Generate dual standings PNG</button></div>`:regularBox}<div class="standings-export-preview" data-standings-export-preview></div><p class="standings-import-foot">Last applied result: ${esc(board.lastResultDate||'none')} ${board.lastResultScheduleId?`· ${esc(board.lastResultScheduleId)}`:''}.${isSunoco?' Regular and Chase points publish together but remain separate.':' Publishing Race Results automatically advances boards with Auto Points enabled.'}</p>`;
-    host.prepend(panel);drawStandingsImportPreview(standingsImportPreview);if(isSunoco)drawStandingsImportPreview(sunocoChaseImportPreview,{selector:'[data-sunoco-chase-import-preview]',sourceRows:board.chaseRows||[],label:'Chase-only rows'});
+    host.querySelector('[data-standing-chase-spots]').closest('label').after(panel);
+    drawStandingsImportPreview(standingsImportPreview);if(isSunoco)drawStandingsImportPreview(sunocoChaseImportPreview,{selector:'[data-sunoco-chase-import-preview]',sourceRows:board.chaseRows||[],label:'Chase-only rows'});
     // Phone typing mode expands the focused CSV textarea. Keep it focused
     // through the tap so its collapse cannot move the button before click.
     panel.addEventListener('pointerdown',event=>{
@@ -1175,6 +1201,7 @@
       if (type==='nullable' && !value) value=null;
       if(type==='nullable-number')value=field.value.trim()===''?null:Number(field.value);
       if(key==='results'&&path.at(-1)==='finishStatus'&&value===''){delete valueAt(current(),path.slice(0,-1)).finishStatus;return;}
+      if(key==='standings'&&path.length===1&&path[0]==='chaseSpots'&&value===null){delete current().chaseSpots;return;}
       assign(current(),path,value);
     });
     if(key==='alliances'&&current()&&!String(current().id||'').trim()&&current().name)current().id=slugifyResultPart(current().name);
@@ -1217,7 +1244,7 @@
   function fields(value,path=[]) {
     const standingRow=key==='standings'&&path.length===2&&['rows','chaseRows'].includes(path[0]);
     const partTimeRow=key==='standings'&&path.length===3&&path[0]==='ptEntry'&&path[1]==='drivers';
-    if(key==='standings'&&path.length===0)value={featuredOnHome:false,...(Array.isArray(value.chaseRows)?{homeTable:'regular'}:{}),...value};
+    if(key==='standings'&&path.length===0)value={chaseSpots:null,featuredOnHome:false,...(Array.isArray(value.chaseRows)?{homeTable:'regular'}:{}),...value};
     else if(standingRow)value={manufacturer:'',chaseLocked:false,regularSeasonChampion:false,...value};
     else if(partTimeRow)value={manufacturer:'',...value};
     const archiveResult=key==='results'&&['official-recap','official-result'].includes(current()?.pointsSource)&&current()?.coverage==='team-only'&&current()?.standingsMode==='record-only';
@@ -1231,6 +1258,11 @@
       if(['drivers','roster-profiles'].includes(key)&&k==='currentRosterRevision')return '';
       if(['drivers','roster-profiles','charters','competitions'].includes(key)&&k==='currentUarlRevision')return '';
       const p=[...path,k], attr=`data-field-path="${esc(JSON.stringify(p))}"`, pretty=fieldLabel(k), help=helpFor(k);
+      if(key==='standings'&&path.length===0&&k==='chaseSpots'){
+        const fallback=standingCutoff({...value,chaseSpots:null});
+        return shell('Drivers in the Chase',`<input ${attr} data-field-type="nullable-number" data-standing-chase-spots type="number" min="0" step="1" value="${esc(v??'')}" placeholder="${fallback}">`,'Enter the number of drivers above the cutoff. Use 0 to hide the line or leave it blank to use the league default.');
+      }
+      if(key==='standings'&&path.length===0&&['cutoffAfter','cutoffLabel'].includes(k))return '';
       if(key==='standings'&&path.length===0&&k==='featuredOnHome'){
         return `<label class="content-check admin-toggle"><input type="checkbox" ${attr} data-field-type="boolean" data-home-standings-feature ${v===true?'checked':''}><span><b>${esc(pretty)}</b><small>Choose this standings board for the homepage. Selecting it clears other boards. Without an explicit selection, NRRS remains the default. The first highlighted driver is featured; otherwise the points leader.</small></span></label>`;
       }

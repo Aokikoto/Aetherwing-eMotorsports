@@ -255,6 +255,7 @@ function validate(key, data, registry={}, context={}) {
     if (key === 'driver-profiles' && !Array.isArray(row.stats)) return 'Driver stats must be a list.';
     if (key === 'standings' && (!Array.isArray(row.rows) || row.rows.some((r) => !(r?.pointsPending===true && r?.points==null) && !Number.isFinite(r?.points)) || (Array.isArray(row.chaseRows) && row.chaseRows.some((r)=>!(r?.pointsPending===true && r?.points==null) && !Number.isFinite(r?.points))))) return 'Standings rows need numeric points (or an explicit pending placeholder before the first full-roster import).';
     if(key==='standings') {
+      if(Object.hasOwn(row,'chaseSpots')&&(!Number.isSafeInteger(row.chaseSpots)||row.chaseSpots<0))return 'Drivers in the Chase must be a whole number of zero or more.';
       if(Object.hasOwn(row,'featuredOnHome')&&typeof row.featuredOnHome!=='boolean')return 'Standings featuredOnHome must be a true/false value.';
       if(Object.hasOwn(row,'homeTable')&&!['regular','chase'].includes(row.homeTable))return 'Homepage standings table must be regular or chase.';
       if(row.homeTable==='chase'&&!Array.isArray(row.chaseRows))return 'Homepage Chase points need a separate Chase standings list.';

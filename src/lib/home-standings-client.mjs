@@ -19,12 +19,12 @@ function movement(value) {
 export function timingTowerRows(model) {
   if (!model.rows.length) return '<li class="aw-tower__gap" data-home-standings-empty style="padding:1rem 14px">No published standings for this table.</li>';
   const teamKeys = new Set(model.teamKeys), isTeam = row => row.highlight === true || teamKeys.has(homeStandingKey(row));
-  const showTop = Math.max(model.cutoff + 1,6), picked = model.rows.map((row,index) => ({row,index})).filter(({row,index}) => index < showTop || isTeam(row));
+  const showTop = Math.max(model.cutoffIndex + 1,6), picked = model.rows.map((row,index) => ({row,index})).filter(({row,index}) => index < showTop || isTeam(row));
   let previous = -1;
   return picked.map(({row,index}) => {
     const skipped = previous >= 0 && index - previous > 1 ? '<li class="aw-tower__gap" aria-hidden="true"><span>⋮</span></li>' : '';
     previous = index;
-    const move = movement(row.positionChange), classes = [isTeam(row) ? 'is-team' : '',model.cutoff > 0 && index === model.cutoff ? 'is-cut' : ''].filter(Boolean).join(' ');
+    const move = movement(row.positionChange), classes = [isTeam(row) ? 'is-team' : '',index === model.cutoffIndex ? 'is-cut' : ''].filter(Boolean).join(' ');
     const difference = hasPoints(row) && hasPoints(model.leader) ? row.points - model.leader.points : null;
     const gap = difference === null ? '—' : index === 0 ? 'LEADER' : difference > 0 ? `+${difference}` : String(difference);
     const labels = standingLabels(standingMetadata(model.board,row));

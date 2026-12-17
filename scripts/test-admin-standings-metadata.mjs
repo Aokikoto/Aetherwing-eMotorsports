@@ -71,9 +71,12 @@ async function editor(server){
  const read=(list,driver)=>{const index=indexOf(list,driver);return {driver:field([list,index,'driver'])?.value??rows(list).find(row=>row.index===index)?.driver,points:field([list,index,'points'])?Number(field([list,index,'points']).value):undefined,manufacturer:field([list,index,'manufacturer'])?.value,chaseLocked:field([list,index,'chaseLocked'])?.checked,regularSeasonChampion:field([list,index,'regularSeasonChampion'])?.checked};};
  const save=async()=>{$('[data-content-form]').dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));await wait(()=>!$('[data-content-editor]').inert&&/^PRIVATE DRAFT SAVED/.test($('[data-content-save-feedback]').textContent),'Private standings draft saved');};
  const publish=async()=>{$('[data-content-publish]').click();await wait(()=>!$('[data-content-editor]').inert&&/^PUBLISHED ·/.test($('[data-content-save-feedback]').textContent),'Standings publication verified');};
- const importRows=(csv,chase=false)=>{const prefix=chase?'data-sunoco-chase-import':'data-standings-import';$(`[${prefix}-text]`).value=csv;$(`[${prefix}-preview-button]`).click();assert.match($(`[${prefix}-preview]`).textContent,/ROWS READY/);$(`[${prefix}-apply]`).click();};
+ const importPrefix=chase=>chase?'data-sunoco-chase-import':'data-standings-import';
+ const previewImport=(csv,chase=false)=>{const prefix=importPrefix(chase);$(`[${prefix}-text]`).value=csv;$(`[${prefix}-preview-button]`).click();return $(`[${prefix}-preview]`).textContent;};
+ const applyImport=(chase=false)=>$(`[${importPrefix(chase)}-apply]`).click();
+ const importRows=(csv,chase=false)=>{const preview=previewImport(csv,chase);assert.match(preview,/ROWS READY/);applyImport(chase);return preview;};
  const png=async()=>{const previous=$('[data-standings-export-preview] img')?.getAttribute('src');draws.length=0;$('[data-standings-export]').click();await wait(()=>!$('[data-standings-export]').disabled&&!!$('[data-standings-export-preview] img')&&$('[data-standings-export-preview] img').getAttribute('src')!==previous,'A fresh PNG drawing completed');return clone(draws);};
- return {w,$,field,set,choose,rows,indexOf,read,save,publish,importRows,png,wait,errors,close:()=>w.close()};
+ return {w,$,field,set,choose,rows,indexOf,read,save,publish,previewImport,applyImport,importRows,png,wait,errors,close:()=>w.close()};
 }
 const optionsByBoard={nrrs:['Ford','Chevrolet','Toyota','Cadillac'],uarl:['Ford','Chevrolet','Toyota','Cadillac'],'uarl-d1':['Ford','Chevrolet','Toyota','Cadillac'],kmart:['Ford','Chevrolet','Toyota','Dodge'],sunoco:['Ford','Chevrolet','Toyota','RAM']};
 const assertOptions=(select,expected)=>{assert.ok(select,'Manufacturer is an editable select');assert.equal(select.tagName,'SELECT');assert.equal(select.options[0].value,'','Legacy rows retain an Auto/Not set option');assert.match(select.options[0].textContent,/auto|not set/i);assert.deepEqual([...select.options].filter(option=>option.value).map(option=>option.value).sort(),[...expected].sort());assert.equal([...select.options].find(option=>option.value==='Chevrolet').textContent.trim(),'Chevy','Chevy is the displayed label, Chevrolet is stored');};
@@ -111,6 +114,10 @@ try{
      const rendered=page.window.document.querySelector('[data-board="kmart"]');assert.ok(rendered);assert.equal(rendered.querySelector('.standings-pt__driver img')?.getAttribute('alt'),'Toyota','Public PT card uses its own make instead of the same named regular driver');assert.equal(rendered.querySelector('.standings-board__rows img')?.getAttribute('alt'),'Ford','Public regular row retains its separate Ford make');
     }finally{page.window.close();}
    }
+   e.importRows('Position,Number,Driver,Points,Gap,Manufacturer\n1,88,Fixture Alpha,100,LEADER,Chevy\n2,89,Fixture Beta,90,-10,');
+   await e.save();const imported=server.stored.drafts.standings.find(board=>board.id==='kmart');
+   assert.equal(imported.rows[0].manufacturer,'Chevrolet');assert.equal(imported.chaseRows[0].manufacturer,'Chevrolet');
+   assert.deepEqual(imported.ptEntry,board.ptEntry,'A regular CSV make preserves the same driver’s separate part-time entry');
    assert.deepEqual(e.errors,[]);
   }finally{e.close();}
  }
@@ -157,13 +164,52 @@ try{
    e.set(['rows',index,'driver'],'Brand New Driver');e.set(['rows',index,'number'],'99');e.set(['rows',index,'points'],42);e.set(['rows',index,'manufacturer'],'Chevrolet');await e.save();assert.equal(server.stored.drafts.standings.find(board=>board.id==='nrrs').rows.find(row=>row.driver==='Brand New Driver').manufacturer,'Chevrolet');assert.deepEqual(e.errors,[]);
   }finally{e.close();}
  }
+ // Optional manufacturers preserve the standings columns. Failed previews
+ // discard any earlier ready-to-apply rows.
+ {
+  const server=backend(),e=await editor(server);try{
+   e.choose('nrrs');e.set(['rows',e.indexOf('rows','Will'),'manufacturer'],'Ford');
+   const preview=e.importRows('Position,position_change,Number,Driver,Points,Gap,Manufacturer\n1,0,32,Wispy,"2,027",LEADER, chev \n2,-,94,Will,2026,-1,\n3,—,77,"New Driver, Jr.",2025,-2,CADILLAC');
+   assert.match(preview,/Chevy|Chevrolet/i);assert.match(preview,/Cadillac/i);
+   await e.save();let board=server.stored.drafts.standings.find(board=>board.id==='nrrs');
+   assert.deepEqual(board.rows.map(({position,number,driver,points,delta,positionChange,manufacturer})=>[position,number,driver,points,delta,positionChange,manufacturer]),[
+    ['P1','32','Hailey',2027,'LEADER',0,'Chevrolet'],['P2','94','Will',2026,'-1',0,'Ford'],['P3','77','New Driver, Jr.',2025,'-2',0,'Cadillac']
+   ],'Manufacturers, quoted points, explicit gaps, and no-movement values stay in their own columns');
+
+   assert.match(e.previewImport('Position,Driver,Points,Gap,Mfr\n1,Wispy,100,LEADER,Toyota'),/ROWS READY/);
+   const beforeReject=e.read('rows','Hailey'),storedBeforeReject=server.stored;
+   const rejected=e.previewImport('Position,Driver,Points,Gap,Mfr\n1,Wispy,90,LEADER,Toyota\n2,Will,88,-2,Dodge');
+   assert.doesNotMatch(rejected,/ROWS READY/);
+   assert.match(`${rejected} ${e.$('[data-content-status]').textContent}`,/manufacturer|Dodge/i);
+   e.applyImport();assert.deepEqual(e.read('rows','Hailey'),beforeReject,'An invalid manufacturer clears any prior valid preview');
+   assert.equal(e.rows('rows').length,3,'Invalid imports leave all current rows in place');
+   assert.deepEqual(server.stored,storedBeforeReject,'A rejected preview performs no draft or publish writes');
+
+   e.importRows('Driver\tMfr\tPoints\tPosition\tGap\nWispy\tAuto\t2027\t1\tLEADER\nWill\t\t2026\t2\t-1');
+   assert.equal(e.read('rows','Hailey').manufacturer,'');assert.equal(e.read('chaseRows','Wispy').manufacturer,'','Explicit Auto clears the matched regular and Chase makes');
+   assert.equal(e.read('rows','Will').manufacturer,'Ford','A blank manufacturer keeps the existing selection');
+
+   e.importRows('1,+1,32,Wispy,2027,LEADER,Chevy\n2,94,Will,2026,-1,\n3,"New Driver, Jr.",2025,-2,Cadillac\n4,Compact Driver,2024,Toyota\n5,Legacy Driver,2023');
+   await e.save();board=server.stored.drafts.standings.find(board=>board.id==='nrrs');
+   assert.deepEqual(board.rows.map(({driver,points,manufacturer})=>[driver,points,manufacturer??'']),[
+    ['Hailey',2027,'Chevrolet'],['Will',2026,'Ford'],['New Driver, Jr.',2025,'Cadillac'],['Compact Driver',2024,'Toyota'],['Legacy Driver',2023,'']
+   ],'Headerless long and compact records accept a trailing manufacturer while a legacy row can end in points');
+   assert.equal(board.rows[0].positionChange,1);assert.equal(board.rows[1].delta,'-1');assert.deepEqual(e.errors,[]);
+  }finally{e.close();}
+ }
  // Explicit false and blank on regular Sunoco rows beat older Chase metadata.
  {
   const server=backend(),e=await editor(server);try{
    e.choose('sunoco');e.importRows('Position,Number,Driver,Points,Gap\n1,54,Wispy,121,LEADER\n2,42,Will,111,-10',true);
    assert.equal(e.read('chaseRows','Hailey').manufacturer,'RAM');assert.equal(e.read('chaseRows','Hailey').chaseLocked,false);assert.equal(e.read('chaseRows','Hailey').regularSeasonChampion,false);
    e.set(['rows',e.indexOf('rows','Hailey'),'manufacturer'],'');e.importRows('Position,Number,Driver,Points,Gap\n1,54,Hailey,130,LEADER\n2,42,Will,119,-11',true);assert.equal(e.read('chaseRows','Hailey').manufacturer,'','Cleared regular make stays Auto instead of reviving the stale Chase make');
-   e.$('[data-sunoco-chase-recalc]').click();assert.equal(e.read('chaseRows','Hailey').chaseLocked,false);assert.equal(e.read('chaseRows','Hailey').regularSeasonChampion,false);await e.publish();assert.equal(server.stored.published.standings.find(board=>board.id==='sunoco').chaseRows.find(row=>/hailey|wispy/i.test(row.driver)).chaseLocked,false);assert.deepEqual(e.errors,[]);
+   const regularPoints=e.read('rows','Hailey').points;
+   e.importRows('Position,Number,Driver,Points,Gap,Make\n1,54,Wispy,140,LEADER,RAM\n2,42,Will,119,-21,',true);
+   assert.equal(e.read('chaseRows','Hailey').manufacturer,'RAM');assert.equal(e.read('rows','Hailey').manufacturer,'RAM','An explicit Chase make updates the alias-matched regular row');
+   assert.equal(e.read('rows','Hailey').points,regularPoints,'A Chase CSV does not update regular points');
+   e.$('[data-sunoco-chase-recalc]').click();assert.equal(e.read('chaseRows','Hailey').chaseLocked,false);assert.equal(e.read('chaseRows','Hailey').regularSeasonChampion,false);
+   await e.publish();const published=server.stored.published.standings.find(board=>board.id==='sunoco'),imported=published.chaseRows.find(row=>/hailey|wispy/i.test(row.driver));
+   assert.equal(imported.chaseLocked,false);assert.equal(imported.points,140);assert.equal(imported.manufacturer,'RAM');assert.deepEqual(e.errors,[]);
   }finally{e.close();}
  }
  // Recalculation/result advancement retains the manual fields. The PNG path
@@ -180,6 +226,87 @@ try{
    e.set(['rows',e.indexOf('rows','Hailey'),'manufacturer'],'');const automatic=await e.png();assert.ok(automatic.some(call=>call.kind==='image'&&call.src.endsWith('/ford.png')),'Choosing Auto restores latest-result manufacturer inference');assert.deepEqual(e.errors,[]);
   }finally{e.close();}
  }
+ // The league setting controls the public division without editing standings rows.
+ {
+  const boardId='uarl-d1',setting=['chaseSpots'];
+  const selectedBoard=boards=>boards.find(board=>board.id===boardId);
+  const otherCutoffs=boards=>boards.filter(board=>board.id!==boardId).map(({id,cutoffAfter,chaseSpots})=>[id,cutoffAfter,chaseSpots]);
+  const server=backend(published=>{
+   const board=selectedBoard(published.standings);
+   board.cutoffAfter=6;board.cutoffLabel='Chase cutoff · Top 6';
+   board.rows=Array.from({length:12},(_,index)=>({
+    ...row(`Fixture Driver ${index+1}`,`${index+70}`,300-index*10),position:`P${index+1}`,
+    delta:index===0?'LEADER':`-${index*10}`,manufacturer:index===0?'Cadillac':'',
+    chaseLocked:index===0,regularSeasonChampion:index===0
+   }));
+   board.rows.splice(7,0,{
+    ...row('Unranked Fixture','99',0),position:'—',delta:'—',unranked:true,
+    manufacturer:'',chaseEligible:false,chaseLocked:false,regularSeasonChampion:false
+   });
+  });
+  const original=server.initial.standings,originalRows=selectedBoard(original).rows;
+  let e=await editor(server);
+  const publicPage=new JSDOM('<div data-standings-root></div>',{runScripts:'outside-only'});
+  try{
+   const widget=fs.readFileSync(new URL('src/pages/championships/index.astro',root),'utf8').match(/<script>([\s\S]*?)<\/script>/)?.[1];
+   assert.ok(widget,'Public Championships has its live renderer');
+   const page=publicPage.window;
+   page.eval(widget);
+   const publicBoard=()=>page.document.querySelector(`[data-board="${boardId}"]`);
+   const hydrate=()=>{
+    const datasets=require('../netlify/lib/_site-data.cjs')._test.mergeCanonical(server.stored.published);
+    page.dispatchEvent(new page.CustomEvent('aetherwing:content',{detail:datasets}));
+   };
+   const assertDividerAfter=rank=>{
+    const board=publicBoard();assert.ok(board,'The selected league’s standings hydrate');
+    const dividers=board.querySelectorAll('.standings-cutoff');
+    assert.equal(dividers.length,1,'The regular standings show one cutoff');
+    const [divider]=dividers;
+    assert.match(divider.textContent,new RegExp(`Top ${rank}\\b`,'i'));
+    assert.equal(divider.previousElementSibling.querySelector('.standing-row__position').textContent,`P${rank}`);
+    assert.equal(divider.nextElementSibling.querySelector('.standing-row__position').textContent,`P${rank+1}`);
+    assert.deepEqual([...board.querySelectorAll('.standing-row__position')].map(position=>position.textContent),originalRows.map(row=>row.position),'The cutoff preserves supplied row order, including the unranked row');
+   };
+   e.choose(boardId);
+   const cutoff=e.field(setting);
+   assert.equal(cutoff?.type,'number','The selected board offers a numeric Chase field');
+   assert.equal(cutoff.closest('.standings-import-tool'),null,'Chase size is separate from CSV import');
+   assert.deepEqual(server.actions,[],'Viewing the control does not write an override');
+   e.set(setting,10);await e.save();
+   const saved=server.stored;
+   assert.equal(selectedBoard(saved.drafts.standings).chaseSpots,10,'The board’s draft persists the entered integer');
+   assert.deepEqual(selectedBoard(saved.drafts.standings).rows,originalRows,'The draft leaves points, ranks and manual season marks intact');
+   assert.equal(Object.hasOwn(selectedBoard(saved.published.standings),'chaseSpots'),false,'Saving a draft leaves the public setting intact');
+   hydrate();assertDividerAfter(6);
+
+   await e.publish();
+   const published=server.stored.published.standings;
+   assert.equal(selectedBoard(published).chaseSpots,10);
+   assert.deepEqual(selectedBoard(published).rows,originalRows,'Publishing the cutoff does not change standings rows');
+   assert.deepEqual(otherCutoffs(published),otherCutoffs(original),'Other leagues retain their own Chase settings');
+   hydrate();assertDividerAfter(10);
+   const drawing=await e.png();
+   const dividerIndex=drawing.findIndex(call=>call.kind==='text'&&call.text==='CHASE CUTOFF · TOP 10');
+   const p10Index=drawing.findIndex(call=>call.kind==='text'&&call.text==='P10');
+   const p11Index=drawing.findIndex(call=>call.kind==='text'&&call.text==='P11');
+   assert.ok(p10Index>=0&&p10Index<dividerIndex&&dividerIndex<p11Index,'The PNG uses the same P10–P11 cutoff');
+
+   const {validate}=require('../netlify/lib/_content.cjs');
+   for(const invalid of [-1,2.5,'10',null]){
+    const values=clone(published);selectedBoard(values).chaseSpots=invalid;
+    assert.match(validate('standings',values),/whole number/i);
+   }
+
+   e.close();e=await editor(server);e.choose(boardId);
+   assert.equal(e.field(setting).value,'10','The public Chase size reloads in Admin');
+   e.set(setting,0);await e.publish();assert.equal(selectedBoard(server.stored.published.standings).chaseSpots,0);
+   hydrate();assert.equal(publicBoard().querySelector('.standings-cutoff'),null,'An explicit zero hides the public cutoff');
+   e.set(setting,'');await e.publish();
+   assert.equal(Object.hasOwn(selectedBoard(server.stored.published.standings),'chaseSpots'),false,'A blank input clears the explicit override');
+   hydrate();assertDividerAfter(6);
+   assert.deepEqual(e.errors,[]);
+  }finally{e.close();publicPage.window.close();}
+ }
  assert.deepEqual(unhandled,[],'Metadata errors must remain handled inside the isolated editor');
- console.log('PASS: authenticated manufacturer/manual-status controls, league-specific Chevy/canonical values, regular/Chase alias sync, board-only champion selection, private/published/reloaded parity, safe CSV identity matching, fresh rows, Sunoco explicit-false/blank precedence, auto-points retention and PNG labels/make precedence. No live writes.');
+ console.log('PASS: manufacturer/manual-status controls, CSV manufacturer and identity matching, invalid preview isolation, regular/Chase and part-time entry metadata, Chase cutoff settings and live placement, private/published/reloaded parity, automatic points, and PNG labels. No live writes.');
 }finally{process.off('unhandledRejection',onUnhandled);}

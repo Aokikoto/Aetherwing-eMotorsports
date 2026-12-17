@@ -712,7 +712,7 @@ console.log('Hailey identity accents verified: subtle, profile-only, and compati
   }
   if(!dataLayer.includes("result?.modified !== true")||!dataLayer.includes("result.etag.trim()")||!dataLayer.includes("confirmed.etag !== result.etag")||!dataLayer.includes("JSON.stringify(confirmed.data) !== JSON.stringify(registry)"))throw Error('Admin writes must verify durable storage readback.');
   if(!adminHandler.includes('STORAGE_WRITE_UNVERIFIED'))throw Error('Admin must report unverified storage writes as failures.');
-  if(!adminUi.includes("function standingsPngCutoff(board)")||!adminUi.includes("?5:Number(board?.cutoffAfter||0)")||!adminUi.includes("i===standingsPngCutoff(board)"))throw Error('NRRS PNG cutoff must remain at P5 even for older published boards.');
+  if(!adminUi.includes("function standingCutoff(board)")||!adminUi.includes("if((board?.league||board?.id)==='nrrs')return 5;")||!adminUi.includes("if(i===cutoffIndex)drawStandingsCutoff("))throw Error('Standings PNG must honor the league cutoff and default older NRRS boards to P5.');
   if(!adminUi.includes('verifyPublicRevision(expectedRevision,dataset,publishedData)')||!adminUi.includes('public site is NOT confirmed updated'))throw Error('Admin must check the live content feed after publishing.');
 }
 console.log('Main-site Admin verified: durable storage writes, public-feed checks, and NRRS P5 PNG cutoff.');

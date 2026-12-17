@@ -238,14 +238,21 @@
       });
     }
 
+    function reconcileUarlStandings(boards=[]){
+      if(!Array.isArray(boards))return boards;
+      return boards.map(board=>['uarl','uarl-d1'].includes(board?.league||board?.id)&&/^D1 POSTPONED$/i.test(String(board.status||'').trim())
+        ? {...board,status:''}
+        : board);
+    }
+
     function reconcileUarlReturn(datasets={}){
       const next={...datasets};
-      for(const [key,repair] of [['drivers',reconcileUarlAssignments],['charters',reconcileUarlCharters],['competitions',reconcileUarlCompetitions],['roster-profiles',reconcileUarlProfiles]]){
+      for(const [key,repair] of [['drivers',reconcileUarlAssignments],['charters',reconcileUarlCharters],['competitions',reconcileUarlCompetitions],['roster-profiles',reconcileUarlProfiles],['standings',reconcileUarlStandings]]){
         if(Array.isArray(datasets?.[key]))next[key]=repair(datasets[key]);
       }
       return next;
     }
-    return {currentUarlRevision,activeUarlAssignments,reconcileUarlAssignments,reconcileUarlCharters,reconcileUarlCompetitions,reconcileUarlProfiles,reconcileUarlReturn};
+    return {currentUarlRevision,activeUarlAssignments,reconcileUarlAssignments,reconcileUarlCharters,reconcileUarlCompetitions,reconcileUarlProfiles,reconcileUarlStandings,reconcileUarlReturn};
   })();
   // END UARL_D1_RETURN_MIRROR
   // Apply confirmed current identities once; retain later saved Admin edits.
@@ -315,7 +322,7 @@
 
   const base = (name) => {
     let value=name==='site'?{...(seeds[name]||{}),...(registry.published[name]||{}),...(registry.drafts[name]||{})}:(registry.drafts[name] ?? registry.published[name] ?? seeds[name]);
-    const uarlRepair={drivers:uarlD1Return.reconcileUarlAssignments,charters:uarlD1Return.reconcileUarlCharters,competitions:uarlD1Return.reconcileUarlCompetitions,'roster-profiles':uarlD1Return.reconcileUarlProfiles}[name];
+    const uarlRepair={drivers:uarlD1Return.reconcileUarlAssignments,charters:uarlD1Return.reconcileUarlCharters,competitions:uarlD1Return.reconcileUarlCompetitions,'roster-profiles':uarlD1Return.reconcileUarlProfiles,standings:uarlD1Return.reconcileUarlStandings}[name];
     if(uarlRepair&&Array.isArray(value))value=uarlRepair(value);
     if(name==='results'&&Array.isArray(value)){
       const recap=(seeds.results||[]).find(race=>race.scheduleId==='nrrs-round-24');

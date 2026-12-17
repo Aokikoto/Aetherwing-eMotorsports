@@ -988,7 +988,7 @@
     "title": "UARL · Division 1 + Open",
     "subtitle": "Season 6 · D2 Closed",
     "league": "uarl",
-    "status": "D1 POSTPONED",
+    "status": "",
     "emptyMessage": "No official UARL standings snapshot published yet",
     "rows": [],
     "autoPoints": false,

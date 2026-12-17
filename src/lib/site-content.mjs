@@ -25,7 +25,7 @@ import pageOverridesSeed from '../data/page-overrides.json';
 import { appendReviewedResults } from './reviewed-results.mjs';
 import { reconcileNovemberSchedule, reconcileNovemberStandings } from './november-racing-context.mjs';
 import { reconcileCharterPlans } from './charter-plans.mjs';
-import { activeUarlAssignments, reconcileUarlAssignments, reconcileUarlCharters, reconcileUarlCompetitions, reconcileUarlProfiles } from './uarl-d1-return.mjs';
+import { activeUarlAssignments, reconcileUarlAssignments, reconcileUarlCharters, reconcileUarlCompetitions, reconcileUarlProfiles, reconcileUarlStandings } from './uarl-d1-return.mjs';
 const choose = (name, seed) => overlay.datasets?.[name] ?? seed;
 export const alliances = choose('alliances',defaultAlliances);
 
@@ -99,7 +99,7 @@ export const results = mergedResults.map(normalizeLegacyKmartResult).map(scorePu
 }).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))).map((result,index)=>({...result,featured:index===0}));
 export const wins = choose('wins', winsSeed);
 const publishedStandings = choose('standings', standingsSeed);
-export const standings = reconcileNovemberStandings(Array.isArray(publishedStandings) ? publishedStandings : standingsSeed);
+export const standings = reconcileUarlStandings(reconcileNovemberStandings(Array.isArray(publishedStandings) ? publishedStandings : standingsSeed));
 export const milestones = choose('milestones', milestonesSeed);
 // Preserve edited numbers while applying identity aliases and retired-driver filtering.
 const enforceCurrentAssignments=(rows=[])=>activeUarlAssignments(normalizeDriverAssignments(rows)).filter((entry)=>!(entry?.competitionId==='kmart'&&entry?.profile==='jaxon')&&!(entry?.competitionId==='uarl-d1'&&(entry?.profile==='gk3r'||String(entry?.handle||'').toLowerCase()==='@sealsntags'||String(entry?.displayName||'').toLowerCase()==='gk3r'))).map((entry)=>entry?.profile==='wispy'?{...entry,profile:'hailey'}:entry);

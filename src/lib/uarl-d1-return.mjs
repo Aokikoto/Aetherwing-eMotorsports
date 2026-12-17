@@ -114,9 +114,16 @@ export function reconcileUarlProfiles(rows=[]){
   });
 }
 
+export function reconcileUarlStandings(boards=[]){
+  if(!Array.isArray(boards))return boards;
+  return boards.map(board=>['uarl','uarl-d1'].includes(board?.league||board?.id)&&/^D1 POSTPONED$/i.test(String(board.status||'').trim())
+    ? {...board,status:''}
+    : board);
+}
+
 export function reconcileUarlReturn(datasets={}){
   const next={...datasets};
-  for(const [key,repair] of [['drivers',reconcileUarlAssignments],['charters',reconcileUarlCharters],['competitions',reconcileUarlCompetitions],['roster-profiles',reconcileUarlProfiles]]){
+  for(const [key,repair] of [['drivers',reconcileUarlAssignments],['charters',reconcileUarlCharters],['competitions',reconcileUarlCompetitions],['roster-profiles',reconcileUarlProfiles],['standings',reconcileUarlStandings]]){
     if(Array.isArray(datasets?.[key]))next[key]=repair(datasets[key]);
   }
   return next;

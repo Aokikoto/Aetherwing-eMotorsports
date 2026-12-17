@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {createRequire} from 'node:module';
 import {JSDOM} from 'jsdom';
-import {currentUarlRevision,reconcileUarlAssignments,reconcileUarlCharters,reconcileUarlCompetitions,reconcileUarlProfiles,reconcileUarlReturn} from '../src/lib/uarl-d1-return.mjs';
+import {currentUarlRevision,reconcileUarlAssignments,reconcileUarlCharters,reconcileUarlCompetitions,reconcileUarlProfiles,reconcileUarlReturn,reconcileUarlStandings} from '../src/lib/uarl-d1-return.mjs';
 import {applyPublication} from '../src/lib/published-content.mjs';
 
 const require=createRequire(import.meta.url),content=require('../netlify/lib/_content.cjs'),seed=content.seeds(),clone=structuredClone;
@@ -59,13 +59,60 @@ const dom=new JSDOM('<html><body></body></html>',{url:'https://example.test/'});
  assert.deepEqual(assignment(visible.drivers),assignment(next.drivers));assert.deepEqual(board(visible.charters),board(next.charters));assert.deepEqual(board(visible.competitions),board(next.competitions));assert.deepEqual(visible.results,old.results);assert.deepEqual(visible.standings,old.standings);
 }}finally{dom.window.close();}
 
+// Championships team highlights follow driver identities through hydration.
+const cupRows=(hailey,firework,rocky)=>[
+ [rocky,'46',320],[hailey,'28',310],['Another No. 43 driver','43',295],
+ ['Raceartstudios','33',270],[firework,'43',250],['BurgerTown2Good','32',230]
+];
+const standingsBoard=(id,status,rows)=>({id,league:id,title:`${id} standings`,status,rows:rows.map(([driver,number,points],index)=>({driver,number,points,position:`P${index+1}`}))});
+const leagueStandings=[
+ standingsBoard('uarl',' D1 Postponed ',cupRows('Aokikoto','REALFRWK','Rocky')),
+ standingsBoard('uarl-d1','Chase qualifying',cupRows('Hailey Bell','Firework','IIKyle5Larson')),
+ standingsBoard('uarl-open','Open standings',[['Hailey','28',420],['BurgerTown2Good','32',390],['Rocky','46',365],['REALFRWK','43',330]]),
+ standingsBoard('nrrs','D1 POSTPONED',[['Hailey','32',500],['Opponent','43',470]])
+];
+const untouchedStandings=clone(leagueStandings),expectedStandings=clone(leagueStandings);
+expectedStandings[0].status='';
+assert.deepEqual(reconcileUarlStandings(leagueStandings),expectedStandings,'Only the obsolete UARL badge is removed');
+assert.deepEqual(leagueStandings,untouchedStandings,'Badge cleanup preserves source rows, points and status');
+const staleAssignment={...custom,displayName:'Rocky',number:'46',affiliation:'aetherwing',active:true};
+const standingsPublication={standings:leagueStandings,drivers:[...seed.drivers,staleAssignment]};
+assert.deepEqual(reconcileUarlReturn(standingsPublication).standings,expectedStandings,'Publication reconciliation clears the same badge');
+assert.deepEqual(require('../netlify/lib/_site-data.cjs')._test.mergeCanonical(clone(standingsPublication)).standings,expectedStandings,'The published standings API clears the obsolete badge without changing rows');
+
+const championshipScript=fs.readFileSync(new URL('../src/pages/championships/index.astro',import.meta.url),'utf8').match(/<script>([\s\S]*?)<\/script>/)?.[1];
+assert.ok(championshipScript,'Championships includes its live standings renderer');
+for(const mode of ['cached','event']){
+ const page=new JSDOM('<div data-standings-root></div>',{runScripts:'outside-only'});
+ const w=page.window;
+ try{
+  const datasets=clone(standingsPublication);
+  if(mode==='cached')w.__AETHERWING_CONTENT__=datasets;
+  w.eval(championshipScript);
+  if(mode==='event')w.dispatchEvent(new w.CustomEvent('aetherwing:content',{detail:datasets}));
+  const highlightNames=[['Aokikoto','Raceartstudios','REALFRWK'],['Hailey Bell','Raceartstudios','Firework'],['Hailey','BurgerTown2Good'],['Hailey']];
+  for(const [index,sourceBoard] of leagueStandings.entries()){
+   const rendered=w.document.querySelector(`[data-board="${sourceBoard.id}"]`);
+   assert.ok(rendered,`${mode}: ${sourceBoard.id} standings render`);
+   assert.equal(rendered.querySelector('header span').textContent,expectedStandings[index].status||sourceBoard.league);
+   const rows=[...rendered.querySelectorAll('.standing-row')];
+   assert.deepEqual(rows.map(row=>[
+    row.querySelector('.standing-row__position').textContent,row.querySelector('strong').textContent,
+    row.querySelector('.standing-row__points').textContent
+   ]),sourceBoard.rows.map(({position,number,driver,points})=>[position,`#${number} · ${driver}`,`${points} PTS`]),`${mode}: ${sourceBoard.id} retains order, names and scores`);
+   assert.deepEqual(rows.filter(row=>row.classList.contains('is-team')).map(row=>row.querySelector('strong').textContent.split(' · ')[1]),highlightNames[index],`${mode}: ${sourceBoard.id} highlights only the intended drivers`);
+  }
+  assert.deepEqual(datasets,standingsPublication,'Rendering leaves the incoming standings and driver assignments intact');
+ }finally{w.close();}
+}
+
 // The classic Admin mirror is generated from this same pure module. Exercise
 // its exact source independently, rather than assuming the browser imports ESM.
 const admin=fs.readFileSync(new URL('../public/admin/content-admin.js',import.meta.url),'utf8');
 const mirror=admin.split('// BEGIN UARL_D1_RETURN_MIRROR')[1]?.split('// END UARL_D1_RETURN_MIRROR')[0];assert.ok(mirror,'Classic Admin includes the shared migration mirror');
 const classic=new Function(`${mirror}\nreturn uarlD1Return;`)();assert.equal(classic.currentUarlRevision,currentUarlRevision);
 const inherited={drivers:[{...clone(before.drivers.find(row=>row.id==='rocky-uarl-d1')),profile:'constructor'}],charters:[{id:'uarl-d1',fullTime:[{number:'99',driver:'constructor'}],openCharters:[]}]};
-for(const fixture of [old,next,later,removed,{drivers:[],charters:[],competitions:[]},{drivers:[custom]},inherited])assert.deepEqual(classic.reconcileUarlReturn(clone(fixture)),reconcileUarlReturn(fixture),'The Admin mirror has identical legacy, later-edit, removal and custom-record guards');
+for(const fixture of [old,next,later,removed,{drivers:[],charters:[],competitions:[]},{drivers:[custom]},inherited,standingsPublication])assert.deepEqual(classic.reconcileUarlReturn(clone(fixture)),reconcileUarlReturn(fixture),'The Admin mirror has identical legacy, later-edit, removal and custom-record guards');
 
 // Authenticated handler, private drafts and persistence use only isolated storage.
 let stored={version:1,revision:125,published:clone(old),drafts:{},history:[]},writes=0;const module={exports:{}},siteRequire=createRequire(new URL('../netlify/lib/_site-admin.cjs',import.meta.url));
@@ -78,4 +125,4 @@ const draftRows=clone(read.registry.published.drivers);Object.assign(draftRows.f
 let saved=await request('POST',{action:'saveDraft',dataset:'drivers',revision:stored.revision,data:draftRows});assert.equal(saved.status,200,saved.error);assert.equal(will(saved.registry.drafts.drivers).number,'34');assert.equal(will(saved.registry.published.drivers).number,'33','A later private draft stays private');
 read=await request('GET');assert.equal(will(read.registry.drafts.drivers).number,'34','Reload preserves revision-marked private edits');
 saved=await request('POST',{action:'publish',dataset:'drivers',revision:stored.revision});assert.equal(saved.status,200,saved.error);read=await request('GET');assert.equal(will(read.registry.published.drivers).number,'34','Explicit later publication survives source/read reconciliation');assert.deepEqual(stored.published.results,old.results);assert.deepEqual(stored.published.standings,old.standings);assert.deepEqual(stored.published['schedule-events'],old['schedule-events']);
-console.log('PASS: approved current D1 GM lineup, exact old-record migration and Admin parity, cached/API atomic data, unmodified historical results/points/other programs/NRRS plan, immutable idempotence, explicit removals and later private/published edits. No live writes.');
+console.log('PASS: approved current D1 GM lineup, UARL standings highlights and badge cleanup, exact old-record migration and Admin parity, cached/API atomic data, history and scoring preservation, immutable idempotence, and later private/published edits. No live writes.');

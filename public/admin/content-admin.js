@@ -597,21 +597,47 @@
     let match=raw.match(/^▲\s*(\d+)$/);if(match)return Number(match[1]);match=raw.match(/^▼\s*(\d+)$/);if(match)return -Number(match[1]);
     const numeric=Number(raw.replace(/^\+/,''));return Number.isFinite(numeric)?numeric:null;
   }
-  function parseStandingsImport(raw=''){
+  function parseStandingsImport(raw='',board=current()){
     const lines=String(raw).split(/\r?\n/).map(line=>line.trim()).filter(Boolean).filter(line=>!/^(?:chase cutoff|cutoff|standings)$/i.test(line));
     if(!lines.length)return [];
     const delimiter=lines.some(line=>line.includes('\t'))?'\t':lines.some(line=>line.includes(','))?',':null;
     if(delimiter){
       const rows=lines.map(line=>splitImportLine(line,delimiter));
       const header=rows[0].map(v=>v.toLowerCase().replace(/[^a-z]/g,''));
-      const hasHeader=header.some(v=>['position','pos','rank','driver','name','points','pts','number','car','gap','delta','positionchange','poschange','movement'].includes(v));
+      const makeHeaders=['manufacturer','make','mfr'];
+      const hasHeader=header.some(v=>['position','pos','rank','driver','name','points','pts','number','car','gap','delta','positionchange','poschange','movement',...makeHeaders].includes(v));
       const find=(names)=>header.findIndex(v=>names.includes(v));
-      let pi=find(['position','pos','rank']),ci=find(['positionchange','poschange','movement','change']),ni=find(['number','car','carnumber','no']),di=find(['driver','name']),pti=find(['points','pts']),gi=find(['gap','delta']);
+      const columns=[find(['position','pos','rank']),find(['positionchange','poschange','movement','change']),find(['number','car','carnumber','no']),find(['driver','name']),find(['points','pts']),find(['gap','delta'])];
+      const makeColumn=find(makeHeaders), allowedMakes=standingManufacturerChoices(board);
       const body=hasHeader?rows.slice(1):rows;
       return body.map((cells,index)=>{
-        if(!hasHeader){pi=0;if(cells.length>=6){ci=1;ni=2;di=3;pti=4;gi=5;}else if(cells.length>=5){ci=-1;ni=1;di=2;pti=3;gi=4;}else if(cells.length===4){ci=-1;ni=-1;di=1;pti=2;gi=3;}else{ci=-1;ni=-1;di=1;pti=2;gi=-1;}}
+        let [pi,ci,ni,di,pti,gi]=columns;
+        let manufacturer=cells[makeColumn];
+        if(!hasHeader){
+          const last=cells.at(-1)?.toLowerCase();
+          const compactBlankMake=!last&&[5,6].includes(cells.length)
+            &&!/^#?\d/.test(cells.at(-4))&&/^\d[\d,]*(?:\.\d+)?$/.test(cells.at(-3));
+          // Known makes distinguish a trailing manufacturer from a legacy gap
+          // in shorter headerless layouts. A name in the car-number slot
+          // followed by points also identifies a compact row with a blank make.
+          if(cells.length===7||compactBlankMake||(cells.length>=4&&(last==='auto'||Object.hasOwn(standingManufacturerAliases,last)))){
+            manufacturer=cells.at(-1);
+            cells=cells.slice(0,-1);
+          }
+          pi=0;
+          if(cells.length>=6){ci=1;ni=2;di=3;pti=4;gi=5;}
+          else if(cells.length===5){ci=-1;ni=1;di=2;pti=3;gi=4;}
+          else{ci=-1;ni=-1;di=1;pti=2;gi=cells.length===4?3:-1;}
+        }
         const pos=String(cells[pi]??index+1).replace(/^P/i,''),points=Number(String(cells[pti]??'0').replace(/,/g,''));
-        return {position:/^\d+$/.test(pos)?`P${pos}`:(pos||'—'),positionChange:ci>=0?parsePositionChange(cells[ci]):null,number:ni>=0?String(cells[ni]||'').replace(/^#/,''):'',driver:String(cells[di]||'').trim(),points:Number.isFinite(points)?points:0,delta:gi>=0?String(cells[gi]||'').trim():''};
+        const row={position:/^\d+$/.test(pos)?`P${pos}`:(pos||'—'),positionChange:ci>=0?parsePositionChange(cells[ci]):null,number:ni>=0?String(cells[ni]||'').replace(/^#/,''):'',driver:String(cells[di]||'').trim(),points:Number.isFinite(points)?points:0,delta:gi>=0?String(cells[gi]||'').trim():''};
+        if(row.driver&&manufacturer){
+          const make=/^auto$/i.test(manufacturer)?'':normalizeStandingManufacturer(manufacturer);
+          if(make.length>80||/[<>]/.test(make))throw new Error(`Enter a manufacturer of up to 80 plain-text characters for ${row.driver}.`);
+          if(make&&allowedMakes.length&&!allowedMakes.includes(make))throw new Error(`Manufacturer for ${row.driver} must be ${allowedMakes.join(', ')} or Auto.`);
+          row.manufacturer=make;
+        }
+        return row;
       }).filter(row=>row.driver&&Number.isFinite(row.points));
     }
     return lines.map((line,index)=>{
@@ -637,9 +663,10 @@
     if(league==='sunoco')return ['Ford','Chevrolet','Toyota','RAM'];
     return [];
   }
+  const standingManufacturerAliases={chevy:'Chevrolet',chev:'Chevrolet',chevrolet:'Chevrolet',ford:'Ford',toyota:'Toyota',cadillac:'Cadillac',dodge:'Dodge',ram:'RAM',honda:'Honda'};
   function normalizeStandingManufacturer(value=''){
     const name=String(value||'').trim(),key=name.toLowerCase();
-    return ({chevy:'Chevrolet',chevrolet:'Chevrolet',ford:'Ford',toyota:'Toyota',cadillac:'Cadillac',dodge:'Dodge',ram:'RAM'})[key]||name;
+    return Object.hasOwn(standingManufacturerAliases,key)?standingManufacturerAliases[key]:name;
   }
   function standingRowMetadata(board,row){
     const regular=matchedStanding(board,row,board.rows||[],{numberFallback:false}),chase=matchedStanding(board,row,board.chaseRows||[],{numberFallback:false}),next={...row};
@@ -669,19 +696,55 @@
   let standingsImportPreview=[],sunocoChaseImportPreview=[];
   function drawStandingsImportPreview(rows=[],options={}){
     const selector=options.selector||'[data-standings-import-preview]',box=$(selector);if(!box)return;
-    const board=current(),sourceRows=options.sourceRows||board?.rows||[],label=options.label||'current rows';box.innerHTML=rows.length?`<div class="standings-import-summary"><strong>${rows.length} ROWS READY</strong><span>Review before replacing ${sourceRows.length||0} ${esc(label)}.</span></div><div class="standings-import-grid">${rows.map(row=>{const match=matchedStanding(board,row,sourceRows.length?sourceRows:(board?.rows||[]),{numberFallback:false});return `<div class="${match?'is-matched':'is-new'}"><b>${esc(row.position)}</b><span>${row.number?'#'+esc(row.number)+' · ':''}${esc(row.driver)}</span><strong>${Number(row.points).toLocaleString('en-US')} PTS</strong><small>${match?'MATCHED'+(match.driver!==row.driver?' → '+esc(match.driver):''):'NEW / REVIEW'}${row.positionChange!=null?' · '+esc(row.positionChange>0?`+${row.positionChange}`:row.positionChange):''}${row.delta?' · '+esc(row.delta):''}</small></div>`;}).join('')}</div>`:'<p>Paste standings or upload a CSV, then choose Preview import.</p>';
+    const board=current(),sourceRows=options.sourceRows||board?.rows||[],label=options.label||'current rows';
+    box.innerHTML=rows.length?`<div class="standings-import-summary"><strong>${rows.length} ROWS READY</strong><span>Review before replacing ${sourceRows.length||0} ${esc(label)}.</span></div><div class="standings-import-grid">${rows.map(row=>{
+      const match=matchedStanding(board,row,sourceRows.length?sourceRows:(board?.rows||[]),{numberFallback:false});
+      const make=Object.hasOwn(row,'manufacturer')?` · ${esc(row.manufacturer||'Auto')}`:'';
+      return `<div class="${match?'is-matched':'is-new'}"><b>${esc(row.position)}</b><span>${row.number?'#'+esc(row.number)+' · ':''}${esc(row.driver)}</span><strong>${Number(row.points).toLocaleString('en-US')} PTS</strong><small>${match?'MATCHED'+(match.driver!==row.driver?' → '+esc(match.driver):''):'NEW / REVIEW'}${row.positionChange!=null?' · '+esc(row.positionChange>0?`+${row.positionChange}`:row.positionChange):''}${row.delta?' · '+esc(row.delta):''}${make}</small></div>`;
+    }).join('')}</div>`:'<p>Paste standings or upload a CSV, then choose Preview import.</p>';
+  }
+  function previewStandingsImport(panel,chase=false){
+    const board=current();
+    const input=panel.querySelector(chase?'[data-sunoco-chase-import-text]':'[data-standings-import-text]');
+    let rows=[],errorMessage='';
+    try{rows=parseStandingsImport(input.value,board);}catch(error){errorMessage=error.message;}
+    if(chase)sunocoChaseImportPreview=rows;
+    else standingsImportPreview=rows;
+    const options=chase?{selector:'[data-sunoco-chase-import-preview]',sourceRows:board.chaseRows||[],label:'Chase-only rows'}:{};
+    drawStandingsImportPreview(rows,options);
+    status(errorMessage||(rows.length
+      ?`${rows.length} ${chase?'Chase-only':'regular standings'} rows parsed. Review the matches, then Apply preview.`
+      :'No rows could be parsed. Try CSV with Position, position_change, number, driver, points, gap, and an optional manufacturer column.'));
   }
   function applyStandingsImport(){
     if(key!=='standings'||!standingsImportPreview.length)return status('Preview a standings import first.');
     commit();const board=current(),old=board.rows||[];
-    board.rows=standingsImportPreview.map((row,index)=>{const match=matchedStanding({...board,rows:old},row,old,{numberFallback:false})||{};const next={...match,position:row.position||`P${index+1}`,number:row.number||match.number||'',driver:match.driver||row.driver||'',points:Number(row.points||0),delta:row.delta||match.delta||'',positionChange:row.positionChange??match.positionChange??0,chaseEligible:typeof match.chaseEligible==='boolean'?match.chaseEligible:index<Number(board.cutoffAfter||0),highlight:Boolean(match.highlight),...(match.note?{note:match.note}:{})};delete next.pointsPending;delete next.unranked;return next;});
+    board.rows=standingsImportPreview.map((row,index)=>{
+      const match=matchedStanding(board,row,old,{numberFallback:false})||{};
+      const next={...match,position:row.position||`P${index+1}`,number:row.number||match.number||'',driver:match.driver||row.driver||'',points:Number(row.points||0),delta:row.delta||match.delta||'',positionChange:row.positionChange??match.positionChange??0,chaseEligible:typeof match.chaseEligible==='boolean'?match.chaseEligible:index<Number(board.cutoffAfter||0),highlight:Boolean(match.highlight),...(match.note?{note:match.note}:{})};
+      if(Object.hasOwn(row,'manufacturer'))next.manufacturer=row.manufacturer;
+      delete next.pointsPending;
+      delete next.unranked;
+      return next;
+    });
     if(!standingsImportPreview.some(row=>row.delta))recalcStandingBoard(board);syncSunocoChaseStatus(board);syncStandingMetadata(board);
     dirty=true;standingsImportPreview=[];render();status(`${board.rows.length} regular standings rows imported. Review the board, then Publish Standings.`);
   }
   function applySunocoChaseImport(){
     if(key!=='standings'||current()?.league!=='sunoco'||!sunocoChaseImportPreview.length)return status('Preview the Sunoco Chase points import first.');
     commit();const board=current(),regular=board.rows||[],old=board.chaseRows||[];
-    board.chaseRows=sunocoChaseImportPreview.map((row,index)=>{const regularMatch=matchedStanding(board,row,regular,{numberFallback:false})||{},oldMatch=matchedStanding(board,row,old,{numberFallback:false})||{},next={...regularMatch,...oldMatch,position:row.position||`P${index+1}`,number:row.number||regularMatch.number||oldMatch.number||'',driver:regularMatch.driver||oldMatch.driver||row.driver||'',points:Number(row.points||0),delta:row.delta||oldMatch.delta||'',positionChange:row.positionChange??oldMatch.positionChange??0,chaseStatus:'CHASE',chaseEligible:true,highlight:false};delete next.pointsPending;delete next.unranked;return next;});
+    board.chaseRows=sunocoChaseImportPreview.map((row,index)=>{
+      const regularMatch=matchedStanding(board,row,regular,{numberFallback:false});
+      const oldMatch=matchedStanding(board,row,old,{numberFallback:false})||{};
+      const next={...regularMatch,...oldMatch,position:row.position||`P${index+1}`,number:row.number||regularMatch?.number||oldMatch.number||'',driver:regularMatch?.driver||oldMatch.driver||row.driver||'',points:Number(row.points||0),delta:row.delta||oldMatch.delta||'',positionChange:row.positionChange??oldMatch.positionChange??0,chaseStatus:'CHASE',chaseEligible:true,highlight:false};
+      if(Object.hasOwn(row,'manufacturer')){
+        next.manufacturer=row.manufacturer;
+        if(regularMatch)regularMatch.manufacturer=row.manufacturer;
+      }
+      delete next.pointsPending;
+      delete next.unranked;
+      return next;
+    });
     if(!sunocoChaseImportPreview.some(row=>row.delta))board.chaseRows=recalcStandaloneRows(board.chaseRows);syncSunocoChaseStatus(board);syncStandingMetadata(board);
     dirty=true;sunocoChaseImportPreview=[];render();status(`${board.chaseRows.length} Sunoco Chase-only rows imported. Review, then Publish Standings.`);
   }
@@ -911,9 +974,9 @@
   function renderStandingsImportTool(){
     const host=$('[data-content-fields]'),board=current();if(!host||!board)return;const isSunoco=board.league==='sunoco'||board.id==='sunoco';
     const panel=document.createElement('section');panel.className=`standings-import-tool ${isSunoco?'is-sunoco-dual':''}`;
-    const regularBox=`<div class="standings-import-split"><div class="standings-import-split__head"><span>${isSunoco?'REGULAR POINTS CSV':'STANDINGS CSV'}</span><strong>${isSunoco?'FULL ROSTER / SEASON TOTAL':'CURRENT BOARD'}</strong></div><div class="standings-import-controls"><textarea data-standings-import-text rows="6" placeholder="Position,position_change,number,driver,points,gap\n1,+1,42,Will,881,LEADER\n2,-1,46,Clutch,725,-156\n…"></textarea><div class="standings-import-actions"><label>Upload CSV / TSV<input type="file" accept=".csv,.tsv,text/csv,text/tab-separated-values,text/plain" data-standings-import-file></label><button type="button" data-standings-import-preview-button>Preview ${isSunoco?'regular ':''}import</button><button type="button" data-standings-import-apply>Apply ${isSunoco?'regular ':''}preview</button>${!isSunoco?'<button type="button" data-standings-apply-results>Apply waiting race points</button><button type="button" data-standings-recalc>Recalculate order + gaps</button><button type="button" data-standings-export>Generate standings PNG</button>':''}</div></div><div data-standings-import-preview></div></div>`;
-    const chaseBox=isSunoco?`<div class="standings-import-split is-chase"><div class="standings-import-split__head"><span>CHASE-ONLY POINTS CSV</span><strong>SEPARATE FROM REGULAR POINTS</strong></div><div class="standings-import-controls"><textarea data-sunoco-chase-import-text rows="6" placeholder="Position,Number,Driver,Points,Gap\nP1,42,Will,120,LEADER\nP2,46,Clutch,111,-9\n…"></textarea><div class="standings-import-actions"><label>Upload Chase CSV / TSV<input type="file" accept=".csv,.tsv,text/csv,text/tab-separated-values,text/plain" data-sunoco-chase-import-file></label><button type="button" data-sunoco-chase-import-preview-button>Preview Chase import</button><button type="button" data-sunoco-chase-import-apply>Apply Chase preview</button><button type="button" data-sunoco-chase-recalc>Recalculate Chase order + gaps</button></div></div><div data-sunoco-chase-import-preview></div></div>`:'';
-    panel.innerHTML=`<div class="standings-import-head"><div><span>${isSunoco?'DUAL SUNOCO POINTS':'AUTOMATED STANDINGS'}</span><h3>Import / advance ${esc(board.title||board.id)}</h3><p>${isSunoco?'Regular points and Chase-only points are independent datasets. Paste each CSV into its own box; publishing keeps both and the generated PNG shows them side by side.':'Paste a league table from Discord, Google Sheets, or Excel. CSV/TSV and simple position-driver-points lines are detected automatically.'}</p></div><strong>${board.autoPoints?'AUTO POINTS ON':'MANUAL ONLY'}</strong></div>${isSunoco?`<div class="standings-import-dual">${regularBox}${chaseBox}</div><div class="standings-import-shared-actions"><button type="button" data-standings-apply-results>Apply waiting race points</button><button type="button" data-standings-recalc>Recalculate regular order + gaps</button><button type="button" data-standings-export>Generate dual standings PNG</button></div>`:regularBox}<div class="standings-export-preview" data-standings-export-preview></div><p class="standings-import-foot">Last applied result: ${esc(board.lastResultDate||'none')} ${board.lastResultScheduleId?`· ${esc(board.lastResultScheduleId)}`:''}.${isSunoco?' Regular and Chase points publish together but remain separate.':' Publishing Race Results automatically advances boards with Auto Points enabled.'}</p>`;
+    const regularBox=`<div class="standings-import-split"><div class="standings-import-split__head"><span>${isSunoco?'REGULAR POINTS CSV':'STANDINGS CSV'}</span><strong>${isSunoco?'FULL ROSTER / SEASON TOTAL':'CURRENT BOARD'}</strong></div><div class="standings-import-controls"><textarea data-standings-import-text rows="6" placeholder="Position,position_change,number,driver,points,gap,manufacturer\n1,0,42,Will,881,LEADER,Chevrolet\n2,-1,46,Clutch,725,-156,Ford"></textarea><div class="standings-import-actions"><label>Upload CSV / TSV<input type="file" accept=".csv,.tsv,text/csv,text/tab-separated-values,text/plain" data-standings-import-file></label><button type="button" data-standings-import-preview-button>Preview ${isSunoco?'regular ':''}import</button><button type="button" data-standings-import-apply>Apply ${isSunoco?'regular ':''}preview</button>${!isSunoco?'<button type="button" data-standings-apply-results>Apply waiting race points</button><button type="button" data-standings-recalc>Recalculate order + gaps</button><button type="button" data-standings-export>Generate standings PNG</button>':''}</div></div><div data-standings-import-preview></div></div>`;
+    const chaseBox=isSunoco?`<div class="standings-import-split is-chase"><div class="standings-import-split__head"><span>CHASE-ONLY POINTS CSV</span><strong>SEPARATE FROM REGULAR POINTS</strong></div><div class="standings-import-controls"><textarea data-sunoco-chase-import-text rows="6" placeholder="Position,Number,Driver,Points,Gap,Manufacturer\nP1,42,Will,120,LEADER,Chevrolet\nP2,46,Clutch,111,-9,Ford"></textarea><div class="standings-import-actions"><label>Upload Chase CSV / TSV<input type="file" accept=".csv,.tsv,text/csv,text/tab-separated-values,text/plain" data-sunoco-chase-import-file></label><button type="button" data-sunoco-chase-import-preview-button>Preview Chase import</button><button type="button" data-sunoco-chase-import-apply>Apply Chase preview</button><button type="button" data-sunoco-chase-recalc>Recalculate Chase order + gaps</button></div></div><div data-sunoco-chase-import-preview></div></div>`:'';
+    panel.innerHTML=`<div class="standings-import-head"><div><span>${isSunoco?'DUAL SUNOCO POINTS':'AUTOMATED STANDINGS'}</span><h3>Import / advance ${esc(board.title||board.id)}</h3><p>${isSunoco?'Regular points and Chase-only points are independent datasets. Paste each CSV into its own box; publishing keeps both and the generated PNG shows them side by side.':'Paste a league table from Discord, Google Sheets, or Excel. CSV/TSV and simple position-driver-points lines are detected automatically.'}</p><p>Add Manufacturer as the optional last CSV column. Leave it blank to keep the current make, or enter Auto to clear it. Use 0 or - in position_change for no movement.</p></div><strong>${board.autoPoints?'AUTO POINTS ON':'MANUAL ONLY'}</strong></div>${isSunoco?`<div class="standings-import-dual">${regularBox}${chaseBox}</div><div class="standings-import-shared-actions"><button type="button" data-standings-apply-results>Apply waiting race points</button><button type="button" data-standings-recalc>Recalculate regular order + gaps</button><button type="button" data-standings-export>Generate dual standings PNG</button></div>`:regularBox}<div class="standings-export-preview" data-standings-export-preview></div><p class="standings-import-foot">Last applied result: ${esc(board.lastResultDate||'none')} ${board.lastResultScheduleId?`· ${esc(board.lastResultScheduleId)}`:''}.${isSunoco?' Regular and Chase points publish together but remain separate.':' Publishing Race Results automatically advances boards with Auto Points enabled.'}</p>`;
     host.prepend(panel);drawStandingsImportPreview(standingsImportPreview);if(isSunoco)drawStandingsImportPreview(sunocoChaseImportPreview,{selector:'[data-sunoco-chase-import-preview]',sourceRows:board.chaseRows||[],label:'Chase-only rows'});
     // Phone typing mode expands the focused CSV textarea. Keep it focused
     // through the tap so its collapse cannot move the button before click.
@@ -925,14 +988,14 @@
       const editor=document.activeElement;
       if(event.target.closest?.('button')&&editor instanceof HTMLTextAreaElement&&panel.contains(editor))editor.blur();
     });
-    panel.querySelector('[data-standings-import-preview-button]')?.addEventListener('click',()=>{standingsImportPreview=parseStandingsImport(panel.querySelector('[data-standings-import-text]').value);drawStandingsImportPreview(standingsImportPreview);status(standingsImportPreview.length?`${standingsImportPreview.length} regular standings rows parsed. Review the matches, then Apply preview.`:'No standings rows could be parsed. Try CSV with Position, position_change, number, driver, points, gap headers.');});
+    panel.querySelector('[data-standings-import-preview-button]')?.addEventListener('click',()=>previewStandingsImport(panel));
     panel.querySelector('[data-standings-import-apply]')?.addEventListener('click',applyStandingsImport);
     panel.querySelector('[data-standings-apply-results]')?.addEventListener('click',applyPublishedResultsToStanding);
     panel.querySelector('[data-standings-recalc]')?.addEventListener('click',()=>{commit();recalcStandingBoard(board);syncSunocoChaseStatus(board);dirty=true;render();status('Regular standings order, positions, movement, and gaps recalculated. Review, then publish.');});
     panel.querySelector('[data-standings-export]')?.addEventListener('click',()=>exportStandingsGraphic(panel));
     panel.querySelector('[data-standings-import-file]')?.addEventListener('change',async event=>{const file=event.target.files?.[0];if(!file)return;panel.querySelector('[data-standings-import-text]').value=await file.text();status(`${file.name} loaded into ${isSunoco?'Regular Points':'Standings'}. Choose Preview import.`);});
     if(isSunoco){
-      panel.querySelector('[data-sunoco-chase-import-preview-button]')?.addEventListener('click',()=>{sunocoChaseImportPreview=parseStandingsImport(panel.querySelector('[data-sunoco-chase-import-text]').value);drawStandingsImportPreview(sunocoChaseImportPreview,{selector:'[data-sunoco-chase-import-preview]',sourceRows:board.chaseRows||[],label:'Chase-only rows'});status(sunocoChaseImportPreview.length?`${sunocoChaseImportPreview.length} Chase-only rows parsed. Review the matches, then Apply Chase preview.`:'No Chase rows could be parsed. Try CSV with Position, position_change, number, driver, points, gap headers.');});
+      panel.querySelector('[data-sunoco-chase-import-preview-button]')?.addEventListener('click',()=>previewStandingsImport(panel,true));
       panel.querySelector('[data-sunoco-chase-import-apply]')?.addEventListener('click',applySunocoChaseImport);
       panel.querySelector('[data-sunoco-chase-recalc]')?.addEventListener('click',()=>{commit();board.chaseRows=recalcStandaloneRows(board.chaseRows||[]);syncSunocoChaseStatus(board);dirty=true;render();status('Sunoco Chase-only order and leader gaps recalculated. Review, then publish.');});
       panel.querySelector('[data-sunoco-chase-import-file]')?.addEventListener('change',async event=>{const file=event.target.files?.[0];if(!file)return;panel.querySelector('[data-sunoco-chase-import-text]').value=await file.text();status(`${file.name} loaded into Chase-only Points. Choose Preview Chase import.`);});

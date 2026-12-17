@@ -97,3 +97,7 @@ html[data-season] .aw-calendar{background-image:linear-gradient(130deg,rgba(0,16
   .aw-calendar__hero h3{font-size:clamp(1.9rem,9vw,2.25rem)}
   .aw-calendar__hero-top small{max-width:58%;font-size:.58rem}
 }
+/* Scheduled session in progress: functional green, same under every theme. */
+:root:not(#ux) [data-calendar-hero][data-in-progress] [data-calendar-state],:root:not(#ux) [data-calendar-hero][data-in-progress] [data-calendar-clock]{color:var(--ux-status-live,#2fd27a)}
+/* Program status line (e.g. "6 SERIES", "SEASON COMPLETE"): lift to the secondary ink for AA contrast at this size. */
+:root:not(#ux) .ux-main .aw-calendar__filters button .aw-calendar__filter-meta small{color:var(--ux-ink-2,#b8bec6)!important}

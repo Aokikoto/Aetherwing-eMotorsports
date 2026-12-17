@@ -5,14 +5,14 @@
 // publication arrives (or if it fails) the card keeps its size and shows only
 // a status line and the general Schedule link.
 import { scheduleEvents, results } from '../../lib/site-content.mjs';
-import { buildRaceFeed, nextRace, countdownParts, whenLabel, seriesLogo, seriesShort, pad } from '../../lib/race-clock.mjs';
+import { buildRaceFeed, nextRace, countdownParts, whenLabel, seriesLogo, seriesShort, pad, inProgressLabel } from '../../lib/race-clock.mjs';
 const now = new Date();
 const race = nextRace(buildRaceFeed(scheduleEvents, results, { from: new Date(now.getTime() - 3 * 86400000).toISOString().slice(0, 10) }), now);
 const parts = race ? countdownParts(race, now) : null;
 ---
 <article class="aw-next" data-on-track-next aria-labelledby="aw-next-track" data-schedule-state="loading" aria-busy="true">
   <header class="aw-next__bug">
-    <span class="aw-next__state"><i aria-hidden="true"></i><b data-next-state>{parts?.pending?'START TIME PENDING':parts?.live ? 'LIVE NOW' : 'ON TRACK NEXT'}</b></span>
+    <span class="aw-next__state"><i aria-hidden="true"></i><b data-next-state>{parts?.pending?'START TIME PENDING':parts?.live ? 'IN PROGRESS' : 'ON TRACK NEXT'}</b></span>
     <span data-next-series>{race ? `${seriesShort[race.league] || race.leagueName} · ${race.round}` : ''}</span>
   </header>
   <div class="aw-next__body">
@@ -26,7 +26,7 @@ const parts = race ? countdownParts(race, now) : null;
     {[['d', 'Days'], ['h', 'Hrs'], ['m', 'Min'], ['s', 'Sec']].map(([key, label]) => (
       <span><b data-unit={key}>{parts && !parts.pending ? pad(parts[key]) : '--'}</b><small>{label}</small></span>
     ))}
-    <strong class="aw-next__live" aria-hidden="true">Green flag</strong>
+    <strong class="aw-next__live" aria-hidden="true" data-next-live>{race ? inProgressLabel(race) : 'Session in progress'}</strong>
   </div>
   <p class="aw-next__when"><span data-next-when>{race ? whenLabel(race) : ''}</span><em data-next-local></em></p>
   <div class="aw-next__actions">
@@ -43,7 +43,7 @@ const parts = race ? countdownParts(race, now) : null;
 </article>
 
 <script>
-  import { subscribeFeed, nextRace, countdownParts, whenLabel, localTimeLabel, calendarFile, seriesLogo, seriesShort, pad, SCHEDULE_COPY } from '../../lib/race-clock.mjs';
+  import { subscribeFeed, nextRace, countdownParts, whenLabel, localTimeLabel, calendarFile, seriesLogo, seriesShort, pad, SCHEDULE_COPY, inProgressLabel } from '../../lib/race-clock.mjs';
 
   const card = document.querySelector('[data-on-track-next]');
   if (card instanceof HTMLElement) {
@@ -84,10 +84,11 @@ const parts = race ? countdownParts(race, now) : null;
       if (!race) return;
       const parts = countdownParts(race, now);
       card.classList.toggle('is-live', parts.live);
-      q('[data-next-state]').textContent = parts.pending?'START TIME PENDING':parts.live ? 'LIVE NOW' : 'ON TRACK NEXT';
+      q('[data-next-state]').textContent = parts.pending?'START TIME PENDING':parts.live ? 'IN PROGRESS' : 'ON TRACK NEXT';
+      q('[data-next-live]').textContent = inProgressLabel(race);
       units.forEach(([key, node]) => { if (node) node.textContent = parts.pending?'--':pad(parts[key]); });
       const clock = q('[data-next-clock]');
-      clock?.setAttribute('aria-label', parts.pending?'Start time pending':parts.live ? 'Session is live now' : `Starts in ${parts.d} days, ${parts.h} hours, ${parts.m} minutes`);
+      clock?.setAttribute('aria-label', parts.pending?'Start time pending':parts.live ? `${inProgressLabel(race)} (scheduled)` : `Starts in ${parts.d} days, ${parts.h} hours, ${parts.m} minutes`);
       q('[data-next-ics]').hidden=!!parts.pending;
       if (shown === race.url) return;
       shown = race.url;

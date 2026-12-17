@@ -15,7 +15,7 @@ const parts = row && !finished ? countdownParts(row, now) : null;
   <section class="aw-session" data-event-clock aria-label="Race weekend clock">
     <div class="wrap aw-session__inner" data-state={finished ? 'done' : parts?.pending?'pending':parts?.live ? 'live' : 'upcoming'}>
       <span class="aw-session__logo">{seriesLogo[row.league] ? <img src={seriesLogo[row.league]} alt={row.leagueName} width="64" height="48" /> : <b>{seriesShort[row.league] || row.leagueName}</b>}</span>
-      <p class="aw-session__state"><i aria-hidden="true"></i><b data-session-state>{finished ? 'Checkered flag' : parts?.pending?'Start time pending':parts?.live ? 'Live now' : 'Green flag in'}</b></p>
+      <p class="aw-session__state"><i aria-hidden="true"></i><b data-session-state>{finished ? 'Checkered flag' : parts?.pending?'Start time pending':parts?.live ? 'In progress' : 'Green flag in'}</b></p>
       <div class="aw-session__clock" role="timer" aria-live="off" data-session-clock>
         {[['d', 'Days'], ['h', 'Hrs'], ['m', 'Min'], ['s', 'Sec']].map(([key, label]) => (
           <span><b data-unit={key}>{parts?.pending?'--':parts ? pad(parts[key]) : '00'}</b><small>{label}</small></span>
@@ -43,7 +43,7 @@ const parts = row && !finished ? countdownParts(row, now) : null;
     let hasResult = Boolean(race?.done);
     const q = (selector) => root.querySelector(selector);
     const units = ['d', 'h', 'm', 's'].map((key) => [key, q(`[data-unit="${key}"]`)]);
-    const labels = { upcoming: 'Green flag in', live: 'Live now', done: 'Checkered flag',pending:'Start time pending' };
+    const labels = { upcoming: 'Green flag in', live: 'In progress', done: 'Checkered flag',pending:'Start time pending' };
 
     const render = () => {
       if (!race || !(inner instanceof HTMLElement)) return;

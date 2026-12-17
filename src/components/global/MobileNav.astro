@@ -68,7 +68,7 @@ const dockActive = dock.find((item) => item.match(path))?.key || 'more';
 </dialog>
 
 <script>
-  import { subscribeFeed, nextRace, compactCountdown, whenLabel, seriesLogo, SCHEDULE_COPY } from '../../lib/race-clock.mjs';
+  import { subscribeFeed, nextRace, compactCountdown, whenLabel, seriesLogo, SCHEDULE_COPY, inProgressLabel } from '../../lib/race-clock.mjs';
 
   const sheet = document.querySelector('[data-aw-sheet]');
   const panel = sheet?.querySelector('[data-sheet-panel]');
@@ -207,16 +207,16 @@ const dockActive = dock.find((item) => item.match(path))?.key || 'more';
       return;
     }
     const clock = compactCountdown(race, now);
-    const live = clock === 'LIVE';
+    const live = clock === 'NOW';
     const series = { nrrs: 'NRRS', kmart: 'KMART', sunoco: 'SUNOCO', 'uarl-d1': 'UARL D1', open: 'OPEN', iracing: 'IRACING' }[race.league] || race.leagueName;
     if (chip instanceof HTMLAnchorElement) {
       chip.hidden = false;
       chip.dataset.scheduleState = 'ready';
       chip.href = race.url;
       chip.classList.toggle('is-live', live);
-      chip.querySelector('[data-chip-series]').textContent = live ? `LIVE · ${series}` : `NEXT · ${series}`;
+      chip.querySelector('[data-chip-series]').textContent = live ? `NOW · ${series}` : `NEXT · ${series}`;
       chip.querySelector('[data-chip-clock]').textContent = live ? (race.track || 'ON TRACK') : clock;
-      chip.setAttribute('aria-label', live ? `${race.leagueName} is live now at ${race.track}` : `Next race: ${race.leagueName} at ${race.track}, starts in ${clock.toLowerCase()}`);
+      chip.setAttribute('aria-label', live ? `${race.leagueName} at ${race.track}: ${inProgressLabel(race).toLowerCase()} (scheduled)` : `Next race: ${race.leagueName} at ${race.track}, starts in ${clock.toLowerCase()}`);
     }
     if (card instanceof HTMLAnchorElement) {
       card.hidden = false;
@@ -226,7 +226,7 @@ const dockActive = dock.find((item) => item.match(path))?.key || 'more';
       card.classList.toggle('is-live', live);
       const logo = card.querySelector('[data-next-logo]');
       if (logo instanceof HTMLImageElement && seriesLogo[race.league] && logo.getAttribute('src') !== seriesLogo[race.league]) logo.src = seriesLogo[race.league];
-      card.querySelector('[data-next-kicker]').textContent = live ? `LIVE NOW · ${series}` : `ON TRACK NEXT · ${series}`;
+      card.querySelector('[data-next-kicker]').textContent = live ? `IN PROGRESS · ${series}` : `ON TRACK NEXT · ${series}`;
       card.querySelector('[data-next-track]').textContent = race.track;
       card.querySelector('[data-next-when]').textContent = whenLabel(race);
       card.querySelector('[data-next-clock]').textContent = clock;

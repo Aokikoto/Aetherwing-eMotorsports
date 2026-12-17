@@ -79,14 +79,35 @@ for(const mode of ['seed','cached','event']){
     assert.ok(!w.document.body.textContent.includes('NaN'),'An undated-only league must not show a broken countdown');
     publish({'schedule-events':[]});assert.equal(rows().length,0);assert.match($('[data-calendar-list]').textContent,/No events have been published/);
     assert.ok(!w.document.body.textContent.includes('NaN'));
+
+    const specialEvents=$('[data-calendar-iracing]');
+    assert.ok(specialEvents?.hidden,`${mode}: the organizer calendar stays hidden on a team program`);
+    assert.equal($('[data-series="iracing"] [data-series-status]').textContent,'2027 CALENDAR',`${mode}: an empty publication still offers the iRacing calendar`);
+    select('iracing');
+    assert.equal(w.location.pathname,'/schedule/iracing/');
+    assert.equal($('[data-series="iracing"]').getAttribute('aria-pressed'),'true');
+    assert.equal(specialEvents.hidden,false,`${mode}: choosing iRacing shows its organizer calendar`);
+    publish({'schedule-events':[...events,fixture('iracing',20)]});
+    assert.equal(rows().length,1,'The organizer calendar does not replace existing iRacing race rows');
+    publish({'schedule-events':events});
+    assert.equal(rows().length,0,'Team events stay outside the iRacing filter');
+    assert.equal($('[data-series="iracing"]').getAttribute('aria-pressed'),'true','An older publication cannot remove the selected iRacing filter');
+    assert.equal(specialEvents.hidden,false,'An older publication cannot hide the organizer calendar');
+    select('kmart');assert.equal(specialEvents.hidden,true,'The organizer calendar hides when changing to a team program');
+    select('all');assert.equal(specialEvents.hidden,true,'The organizer calendar stays outside All Programs');
   }finally{w.close();}
 }
 const waitFor=async(predicate,label)=>{
   for(let attempt=0;attempt<100;attempt++){if(predicate())return;await new Promise(resolve=>setTimeout(resolve,10));}
   assert.fail(label);
 };
+const legacyIRacingPath='/schedule/#iracing-special-events-2027';
 for(const mode of ['seed','cached','event']){
-  for(const [path,league,full] of [['/schedule/kmart#full','kmart',true],['/schedule/kmart/?from=fixture#full','kmart',true],['/schedule/kmart/','kmart',false],['/schedule/nrrs/#full','nrrs',true],['/schedule/#full','all',true],['/schedule/#main','all',false]]){
+  for(const [path,league,full] of [
+    ['/schedule/kmart#full','kmart',true],['/schedule/kmart/?from=fixture#full','kmart',true],['/schedule/kmart/','kmart',false],
+    ['/schedule/nrrs/#full','nrrs',true],['/schedule/#full','all',true],['/schedule/#main','all',false],
+    ['/schedule/iracing/','iracing',false],['/schedule/iracing/#full','iracing',true],[legacyIRacingPath,'iracing',false]
+  ]){
     const link=new URL(path,'https://aetherwing.net');
     const dom=new JSDOM(`<link rel="canonical" href="${link.origin}${link.pathname}">${markup}`,{url:link.href,runScripts:'outside-only'});
     const w=dom.window,$=selector=>w.document.querySelector(selector);
@@ -103,12 +124,17 @@ for(const mode of ['seed','cached','event']){
       const expanded=()=>$('[data-calendar-toggle]').getAttribute('aria-expanded')==='true';
       assert.equal(selected(),league,`${mode}: ${path} opens the linked league`);
       assert.equal(expanded(),full,`${mode}: fragment selects full/default view`);
+      assert.equal($('[data-calendar-iracing]').hidden,league!=='iracing',`${mode}: ${path} shows the organizer calendar only in iRacing`);
       const count=w.document.querySelectorAll('[data-calendar-list] .aw-calendar__event').length;
-      assert.equal(count,full?(league==='all'?events.length:events.filter(event=>event.league===league).length):5);
+      const expectedRows=full?(league==='all'?events.length:events.filter(event=>event.league===league).length):(league==='iracing'?0:5);
+      assert.equal(count,expectedRows);
+      const initialLocation=w.location.href;
+      if(path!==legacyIRacingPath)assert.equal(initialLocation,link.href,'Loading preserves the shared URL');
       const initialLength=w.history.length;clockTick();publish();
       $(`[data-series="${league}"]`).click();
       assert.equal(w.history.length,initialLength,'Clock ticks and live publications must not create navigation entries');
-      assert.equal(w.location.href,link.href,'Initial loading and live hydration retain the shared URL');
+      assert.equal(w.location.href,initialLocation,'Live hydration retains the active URL');
+      assert.equal($('[data-calendar-iracing]').hidden,league!=='iracing','Live hydration preserves organizer calendar visibility');
       $('[data-series="nrrs"]').click();
       const beforeToggle=w.location.href;
       assert.equal(w.location.pathname,'/schedule/nrrs/');assert.equal(w.location.hash,full?'#full':'');
@@ -126,4 +152,4 @@ for(const mode of ['seed','cached','event']){
     }finally{w.close();}
   }
 }
-console.log('PASS: next-five/full league schedules, shareable URLs, fragment/history restoration, complete seasons, off weeks, TBD dates, stable links, focus, and seed/cached/live updates.');
+console.log('PASS: next-five/full league schedules, iRacing organizer calendar filtering, shareable URLs, fragment/history restoration, complete seasons, off weeks, TBD dates, stable links, focus, and seed/cached/live updates.');

@@ -1,6 +1,7 @@
 ---
 import { scheduleEvents, results } from '../lib/site-content.mjs';
 import { eventSlug } from '../lib/schedule-events.mjs';
+import IRacingSpecialEvents from './IRacingSpecialEvents.astro';
 import '../styles/race-calendar.css';
 const initial = scheduleEvents.map((event) => ({ ...event, url: `/event/${eventSlug(event)}/` }));
 const initialResults = results;
@@ -9,6 +10,9 @@ const initialResults = results;
   <div class="shell">
     <div class="section-head"><div><p class="eyebrow">Aetherwing Race Control</p><h2 class="section-title" id="calendar-title">Race Calendar</h2></div><p class="lede">Where the team races next. Choose a program to see its own countdown and schedule.</p></div>
     <div class="aw-calendar__filters" role="group" aria-label="Choose racing program" data-calendar-filters></div>
+    <div data-calendar-iracing hidden={Astro.params.league !== 'iracing'}>
+      <IRacingSpecialEvents />
+    </div>
     <div class="aw-calendar__layout">
       <article class="aw-calendar__hero" aria-live="polite" data-calendar-hero></article>
       <div class="aw-calendar__upcoming"><div class="aw-calendar__heading"><span data-calendar-heading>UPCOMING</span><button type="button" data-calendar-toggle aria-expanded="false" aria-controls="calendar-list">View full schedule</button></div><div id="calendar-list" data-calendar-list></div></div>
@@ -19,10 +23,13 @@ const initialResults = results;
 <script define:vars={{ initial, initialResults }}>
 (() => {
   const root=document.querySelector('[data-race-calendar]');if(!root)return;
+  const specialEvents=root.querySelector('[data-calendar-iracing]');
+  const specialEventsHash='#iracing-special-events-2027';
   const readLocation=()=>{
     const match=location.pathname.match(/^\/schedule(?:\/([^/]+))?\/?$/);
     let league='all';
     try{if(match?.[1])league=decodeURIComponent(match[1]);}catch{}
+    if(league==='all'&&location.hash===specialEventsHash)league='iracing';
     return {league,full:location.hash==='#full'};
   };
   let events=initial, raceResults=initialResults, selected=readLocation().league, showFull=readLocation().full, renderedList='';
@@ -74,7 +81,10 @@ const initialResults = results;
     if(target.href!==location.href)history.pushState(null,'',target);
     syncCanonical();tick();
   };
-  const restoreLocation=()=>{const view=readLocation();selected=view.league;showFull=view.full;syncCanonical();tick();};
+  const restoreLocation=()=>{
+    const view=readLocation();selected=view.league;showFull=view.full;syncCanonical();tick();
+    if(selected==='iracing'&&location.hash===specialEventsHash)specialEvents.querySelector(specialEventsHash)?.scrollIntoView?.();
+  };
   window.addEventListener('popstate',restoreLocation);
   window.addEventListener('hashchange',restoreLocation);
   const toggle=root.querySelector('[data-calendar-toggle]');
@@ -84,19 +94,28 @@ const initialResults = results;
     event.preventDefault();navigate(selected,true);toggle.focus({preventScroll:true});
   });
   function tick(){
+    specialEvents.hidden=selected!=='iracing';
     const now=new Date(), visible=events.filter(e=>!e.offWeek&&(selected==='all'||e.league===selected));
     const upcoming=visible.filter(e=>!unavailable(e)&&!completed(e,now)).sort(chronological);
     const current=upcoming.find(e=>start(e)<=now&&end(e)>=now) || upcoming[0];
     const filters=root.querySelector('[data-calendar-filters]'), list=root.querySelector('[data-calendar-list]'), hero=root.querySelector('[data-calendar-hero]');
-    const names=labels(events), keys=['all',...names.keys()];
+    const names=labels(events);
+    if(!names.has('iracing'))names.set('iracing',seriesVisual.iracing.label);
+    const keys=['all',...names.keys()];
     if(filters.dataset.keys!==keys.join('|')){
       filters.dataset.keys=keys.join('|');
       filters.innerHTML=keys.map(k=>filterMarkup(k,names)).join('');
       filters.querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>navigate(button.dataset.series,showFull)));
     }
     filters.querySelectorAll('button').forEach(button=>{
-      const k=button.dataset.series, future=events.filter(e=>!e.offWeek&&(k==='all'||e.league===k)&&!unavailable(e)&&!completed(e,now)).sort(chronological)[0];
-      button.setAttribute('aria-pressed',String(k===selected));button.querySelector('small').textContent=k==='all'?`${names.size} SERIES`:future?(future.timePending?'START TIME PENDING':`NEXT · ${relative(start(future)-now)}`):'SEASON COMPLETE';
+      const key=button.dataset.series, status=button.querySelector('small');
+      button.setAttribute('aria-pressed',String(key===selected));
+      if(key==='all')status.textContent=`${names.size} SERIES`;
+      else if(key==='iracing')status.textContent='2027 CALENDAR';
+      else{
+        const future=events.filter(e=>!e.offWeek&&e.league===key&&!unavailable(e)&&!completed(e,now)).sort(chronological)[0];
+        status.textContent=future?(future.timePending?'START TIME PENDING':`NEXT · ${relative(start(future)-now)}`):'SEASON COMPLETE';
+      }
     });
     root.querySelector('[data-calendar-heading]').textContent=`${selected==='all'?'ALL SERIES':names.get(selected)||selected} · ${showFull?'FULL SCHEDULE':'UPCOMING'}`;
     toggle.textContent=showFull?'Show next 5':'View full schedule';toggle.setAttribute('aria-expanded',String(showFull));
@@ -125,6 +144,6 @@ const initialResults = results;
   const applyLiveCalendar=(d)=>{if(Array.isArray(d?.['schedule-events']))events=d['schedule-events'];if(Array.isArray(d?.results))raceResults=d.results;tick();};
   window.addEventListener('aetherwing:content',e=>applyLiveCalendar(e.detail));
   if(window.__AETHERWING_CONTENT__)applyLiveCalendar(window.__AETHERWING_CONTENT__);
-  tick();setInterval(tick,1000);
+  restoreLocation();setInterval(tick,1000);
 })();
 </script>

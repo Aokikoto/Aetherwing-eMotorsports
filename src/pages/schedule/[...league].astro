@@ -3,21 +3,14 @@ import Base from '../../layouts/Base.astro';
 import PageIntro from '../../components/PageIntro.astro';
 import FaithSignature from '../../components/FaithSignature.astro';
 import RaceCalendar from '../../components/RaceCalendar.astro';
-import IRacingSpecialEvents from '../../components/IRacingSpecialEvents.astro';
 import { scheduleEvents } from '../../lib/site-content.mjs';
 export function getStaticPaths() {
   const leagues = new Set(['iracing', ...scheduleEvents.map(event => event.league)]);
   return [{ params: { league: undefined } }, ...Array.from(leagues, league => ({ params: { league } }))];
 }
-const { league } = Astro.params;
-const showSpecialEvents = !league || league === 'iracing';
-const specialEventsLink = `${showSpecialEvents ? '' : '/schedule/'}#iracing-special-events-2027`;
 ---
 <Base title="Race Calendar" description="Aetherwing’s race schedule and the 2027 iRacing Special Events calendar.">
-  <PageIntro eyebrow="Race control" title="Race Calendar" description="Choose a program, follow the countdown, and move from race weekend to results.">
-    <a class="btn btn--ghost" href={specialEventsLink}>2027 iRacing Special Events ↓</a>
-  </PageIntro>
+  <PageIntro eyebrow="Race control" title="Race Calendar" description="Choose a program to see its event dates, race weekends, and results." />
   <FaithSignature field="faithScheduleLine" label="Before the green flag" />
   <RaceCalendar />
-  {showSpecialEvents && <IRacingSpecialEvents />}
 </Base>

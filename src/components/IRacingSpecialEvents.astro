@@ -7,37 +7,39 @@ const dateLabel = new Intl.DateTimeFormat('en-US', {
   timeZone: 'UTC',
 });
 ---
-<section class="section special-events" id="iracing-special-events-2027" aria-labelledby="special-events-title">
-  <div class="shell">
-    <div class="section-head">
-      <h2 class="section-title" id="special-events-title">2027 iRacing Special Events</h2>
-      <p class="lede">Browse iRacing’s event windows, tracks, and eligible car classes. See the <a href="https://www.iracing.com/special-events/">official iRacing calendar</a> for session times.</p>
+<section class="special-events" id="iracing-special-events-2027" aria-labelledby="special-events-title">
+  <div class="section-head">
+    <h3 class="section-title" id="special-events-title">2027 iRacing Special Events</h3>
+    <div class="lede">
+      <p>See the <a href="https://www.iracing.com/special-events/">official iRacing calendar</a> for session times.</p>
+      <a href="#calendar-list">Race weekend schedule ↓</a>
     </div>
-
-    <ol class="event-list" role="list">
-      {events.map(({ startDate, endDate, name, venue, classes, format }) => {
-        const sameMonth = startDate.slice(0, 7) === endDate.slice(0, 7);
-        return (
-          <li>
-            <p class="event-window"><time datetime={startDate}>{dateLabel.format(new Date(startDate))}</time>{sameMonth ? '–' : ' – '}<time datetime={endDate}>{sameMonth ? Number(endDate.slice(-2)) : dateLabel.format(new Date(endDate))}</time></p>
-            <div>
-              <h3>{name}</h3>
-              <p>{venue}</p>
-            </div>
-            <p class="event-classes">
-              {classes.join(', ')}
-              {format && <strong>{format}</strong>}
-            </p>
-          </li>
-        );
-      })}
-    </ol>
   </div>
+
+  <ol class="event-list" role="list">
+    {events.map(({ startDate, endDate, name, venue, classes, format }) => {
+      const sameMonth = startDate.slice(0, 7) === endDate.slice(0, 7);
+      return (
+        <li>
+          <p class="event-window"><time datetime={startDate}>{dateLabel.format(new Date(startDate))}</time>{sameMonth ? '–' : ' – '}<time datetime={endDate}>{sameMonth ? Number(endDate.slice(-2)) : dateLabel.format(new Date(endDate))}</time></p>
+          <div>
+            <h4>{name}</h4>
+            <p>{venue}</p>
+          </div>
+          <p class="event-classes">
+            {classes.join(', ')}
+            {format && <strong>{format}</strong>}
+          </p>
+        </li>
+      );
+    })}
+  </ol>
 </section>
 
 <style>
-  .special-events { scroll-margin-top: 6rem; }
+  .special-events { margin-block: 1rem 2rem; scroll-margin-top: 6rem; }
   .special-events .section-title { font-size: clamp(2.75rem, 5vw, 4.5rem); }
+  .special-events .lede p { margin-block: 0 .35rem; }
   .special-events .lede a { color: #a9dfff; }
   .event-list {
     margin: 0;
@@ -54,8 +56,8 @@ const dateLabel = new Intl.DateTimeFormat('en-US', {
     padding: .85rem clamp(1rem, 3vw, 1.65rem);
   }
   .event-list li + li { border-top: 1px solid #282c30; }
-  .event-list :is(h3, p) { margin: 0; }
-  .event-list h3 {
+  .event-list :is(h4, p) { margin: 0; }
+  .event-list h4 {
     color: #f4f4f2;
     font: italic 900 1.4rem/1.15 var(--font-condensed);
   }

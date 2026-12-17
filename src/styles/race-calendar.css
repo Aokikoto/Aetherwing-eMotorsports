@@ -101,3 +101,5 @@ html[data-season] .aw-calendar{background-image:linear-gradient(130deg,rgba(0,16
 :root:not(#ux) [data-calendar-hero][data-in-progress] [data-calendar-state],:root:not(#ux) [data-calendar-hero][data-in-progress] [data-calendar-clock]{color:var(--ux-status-live,#2fd27a)}
 /* Program status line (e.g. "6 SERIES", "SEASON COMPLETE"): lift to the secondary ink for AA contrast at this size. */
 :root:not(#ux) .ux-main .aw-calendar__filters button .aw-calendar__filter-meta small{color:var(--ux-ink-2,#b8bec6)!important}
+#iracing-special-events-2027{scroll-margin-top:6rem}
+.aw-calendar__event--window>span{padding:.2rem;overflow-wrap:anywhere}

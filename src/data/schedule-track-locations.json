@@ -1,5 +1,10 @@
 {
   "locations": {
+    "St. Petersburg Street Circuit": {
+      "lat": 27.7682,
+      "lon": -82.6267,
+      "city": "ST. PETERSBURG, FL"
+    },
     "Daytona International Speedway": {
       "lat": 29.1852,
       "lon": -81.0705,

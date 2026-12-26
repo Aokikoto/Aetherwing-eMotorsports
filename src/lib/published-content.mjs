@@ -1,3 +1,4 @@
+import { reconcileNovemberSchedule } from './november-racing-context.mjs';
 import {defaultAlliances} from './alliances.mjs';
 import {alliancePrograms} from './alliance-content.mjs';
 import { reconcileCurrentAssignments, reconcileCurrentProfiles } from './current-driver-updates.mjs';
@@ -100,6 +101,8 @@ export function startPublicationUpdates({ onSnapshot, fetcher = fetch, storage =
 export function applyPublication(snapshot, fallback, { document, window }) {
   const datasets = { ...fallback, ...snapshot.datasets };
   Object.assign(datasets,reconcileUarlReturn(datasets));
+  // Cached and live snapshots can predate the server's schedule corrections.
+  if(Array.isArray(datasets['schedule-events']))datasets['schedule-events']=reconcileNovemberSchedule(datasets['schedule-events']);
   datasets.alliances=Array.isArray(datasets.alliances)?datasets.alliances:defaultAlliances;
   if(Array.isArray(datasets.competitions))datasets.competitions=alliancePrograms(datasets.competitions,datasets.alliances);
   if(Array.isArray(datasets.drivers))datasets.drivers=activeUarlAssignments(reconcileCurrentAssignments(datasets.drivers));

@@ -32,6 +32,18 @@ function updateKmart(event){
 // exactly as edited. The stable league/round route and entry records survive.
 export function reconcileNovemberSchedule(events=[]){
   if(!Array.isArray(events))return events;
+  // The live calendar had a third revision, with New Hampshire on Nov 23
+  // and Darlington on Dec 28. It can already have winners from a prior read.
+  const hasRound=(round,date)=>events.some(e=>e?.league==='kmart'&&e.round===round&&e.date===date);
+  if(hasRound('ROUND 13','2026-11-23')&&hasRound('ROUND 18','2026-12-28')){
+    events=events.map(event=>{
+      const race=event?.league==='kmart'&&kmartSeason.get(event.round);
+      if(!race||race.winner||event.date<'2026-11-23'||event.date>'2027-03-08')return event;
+      const corrected={...event,...race};
+      delete corrected.completed;
+      return corrected;
+    });
+  }
   if(events.some(e=>e?.league==='kmart'&&e.round==='ROUND 1'&&e.date==='2026-07-27'&&!e.winner)){
     return events.filter(e=>!(e?.league==='kmart'&&e.offWeek&&e.date==='2026-08-31')).map(updateKmart);
   }

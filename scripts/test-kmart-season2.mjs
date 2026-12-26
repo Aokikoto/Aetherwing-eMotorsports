@@ -59,3 +59,15 @@ assert.equal(kmart.find(e=>!e.completed).date,'2026-12-28');
 assert.deepEqual(kmart.slice(18).map(e=>e.date),['2027-02-01','2027-02-08','2027-02-15','2027-02-22','2027-03-01','2027-03-08']);
 assert.equal(kmart[22].title,'St. Petersburg Grand Prix');
 assert.equal(kmart[22].track,'St. Petersburg Street Circuit');
+
+// Production already displayed winners but still marked rounds 13–17 completed.
+const {reconcileNovemberSchedule}=await import('../src/lib/november-racing-context.mjs');
+const live=kmart.map((race,index)=>index<13?race:{
+  ...race,date:new Date(Date.parse('2026-11-23')+(index-13)*604800000).toISOString().slice(0,10),
+  ...(index<18?{completed:true}:{}),
+  ...(index===17?{track:'Daytona',title:'Super Start Batteries 200'}:{})
+});
+const corrected=reconcileNovemberSchedule(live);
+assert.deepEqual(corrected,kmart);
+assert.deepEqual(reconcileNovemberSchedule(corrected),kmart);
+assert.equal(corrected.find(e=>!e.completed&&e.date>='2026-12-26').track,'New Hampshire');

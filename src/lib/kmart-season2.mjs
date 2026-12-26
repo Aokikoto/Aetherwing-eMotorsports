@@ -27,10 +27,10 @@ export const math = {
   thresholdAfter:completedFromNow=>(data.remainingRegularSeasonRaces-completedFromNow)*data.maximumRacePoints+1
 };
 export const nextRaces = [
-  {date:'2026-11-02',track:'Iowa',title:'MasterPro Iowa 200',eyebrow:'NOT YET',detail:`Six races remain afterward: an outright clinch needs a ${math.thresholdAfter(1)}-point lead over every rival. Even a maximum swing over Will would leave Bell at +${math.lead+data.maximumRacePoints}.`},
+  {date:'2026-11-02',track:'Iowa',title:'MasterPro 200',eyebrow:'NOT YET',detail:`Six races remain afterward: an outright clinch needs a ${math.thresholdAfter(1)}-point lead over every rival. Even a maximum swing over Will would leave Bell at +${math.lead+data.maximumRacePoints}.`},
   {date:'2026-11-09',track:'Mexico City',title:'Corona Mexico 250',eyebrow:'EARLIEST OPPORTUNITY',detail:`A ${math.thresholdAfter(2)}-point lead over every eligible rival would secure the regular season. Bell must outscore Will by ${math.thresholdAfter(2)-math.lead} across Iowa and Mexico, while keeping every other rival out of reach.`},
-  {date:'2026-11-16',track:'New Hampshire',title:'USAA Salute to Service 250',eyebrow:'ANOTHER OPPORTUNITY',detail:`The outright threshold falls to ${math.thresholdAfter(3)}. Existing season-wide scoring averages project a lead of about ${Math.round(math.lead+(latest.haileyRaceEarned-latest.will)/data.pointsEventsComplete*3)} over Will — conditional pace, not a prediction or guarantee.`},
-  {date:'2026-12-21',track:'Darlington',title:'Goodyear Southern 300',eyebrow:'THE CHASE BEGINS',detail:'Six drivers. Six races. No eliminations. A regular-season title would earn 2,100 starting points, only 25 ahead of second. The overall championship is a new fight.'}
+  {date:'2026-12-28',track:'New Hampshire',title:'USAA Salute to Service 250',eyebrow:'ANOTHER OPPORTUNITY',detail:`The outright threshold falls to ${math.thresholdAfter(3)}. Existing season-wide scoring averages project a lead of about ${Math.round(math.lead+(latest.haileyRaceEarned-latest.will)/data.pointsEventsComplete*3)} over Will — conditional pace, not a prediction or guarantee.`},
+  {date:'2027-02-01',track:'Darlington',title:'Goodyear Southern 300',eyebrow:'THE CHASE BEGINS',detail:'Six drivers. Six races. No eliminations. A regular-season title would earn 2,100 starting points, only 25 ahead of second. The overall championship is a new fight.'}
 ];
 
 export function chartModel(mode='official',ids=presets.story,width=960,height=340) {

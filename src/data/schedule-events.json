@@ -274,7 +274,9 @@
     "durationMinutes": 90,
     "series": "Kmart",
     "round": "ROUND 1",
-    "status": "Regular Season"
+    "status": "Regular Season",
+    "winner": "#97 Dean",
+    "completed": true
   },
   {
     "date": "2026-07-28",
@@ -305,7 +307,9 @@
     "durationMinutes": 90,
     "series": "Kmart",
     "round": "ROUND 2",
-    "status": "Regular Season"
+    "status": "Regular Season",
+    "winner": "#97 Dean (x2)",
+    "completed": true
   },
   {
     "date": "2026-08-04",
@@ -347,7 +351,9 @@
     "durationMinutes": 90,
     "series": "Kmart",
     "round": "ROUND 3",
-    "status": "Regular Season"
+    "status": "Regular Season",
+    "winner": "#34 Jaxon",
+    "completed": true
   },
   {
     "date": "2026-08-14",
@@ -379,7 +385,9 @@
     "durationMinutes": 90,
     "series": "Kmart",
     "round": "ROUND 4",
-    "status": "Regular Season"
+    "status": "Regular Season",
+    "winner": "#34 Jaxon (x2)",
+    "completed": true
   },
   {
     "date": "2026-08-18",
@@ -410,7 +418,9 @@
     "durationMinutes": 90,
     "series": "Kmart",
     "round": "ROUND 5",
-    "status": "Regular Season"
+    "status": "Regular Season",
+    "winner": "#45 Trent",
+    "completed": true
   },
   {
     "date": "2026-08-25",
@@ -445,18 +455,6 @@
   {
     "league": "kmart",
     "leagueName": "NASCAR Kmart Auto Parts Series",
-    "title": "OFF WEEK",
-    "track": "No race scheduled",
-    "date": "2026-08-31",
-    "time": "NO RACE",
-    "series": "Kmart",
-    "round": "OFF WEEK",
-    "status": "Schedule Break",
-    "offWeek": true
-  },
-  {
-    "league": "kmart",
-    "leagueName": "NASCAR Kmart Auto Parts Series",
     "title": "Craftsman Tools 300",
     "track": "Michigan",
     "date": "2026-09-07",
@@ -464,8 +462,9 @@
     "durationMinutes": 90,
     "series": "Kmart",
     "round": "ROUND 6",
-    "specialTag": "DASH4CASH QUALIFIER",
-    "status": "Regular Season"
+    "status": "Regular Season",
+    "winner": "#45 Trent (x2)",
+    "completed": true
   },
   {
     "date": "2026-09-01",
@@ -507,8 +506,10 @@
     "durationMinutes": 90,
     "series": "Kmart",
     "round": "ROUND 7",
-    "specialTag": "POSTPONED · DASH4CASH",
-    "status": "Regular Season"
+    "specialTag": "DASH4CASH",
+    "status": "Regular Season",
+    "winner": "#24 Will",
+    "completed": true
   },
   {
     "date": "2026-09-08",
@@ -582,7 +583,9 @@
     "series": "Kmart",
     "round": "ROUND 8",
     "specialTag": "DASH4CASH",
-    "status": "Regular Season"
+    "status": "Regular Season",
+    "winner": "#29 Clutch",
+    "completed": true
   },
   {
     "date": "2026-09-18",
@@ -636,7 +639,9 @@
     "series": "Kmart",
     "round": "ROUND 9",
     "specialTag": "DASH4CASH",
-    "status": "Regular Season"
+    "status": "Regular Season",
+    "winner": "#48 Owen",
+    "completed": true
   },
   {
     "date": "2026-09-15",
@@ -699,13 +704,15 @@
     "leagueName": "NASCAR Kmart Auto Parts Series",
     "title": "Valvoline 300",
     "track": "Talladega",
-    "date": "2026-10-12",
+    "date": "2026-10-19",
     "time": "8:30 PM ET",
     "durationMinutes": 90,
     "series": "Kmart",
     "round": "ROUND 10",
     "specialTag": "DASH4CASH",
-    "status": "Regular Season"
+    "status": "Regular Season",
+    "winner": "#3 Matty",
+    "completed": true
   },
   {
     "date": "2026-09-22",
@@ -774,14 +781,16 @@
   {
     "league": "kmart",
     "leagueName": "NASCAR Kmart Auto Parts Series",
-    "title": "O'Reilly Auto Parts All-Star",
+    "title": "O’Reilly Auto Parts All-Star",
     "track": "Charlotte",
-    "date": "2026-10-19",
+    "date": "2026-10-26",
     "time": "8:30 PM ET",
     "durationMinutes": 90,
     "series": "Kmart",
     "round": "ALL-STAR",
-    "status": "All-Star Race"
+    "status": "All-Star Race",
+    "winner": "#21 Outlaw",
+    "completed": true
   },
   {
     "offWeek": false,
@@ -833,14 +842,16 @@
   {
     "league": "kmart",
     "leagueName": "NASCAR Kmart Auto Parts Series",
-    "title": "MasterPro Milwaukee Mile 200",
-    "track": "Milwaukee",
-    "date": "2026-10-26",
+    "title": "MasterPro 200",
+    "track": "Iowa",
+    "date": "2026-11-02",
     "time": "8:30 PM ET",
     "durationMinutes": 90,
     "series": "Kmart",
     "round": "ROUND 11",
-    "status": "Regular Season"
+    "status": "Regular Season",
+    "winner": "#3 Matty",
+    "completed": true
   },
   {
     "offWeek": false,
@@ -898,12 +909,14 @@
     "leagueName": "NASCAR Kmart Auto Parts Series",
     "title": "Corona Mexico 250",
     "track": "Mexico City",
-    "date": "2026-11-02",
+    "date": "2026-11-09",
     "time": "8:30 PM ET",
     "durationMinutes": 90,
     "series": "Kmart",
     "round": "ROUND 12",
-    "status": "Regular Season"
+    "status": "Regular Season",
+    "winner": "#24 Will",
+    "completed": true
   },
   {
     "date": "2026-10-20",
@@ -944,8 +957,8 @@
     "league": "kmart",
     "leagueName": "NASCAR Kmart Auto Parts Series",
     "title": "USAA Salute to Service 250",
-    "track": "Naval Base Coronado",
-    "date": "2026-11-09",
+    "track": "New Hampshire",
+    "date": "2026-12-28",
     "time": "8:30 PM ET",
     "durationMinutes": 90,
     "series": "Kmart",
@@ -1001,9 +1014,9 @@
   {
     "league": "kmart",
     "leagueName": "NASCAR Kmart Auto Parts Series",
-    "title": "Lowe's 600",
+    "title": "Lowe’s 600",
     "track": "Charlotte",
-    "date": "2026-11-16",
+    "date": "2027-01-04",
     "time": "8:30 PM ET",
     "durationMinutes": 90,
     "series": "Kmart",
@@ -1050,7 +1063,7 @@
     "leagueName": "NASCAR Kmart Auto Parts Series",
     "title": "MicroGard 300",
     "track": "Chicagoland",
-    "date": "2026-11-23",
+    "date": "2027-01-11",
     "time": "8:30 PM ET",
     "durationMinutes": 90,
     "series": "Kmart",
@@ -1098,7 +1111,7 @@
     "leagueName": "NASCAR Kmart Auto Parts Series",
     "title": "MasterPro 200 at The Glen",
     "track": "Watkins Glen",
-    "date": "2026-11-30",
+    "date": "2027-01-18",
     "time": "8:30 PM ET",
     "durationMinutes": 90,
     "series": "Kmart",
@@ -1144,9 +1157,9 @@
   {
     "league": "kmart",
     "leagueName": "NASCAR Kmart Auto Parts Series",
-    "title": "Super Start Batteries 200",
-    "track": "New Hampshire",
-    "date": "2026-12-07",
+    "title": "Brickyard 400",
+    "track": "Indianapolis Motor Speedway",
+    "date": "2027-01-25",
     "time": "8:30 PM ET",
     "durationMinutes": 90,
     "series": "Kmart",
@@ -1183,7 +1196,7 @@
     "leagueName": "NASCAR Kmart Auto Parts Series",
     "title": "Goodyear Southern 300",
     "track": "Darlington",
-    "date": "2026-12-14",
+    "date": "2027-02-01",
     "time": "8:30 PM ET",
     "durationMinutes": 90,
     "series": "Kmart",
@@ -1215,9 +1228,9 @@
   {
     "league": "kmart",
     "leagueName": "NASCAR Kmart Auto Parts Series",
-    "title": "BrakeBest 200 at Indianapolis",
-    "track": "Indy Road Course",
-    "date": "2026-12-21",
+    "title": "BrakeBest 200 at Sonoma",
+    "track": "Sonoma",
+    "date": "2027-02-08",
     "time": "8:30 PM ET",
     "durationMinutes": 90,
     "series": "Kmart",
@@ -1237,9 +1250,9 @@
   {
     "league": "kmart",
     "leagueName": "NASCAR Kmart Auto Parts Series",
-    "title": "Bush's Beans 250",
-    "track": "Bristol",
-    "date": "2026-12-28",
+    "title": "Bush’s Beans 250",
+    "track": "North Wilkesboro",
+    "date": "2027-02-15",
     "time": "8:30 PM ET",
     "durationMinutes": 90,
     "series": "Kmart",
@@ -1282,8 +1295,8 @@
     "league": "kmart",
     "leagueName": "NASCAR Kmart Auto Parts Series",
     "title": "MasterPro 250",
-    "track": "Kansas",
-    "date": "2027-01-04",
+    "track": "Las Vegas",
+    "date": "2027-02-22",
     "time": "8:30 PM ET",
     "durationMinutes": 90,
     "series": "Kmart",
@@ -1313,9 +1326,9 @@
   {
     "league": "kmart",
     "leagueName": "NASCAR Kmart Auto Parts Series",
-    "title": "Menards 200",
-    "track": "Indianapolis Raceway Park",
-    "date": "2027-01-11",
+    "title": "St. Petersburg Grand Prix",
+    "track": "St. Petersburg Street Circuit",
+    "date": "2027-03-01",
     "time": "8:30 PM ET",
     "durationMinutes": 90,
     "series": "Kmart",
@@ -1337,7 +1350,7 @@
     "leagueName": "NASCAR Kmart Auto Parts Series",
     "title": "WeatherTech Championship 300",
     "track": "Homestead-Miami",
-    "date": "2027-01-18",
+    "date": "2027-03-08",
     "time": "8:30 PM ET",
     "durationMinutes": 90,
     "series": "Kmart",

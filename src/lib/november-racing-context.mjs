@@ -1,13 +1,40 @@
+import schedule from '../data/schedule-events.json' with {type:'json'};
 import {eventSlug} from './schedule-events.mjs';
 
 const badKmartSubtitle='After Round 12 of 23 · Iowa · Nov. 2, 2026 · Chase Bubble';
 const correctedKmartSubtitle='After Round 11 of 23 · Iowa · Nov. 2, 2026 · Chase Bubble';
+
+const kmartSeason = new Map(schedule.filter(e=>e.league==='kmart'&&!e.offWeek).map(e=>[e.round,e]));
+
+// Published registries can still carry the original season or its one-week delay.
+// Match the season and its old dates before moving any rounds. Keep route IDs,
+// entries and unrelated admin fields, and leave subsequent reschedules alone.
+function updateKmart(event){
+  if(event?.league!=='kmart')return event;
+  const race=kmartSeason.get(event.round);
+  if(!race)return event;
+  const round=Number(event.round.split(' ')[1]);
+  const days=round>=13?[56,49]:round>=10||event.round==='ALL-STAR'?[7]:[];
+  const oldDate=days.some(offset=>new Date(Date.parse(race.date)-offset*86400000).toISOString().slice(0,10)===event.date);
+  if(!oldDate&&event.date!==race.date)return event;
+  const updated={...event,date:race.date,title:race.title,track:race.track,time:race.time};
+  if(race.winner){
+    updated.winner=event.winner||race.winner;
+    updated.completed=true;
+  }
+  if(round===6)delete updated.specialTag;
+  if(race.specialTag==='DASH4CASH')updated.specialTag=race.specialTag;
+  return updated;
+}
 
 // Owner-confirmed November 2026 correction. Limit the repair to the obsolete
 // event snapshot; later dates, custom titles and other seasons stay published
 // exactly as edited. The stable league/round route and entry records survive.
 export function reconcileNovemberSchedule(events=[]){
   if(!Array.isArray(events))return events;
+  if(events.some(e=>e?.league==='kmart'&&e.round==='ROUND 1'&&e.date==='2026-07-27'&&!e.winner)){
+    return events.filter(e=>!(e?.league==='kmart'&&e.offWeek&&e.date==='2026-08-31')).map(updateKmart);
+  }
   return events.map(event=>event?.league==='kmart'
     &&event.date==='2026-11-02'
     &&eventSlug(event)==='kmart-round-11'

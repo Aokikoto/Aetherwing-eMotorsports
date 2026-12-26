@@ -9,6 +9,13 @@
     "Charlotte (Roval)": "Charlotte Motor Speedway Roval"
   },
   "tracks": {
+    "St. Petersburg Street Circuit": {
+      "length": "1.80 mi",
+      "layout": "Street circuit",
+      "surface": "Asphalt and concrete",
+      "banking": "Flat",
+      "source": "https://en.wikipedia.org/wiki/Grand_Prix_of_St._Petersburg"
+    },
     "Talladega Superspeedway": {
       "length": "2.66 mi",
       "layout": "Tri-oval",

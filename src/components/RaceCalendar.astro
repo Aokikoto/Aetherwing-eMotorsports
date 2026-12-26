@@ -139,11 +139,12 @@ const initialResults = results;
     const rows=showFull?[...programSchedule].sort(chronological):upcoming.slice(0,5);
     const markup=rows.length?rows.map((scheduled,i)=>{
       const result=resultFor(scheduled);
-      const e=['official-recap','official-result'].includes(result?.pointsSource)?{...scheduled,title:result.title,track:result.track,date:result.date}:scheduled;
+      const e=!scheduled.winner&&['official-recap','official-result'].includes(result?.pointsSource)?{...scheduled,title:result.title,track:result.track,date:result.date}:scheduled;
       const tag=e.offWeek?'div':'a',link=e.offWeek?'':` href="${esc(url(e))}"`;
       const state=e.offWeek?'OFF WEEK':unavailable(e)?String(e.status|| (e.postponed?'POSTPONED':'CANCELLED')).toUpperCase():resultFor(e)?'RESULTS →':completed(e,now)?'COMPLETED':e.timePending?'TIME TBD':e.tbd||!Number.isFinite(+start(e))?'DATE TBD':start(e)<=now&&end(e)>=now?(e.organizerUrl?'OPEN →':'LIVE →'):e===current?'NEXT →':showFull?'UPCOMING':'↗';
+      const details=e.league==='kmart'?[e.specialTag,e.status==='The Chase'||e.status==='Championship'?e.status:'',e.winner?'Winner · '+e.winner:''].filter(Boolean).join(' · '):'';
       const classes=Array.isArray(e.classes)&&e.classes.length?`<small>${esc(e.classes.join(', '))}</small>`:'';
-      return `<${tag}${link} class="aw-calendar__event${e.organizerUrl?' aw-calendar__event--window':''}"><span>${esc(dateLabel(e,showFull))}</span><div><small>${esc(e.leagueName||e.league)} · ${esc(e.round||e.format||e.status||'RACE')}</small><strong>${esc(e.offWeek?e.title||'Off week':e.track||e.title)}</strong><em>${esc(e.title)}${!e.offWeek&&e.time?' · '+esc(e.time):''}</em>${classes}</div><b>${showFull?state:i===0?'NEXT →':'↗'}</b></${tag}>`;
+      return `<${tag}${link} class="aw-calendar__event${e.organizerUrl?' aw-calendar__event--window':''}"><span>${esc(dateLabel(e,showFull))}</span><div><small>${esc(e.leagueName||e.league)} · ${esc(e.round||e.format||e.status||'RACE')}</small><strong>${esc(e.offWeek?e.title||'Off week':e.track||e.title)}</strong><em>${esc(e.title)}${!e.offWeek&&e.time?' · '+esc(e.time):''}</em>${details?'<small>'+esc(details)+'</small>':''}${classes}</div><b>${showFull?state:i===0?'NEXT →':'↗'}</b></${tag}>`;
     }).join(''):showFull?'<p class="aw-calendar__empty">No events have been published for this program.</p>':'<p class="aw-calendar__empty">No upcoming races. <a href="#calendar-list" data-calendar-open-full>View full schedule →</a></p>';
     // Include live track/time/status changes without replacing focused links on every clock tick.
     if(renderedList!==markup){renderedList=markup;list.innerHTML=markup;}

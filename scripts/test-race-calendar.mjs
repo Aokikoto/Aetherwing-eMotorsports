@@ -198,3 +198,24 @@ for(const mode of ['seed','cached','event']){
   }
 }
 console.log('PASS: next-five/full league schedules, iRacing event windows and rollover, shareable URLs, fragment/history restoration, complete seasons, off weeks, TBD dates, stable links, focus, and seed/cached/live updates.');
+
+// Replay the December refresh through the browser's real publication path.
+{
+  const {applyPublication}=await import('../src/lib/published-content.mjs');
+  const season=JSON.parse(fs.readFileSync(new URL('../src/data/schedule-events.json',import.meta.url))).filter(e=>e.league==='kmart');
+  const stale=season.map((race,i)=>i<13?race:{...race,date:new Date(Date.parse('2026-11-23')+(i-13)*604800000).toISOString().slice(0,10)});
+  const dom=new JSDOM(markup,{url:'https://aetherwing.net/schedule/kmart/',runScripts:'outside-only'});
+  const {window:w}=dom;
+  try{
+    const now=Date.parse('2026-12-26T12:00:00Z');
+    w.Date=class extends Date{constructor(...args){super(...(args.length?args:[now]));}static now(){return now;}};
+    w.eval(`const initial=${JSON.stringify(season)},initialResults=[],specialEvents=${specialEventsJSON};\n${script}`);
+    const hero=()=>w.document.querySelector('[data-calendar-hero]').textContent;
+    assert.match(hero(),/New Hampshire/i);
+    for(const state of ['cached','published']){
+      applyPublication({state,datasets:{'schedule-events':stale,results:[],standings:[]}},{},{window:w,document:w.document});
+      assert.match(hero(),/New Hampshire/i,state+' must retain Round 13');
+      assert.deepEqual(w.__AETHERWING_CONTENT__['schedule-events'],season);
+    }
+  }finally{w.close();}
+}

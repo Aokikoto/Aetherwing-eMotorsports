@@ -11,13 +11,6 @@
   const framed=window.top!==window;
   const clean=(s)=>String(s||'').replace(/\s+/g,' ').trim();
 
-  const channelName=()=>{
-    const path=location.pathname.replace(/\/+$/,'');
-    if(!path)return 'HOME';
-    const first=path.split('/').filter(Boolean)[0]||'';
-    return first.replace(/-/g,' ').toUpperCase().slice(0,18);
-  };
-
   function build(){
     if(document.querySelector('.aw27-tv'))return;
     const tv=document.createElement('div');
@@ -25,13 +18,9 @@
     tv.setAttribute('aria-hidden','true');
     tv.innerHTML=
       '<div class="aw27-tv__crt"></div>'+
-      '<div class="aw27-tv__roll"></div>'+
       '<canvas class="aw27-tv__snow" width="160" height="90"></canvas>'+
-      '<div class="aw27-tv__osd"><b>CH 27</b><span></span></div>'+
-      '<div class="aw27-tv__bug"><img src="/images/brand/aetherwing-logo.png" alt="" width="96" height="27" decoding="async"><b>2027</b></div>'+
-      '<div class="aw27-tv__ticker"><span class="aw27-tv__flag"><b>AETHERWING</b><small>2027</small></span><div class="aw27-tv__crawl"><p></p></div><span class="aw27-tv__clock"><b>--:--</b><small>ET</small></span></div>';
+      '<div class="aw27-tv__ticker"><span class="aw27-tv__date"></span><div class="aw27-tv__crawl"><p></p></div><span class="aw27-tv__clock"></span></div>';
     document.body.appendChild(tv);
-    tv.querySelector('.aw27-tv__osd span').textContent=channelName();
 
     if(!framed){
       const exit=document.createElement('a');
@@ -44,36 +33,33 @@
     }
 
     changeChannel(tv);
-    startClock(tv.querySelector('.aw27-tv__clock b'));
+    startClock(tv.querySelector('.aw27-tv__date'),tv.querySelector('.aw27-tv__clock'));
     startCrawl(tv.querySelector('.aw27-tv__crawl'));
   }
 
-  // "Channel change": a short burst of static the first time per tab, then the
-  // on-screen display (channel number + page) on every page, like a cable box.
+  // A short burst of static the first time per tab, like tuning in.
   function changeChannel(tv){
-    const osd=tv.querySelector('.aw27-tv__osd');
     const snow=tv.querySelector('.aw27-tv__snow');
     let seen=false;
     try{seen=!framed&&sessionStorage.getItem('aw-ui-2027-tuned')==='1';if(!framed)sessionStorage.setItem('aw-ui-2027-tuned','1');}catch{}
-    if(reduce?.matches){osd.classList.add('is-on');setTimeout(()=>osd.classList.remove('is-on'),2600);return;}
-    if(!seen&&snow.getContext){
-      const ctx=snow.getContext('2d'),img=ctx.createImageData(160,90),data=img.data;
-      const end=performance.now()+520;snow.classList.add('is-on');
-      const tick=(now)=>{
-        for(let i=0;i<data.length;i+=4){const v=Math.random()*255|0;data[i]=data[i+1]=data[i+2]=v;data[i+3]=255;}
-        ctx.putImageData(img,0,0);
-        if(now<end)requestAnimationFrame(tick);else{snow.classList.remove('is-on');snow.classList.add('is-done');}
-      };
-      requestAnimationFrame(tick);
-    }else{tv.classList.add('is-rolling');setTimeout(()=>tv.classList.remove('is-rolling'),700);}
-    setTimeout(()=>osd.classList.add('is-on'),seen?60:420);
-    setTimeout(()=>osd.classList.remove('is-on'),seen?2600:3200);
+    if(seen||reduce?.matches||!snow.getContext)return;
+    const ctx=snow.getContext('2d'),img=ctx.createImageData(160,90),data=img.data;
+    const end=performance.now()+480;snow.classList.add('is-on');
+    const tick=(now)=>{
+      for(let i=0;i<data.length;i+=4){const v=Math.random()*255|0;data[i]=data[i+1]=data[i+2]=v;data[i+3]=255;}
+      ctx.putImageData(img,0,0);
+      if(now<end)requestAnimationFrame(tick);else snow.classList.remove('is-on');
+    };
+    requestAnimationFrame(tick);
   }
 
-  function startClock(el){
-    const fmt=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'});
-    const draw=()=>{el.textContent=fmt.format(new Date());};
-    draw();setInterval(draw,15000);
+  // Character-generator date and clock (Eastern Time, with seconds).
+  function startClock(dateEl,clockEl){
+    const tz='America/New_York';
+    const day=new Intl.DateTimeFormat('en-US',{timeZone:tz,weekday:'short',month:'short',day:'numeric'});
+    const time=new Intl.DateTimeFormat('en-US',{timeZone:tz,hour:'numeric',minute:'2-digit',second:'2-digit'});
+    const draw=()=>{const now=new Date();const d=Object.fromEntries(day.formatToParts(now).map((x)=>[x.type,x.value]));dateEl.textContent=`${d.weekday} ${d.month} ${d.day}`.toUpperCase();clockEl.textContent=`${time.format(now)} ET`;};
+    draw();setInterval(draw,1000);
   }
 
   // The crawl only repeats text that is already on the page (seasonal banner,
@@ -93,11 +79,11 @@
   function startCrawl(box){
     const p=box.querySelector('p');let last='';
     const render=()=>{
-      const items=crawlItems(),text=items.join('   ◆   ');
+      const items=crawlItems(),text=items.join('   ·   ');
       if(text===last)return;last=text;
-      p.textContent=`${text}   ◆   `;
+      p.textContent=`${text}   ·   `;
       if(reduce?.matches){box.classList.add('is-static');return;}
-      requestAnimationFrame(()=>{const w=p.scrollWidth+box.clientWidth;p.style.setProperty('--crawl-from',`${box.clientWidth}px`);p.style.setProperty('--crawl-dur',`${Math.max(18,w/70).toFixed(1)}s`);p.classList.remove('is-moving');void p.offsetWidth;p.classList.add('is-moving');});
+      requestAnimationFrame(()=>{const w=p.scrollWidth+box.clientWidth;p.style.setProperty('--crawl-from',`${box.clientWidth}px`);p.style.setProperty('--crawl-dur',`${Math.max(18,w/90).toFixed(1)}s`);p.classList.remove('is-moving');void p.offsetWidth;p.classList.add('is-moving');});
     };
     render();setTimeout(render,2500);setInterval(render,20000);
     reduce?.addEventListener?.('change',()=>{last='';box.classList.toggle('is-static',reduce.matches);render();});

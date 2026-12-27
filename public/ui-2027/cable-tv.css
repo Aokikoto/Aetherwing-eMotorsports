@@ -41,6 +41,13 @@
   --ux-gold:var(--tv-yellow);
   --ux-stripe:var(--tv-band);
   --ux-glow:transparent;
+  /* Small accent text (race-status labels, links, track facts, active dock
+     icon) reads in pale gold on burgundy instead of dark red. A touch of the
+     season's colour keeps holidays recognisable. */
+  --tv-gold-pale:#f8dc9c;
+  --ux-accent:color-mix(in srgb,var(--season-primary,#D40000) 14%,#ffe2a4);
+  --aw-accent:var(--ux-accent);
+  --ux-up:#86f0ae;--ux-down:#ffa196;--ux-status-red:#ffa196;--ux-status-live:#86f0ae;
 }
 
 :root[data-ui2027="cable"]:not([data-season]){--tv-a:#D40000}
@@ -130,6 +137,11 @@
 :root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-main :is(.ux-tag,.mono,.live-data-note,.aw-sched-status,.news-article__meta span){border-radius:0!important;font-family:var(--tv-cg)!important;font-weight:400!important;font-size:1.02rem!important;letter-spacing:.06em!important;color:var(--tv-cream)!important;text-shadow:var(--tv-outline)!important}
 :root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-main .ux-tag{border:1px solid rgba(255,255,255,.6)!important;background:var(--tv-blue-deep)!important}
 
+/* Small race-status labels and accent text: pale gold, never dark red */
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-main .standing-row__movement.is-down{color:var(--ux-down)!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-main :is(.results-list strong,.aw-calendar__hero-top span,.aw-calendar__heading button,.aw-calendar__event b,.aw-calendar__recent span,.race-track-facts dt,.race-track-weather__heading,.aw-lineup__program,.aw-lineup__program span,.aw-lineup__plate small,.aw-next__state,.aw-session__state,.ux-tag b,.hub-result b,.aw-sched-status){color:var(--tv-gold-pale)!important;-webkit-text-fill-color:currentColor!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) :is(.aw-next__state,.aw-session__state,.aw-sched-status) i{background:var(--tv-gold-pale)!important;box-shadow:none!important}
+
 /* Numbers: yellow like map temperatures */
 :root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-main :is(.ux-stats dd,.hub-stats dd,.hub-battle__number,.aw-tower__num,.standing-row__points,.ux-driver__number,.mission-counts b,.mission-counts strong){color:var(--tv-yellow)!important;-webkit-text-fill-color:currentColor!important;background:none!important;font-style:normal!important;text-shadow:3px 3px 0 #000,2px 2px 0 #000!important}
 :root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-main :is(.ux-stats,.hub-stats){gap:0!important}
@@ -181,6 +193,8 @@
 :root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .aw-dock__item span{font-family:var(--tv-head)!important;font-weight:700!important;font-size:.78rem!important;letter-spacing:.03em!important}
 :root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .aw-dock__item svg{filter:drop-shadow(1px 1px 0 #000)}
 :root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .aw-dock__item[aria-current="page"]{color:#fff!important;background:var(--tv-panel-solid)!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .aw-dock__item[aria-current="page"] :is(svg,span){color:var(--tv-white)!important;stroke:var(--tv-white)!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .aw-dock__item[aria-current="page"] svg .is-fill{fill:var(--tv-gold-pale)!important;stroke:none!important}
 :root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .aw-dock__item[aria-current="page"]:before,:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .aw-dock__item[aria-current="page"]:after{display:none!important}
 :root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .aw-sheet__panel{border:2px solid var(--tv-white)!important;border-radius:0!important;background:var(--tv-panel-solid)!important;box-shadow:0 0 0 2px #1c0307!important}
 :root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .aw-sheet__panel :is(h2,h3,a,span,strong,small,em,b){text-shadow:var(--tv-shadow)!important}

@@ -1,131 +1,234 @@
-/* Aetherwing 2027 season UI — "Cable TV" broadcast overlay (PREVIEW ONLY).
-   Loaded only when the page is opened with ?ui2027=1. Every rule is scoped to
-   html[data-ui2027="cable"], and colours come from the active seasonal theme
-   (--season-primary / --season-secondary / --season-tertiary), so holidays and
-   seasons keep their own look underneath the broadcast graphics. */
+/* Aetherwing 2027 season UI — 80s/90s cable-TV graphics (PREVIEW ONLY).
+   Loaded only with ?ui2027=1 (gate in src/layouts/Base.astro). Everything is
+   scoped to html[data-ui2027="cable"]. Royal-blue screens, banded backdrop,
+   slanted header bands, cream type with heavy drop shadows, yellow numbers and
+   a character-generator date/clock bar. Seasonal themes still tint the bands
+   (--season-primary/secondary) and keep their snow, lights and scenes. */
 
 /* VT323 (SIL Open Font License, see /fonts/ui-2027/VT323-OFL.txt), hosted on the site */
 @font-face{font-family:'VT323';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/ui-2027/vt323-latin.woff2') format('woff2')}
 
 :root[data-ui2027="cable"]{
-  --aw27-a:var(--season-primary,#e10600);
-  --aw27-b:var(--season-secondary,#2f6dff);
-  --aw27-c:var(--season-tertiary,#f5f5f5);
-  --aw27-osd:#8dff9b;
-  --aw27-vcr:'VT323','Share Tech Mono',ui-monospace,monospace;
-  --aw27-plate:'Saira Condensed','AW Display Fallback',Impact,sans-serif;
-  --aw27-ticker-h:36px;
-  --aw27-bars:linear-gradient(90deg,#c0c0c0 0 14.28%,#c0c000 0 28.57%,#00c0c0 0 42.85%,#00c000 0 57.14%,#c000c0 0 71.42%,#c00000 0 85.71%,#0000c0 0);
+  /* Band colour: the season's primary, darkened so cream text stays readable.
+     Outside any season it is the classic burnt-orange band. */
+  --tv-a:color-mix(in srgb,var(--season-primary,#f2802a) 62%,#1c0a02);
+  --tv-b:var(--season-secondary,#2f6dff);
+  --tv-blue-hi:#4a62d8;--tv-blue:#2b3cae;--tv-blue-mid:#1f2c8c;--tv-blue-deep:#121b68;--tv-navy:#0a1048;
+  --tv-cream:#f6f0c8;--tv-white:#ffffff;--tv-yellow:#f0dc6a;--tv-gray:#8c8f9c;
+  --tv-band:linear-gradient(180deg,color-mix(in srgb,var(--tv-a) 55%,#ffd27a) 0,var(--tv-a) 46%,color-mix(in srgb,var(--tv-a) 70%,#3a1200) 100%);
+  /* Season tint: blue screens pick up the active theme's secondary colour */
+  --tv-tint:#2b3cae;--tv-tint-amt:0%;
+  --tv-p1:color-mix(in srgb,#3a4ec8 calc(100% - var(--tv-tint-amt)),var(--tv-tint));
+  --tv-p2:color-mix(in srgb,#2636a8 calc(100% - var(--tv-tint-amt)),var(--tv-tint));
+  --tv-p3:color-mix(in srgb,#1e2c96 calc(100% - var(--tv-tint-amt)),var(--tv-tint));
+  --tv-panel:linear-gradient(180deg,color-mix(in srgb,var(--tv-p1) 88%,transparent) 0,color-mix(in srgb,var(--tv-p2) 90%,transparent) 55%,color-mix(in srgb,var(--tv-p3) 92%,transparent) 100%);
+  --tv-panel-solid:linear-gradient(180deg,var(--tv-p1) 0,var(--tv-p2) 55%,var(--tv-p3) 100%);
+  --tv-shadow:2px 2px 0 #000,1px 1px 0 #000,3px 3px 2px rgba(0,0,0,.55);
+  --tv-shadow-sm:1px 1px 0 #000,2px 2px 0 rgba(0,0,0,.75);
+  --tv-outline:-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,1px 1px 0 #000,2px 2px 0 #000;
+  --tv-head:'Saira Condensed','AW Display Fallback','Arial Narrow',Arial,sans-serif;
+  --tv-cg:'VT323','Share Tech Mono',ui-monospace,monospace;
+  --aw27-ticker-h:40px;
+  /* site tokens: everything that reads them follows */
+  --ux-r:0px;--ux-r-sm:0px;
+  --ux-s1:rgba(38,54,168,.9);--ux-s2:rgba(30,44,150,.92);--ux-s3:#1e2c96;--ux-sink:rgba(10,16,72,.85);
+  --ux-line:rgba(160,180,255,.28);--ux-line-2:rgba(190,205,255,.5);
+  --ux-ink:#fff;--ux-ink-2:#e6e2c4;--ux-ink-3:#c4c7e0;
+  --ux-gold:var(--tv-yellow);
+  --ux-stripe:var(--tv-band);
+  --ux-glow:transparent;
 }
 
-/* ---------- Overlay layer (never takes clicks) ---------- */
+:root[data-ui2027="cable"][data-season]{--tv-tint:var(--season-secondary,#2b3cae);--tv-tint-amt:32%}
+:root[data-ui2027="cable"][data-season][data-season-intensity="200"],:root[data-ui2027="cable"][data-season][data-season-level]{--tv-tint-amt:36%}
+
+/* ---------------- Screen backdrop: banded royal blue ---------------- */
+/* Outside a season: the plain blue screen. During a season or holiday the
+   theme's own background art and overlay stay visible underneath the bands. */
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) body{background:var(--tv-navy)!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) body:before{background:
+  repeating-linear-gradient(180deg,rgba(255,255,255,.035) 0 7px,rgba(0,0,0,.09) 7px 14px),
+  radial-gradient(ellipse 90% 60% at 50% 0,color-mix(in srgb,var(--tv-b) 28%,transparent),transparent 70%),
+  linear-gradient(180deg,#16207a 0,#0d1556 45%,#080d3c 100%)!important;filter:none!important}
+:root[data-ui2027="cable"]:not([data-season]):not(#aw27):not(#aw27b) body:after{opacity:.22!important}
+:root[data-ui2027="cable"][data-season]:not(#aw27):not(#aw27b) body:before{background:
+  repeating-linear-gradient(180deg,rgba(255,255,255,.035) 0 7px,rgba(0,0,0,.1) 7px 14px),
+  linear-gradient(180deg,rgba(22,32,122,.55) 0,rgba(10,16,64,.62) 100%),
+  var(--site-bg-art,linear-gradient(180deg,#16207a,#080d3c))!important;background-size:auto,auto,cover!important;background-position:center!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) ::selection{background:var(--tv-yellow);color:#000}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) :focus-visible{outline:3px solid var(--tv-yellow)!important;outline-offset:2px!important;box-shadow:none}
+
+/* Type: everything gets the broadcast drop shadow */
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) body.ux{color:#fff;text-shadow:var(--tv-shadow-sm)}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-main :is(h1,h2,h3,h4){font-family:var(--tv-head)!important;font-style:normal!important;letter-spacing:.01em!important;color:var(--tv-cream)!important;-webkit-text-fill-color:currentColor!important;background-image:none;text-shadow:var(--tv-shadow)!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-main :is(h1,h2,h3,h4) :is(em,span,b,strong){font-style:normal!important;-webkit-text-fill-color:currentColor!important;background:none!important;text-shadow:inherit!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-main :is(h1,h2) em{color:var(--tv-yellow)!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-main :is(p,li,dd,dt,small,span,td,th,label,figcaption){text-shadow:var(--tv-shadow-sm)}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-main a:not([class]){color:var(--tv-yellow)}
+
+/* ---------------- Header: blue bar + slanted band ---------------- */
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .site-header,:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-topbar{background:linear-gradient(180deg,color-mix(in srgb,#1d2a96 calc(100% - var(--tv-tint-amt)),var(--tv-tint)) 0,color-mix(in srgb,#121c70 calc(100% - var(--tv-tint-amt)),var(--tv-tint)) 100%)!important;border-bottom:3px solid #0a0f3c!important;box-shadow:0 2px 0 rgba(140,160,255,.35),0 8px 18px rgba(0,0,0,.45)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .site-header:after{height:4px!important;background:var(--tv-band)!important;filter:none!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-topbar__brand{width:auto!important;flex:0 0 auto!important;display:inline-flex;align-items:center;padding:4px 10px;border:2px solid #fff;border-radius:10px;background:linear-gradient(180deg,#5d74e8 0,#2b3cae 55%,#1a2785 100%);box-shadow:0 0 0 2px #0a0f3c,0 0 10px rgba(160,180,255,.75),inset 0 1px 0 rgba(255,255,255,.45)}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-topbar__brand img{display:block;width:auto!important;height:34px!important;filter:drop-shadow(1px 1px 0 rgba(0,0,0,.8)) drop-shadow(0 0 1px #fff)}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-topnav{gap:4px!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-topnav__link{position:relative;padding:.35rem .85rem!important;border:0!important;border-radius:0!important;color:var(--tv-cream)!important;font-family:var(--tv-head)!important;font-style:normal!important;font-weight:700!important;font-size:1.12rem!important;letter-spacing:.02em!important;text-transform:none!important;text-shadow:var(--tv-shadow)!important;background:none!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-topnav__link:after{display:none!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-topnav__link:is(:hover,[aria-current="page"],[aria-expanded="true"]){background:var(--tv-band)!important;color:#fff!important;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-topnav__link svg{stroke:currentColor;filter:drop-shadow(1px 1px 0 #000)}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-topnav__menu{padding:6px!important;border:2px solid #fff!important;border-radius:0!important;background:var(--tv-panel-solid)!important;box-shadow:0 0 0 2px #0a0f3c,6px 6px 0 rgba(0,0,0,.6)!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-topnav__menu a{border-radius:0!important;color:#fff!important;font-family:var(--tv-head)!important;font-weight:600!important;font-size:1.08rem!important;text-transform:uppercase;letter-spacing:.03em;text-shadow:var(--tv-shadow)!important;background:none!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-topnav__menu a:is(:hover,:focus-visible){background:var(--tv-band)!important;color:#fff!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .header-chip{border:2px solid #fff!important;border-radius:9px!important;background:linear-gradient(180deg,#3a4ec8,#1e2c96)!important;box-shadow:0 0 0 2px #0a0f3c,0 0 8px rgba(160,180,255,.6)!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .header-chip :is(small,b){color:#fff!important;font-family:var(--tv-cg)!important;font-weight:400!important;letter-spacing:.06em!important;text-shadow:var(--tv-outline)!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .header-chip small{font-size:.95rem!important;color:var(--tv-cream)!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .header-chip b{font-size:1.15rem!important;color:var(--tv-yellow)!important}
+
+/* Season strap reads like a forecast-segment title */
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .aw-season-banner{background:var(--season-banner,linear-gradient(180deg,#0e1660,#0a1048))!important;border-bottom:2px solid rgba(140,160,255,.35)!important;box-shadow:none!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .aw-season-banner :is(span,b){font-family:var(--tv-cg)!important;font-weight:400!important;font-size:1.2rem!important;letter-spacing:.08em!important;color:var(--tv-cream)!important;text-shadow:var(--tv-outline)!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .aw-season-banner b{color:var(--tv-yellow)!important}
+
+/* ---------------- Page title: segment header band ---------------- */
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-pagehead{border-bottom:0!important;padding-bottom:clamp(14px,2.4vw,24px)!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-pagehead:after{display:none!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) :is(.ux-pagehead .ux-title,.page-intro h1,.news-article h1,.profile-hero h1){display:inline-block;width:fit-content;max-width:100%;padding:.06em 1.4em .1em .4em;background:var(--tv-band)!important;clip-path:polygon(0 0,100% 0,calc(100% - .55em) 100%,0 100%);color:var(--tv-cream)!important;font-weight:700!important;letter-spacing:0!important;word-spacing:normal!important;text-transform:none!important;line-height:1!important;text-shadow:3px 3px 0 #000,2px 2px 0 #000!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .hub-hero__title{font-weight:800!important;letter-spacing:0!important;word-spacing:normal!important;line-height:.98!important;text-shadow:4px 4px 0 #000,3px 3px 0 #000!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) :is(.ux-kicker,.eyebrow,.news-article__kicker){display:inline-flex;align-items:center;gap:.45em;width:fit-content;padding:0;border:0!important;background:none!important;color:var(--tv-cream)!important;font-family:var(--tv-cg)!important;font-weight:400!important;font-size:1.2rem!important;letter-spacing:.08em!important;text-transform:uppercase;text-shadow:var(--tv-outline)!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) :is(.ux-kicker,.eyebrow) b{color:var(--tv-yellow)!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) :is(.ux-lede,.lede,.news-article__summary){color:#fff!important;font-size:1.06rem;text-shadow:var(--tv-shadow-sm)!important}
+
+/* Section titles: band with a slanted end, like a segment header */
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-main :is(.ux-h2,.section-title,.section-head h2,.news-section-index h2){display:inline-block;width:fit-content;max-width:100%;padding:.08em 1.5em .12em .45em!important;background:var(--tv-band)!important;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%);color:var(--tv-cream)!important;font-weight:700!important;text-transform:uppercase;letter-spacing:.02em!important;line-height:1.05!important;text-shadow:2px 2px 0 #000,3px 3px 0 rgba(0,0,0,.6)!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-section__head{border:0!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-section__head:after,:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .section-head:after{display:none!important}
+
+/* ---------------- Panels: translucent blue screens ---------------- */
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-main :is(.ux-card,.story-panel,.news-tile,.program-card,.standings-board,.standings-chase-panel,.aw-calendar__hero,.aw-calendar__upcoming,.aw-calendar__recent,.race-result-panel,.race-track-info,.profile-assignment,.team-partner,.mission-program,.weekly-teaser,.aw-session,.news-callout,.aw-tower,.aw-next,.hub-battle__card,.ux-faith,.ux-stats,.former-program,.partner-personal,.history-wins,.mission-values article,.handbook-programs article,.profile-grid>*){border:2px solid rgba(190,205,255,.55)!important;border-radius:0!important;background:var(--tv-panel)!important;box-shadow:inset 1px 1px 0 rgba(255,255,255,.28),inset -1px -1px 0 rgba(0,0,0,.35),0 0 0 2px rgba(6,10,48,.85),6px 6px 0 rgba(0,0,0,.45)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-main :is(.ux-card,.story-panel,.news-tile,.program-card,.aw-next,.aw-tower):before{opacity:.0!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-main :is(.ux-card,.story-panel,.news-tile,.program-card) :is(h2,h3){text-transform:uppercase}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-main :is(.news-tile,.story-panel,.ux-card)>span:first-child,:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-main .news-tile>span{color:var(--tv-cream)!important;font-family:var(--tv-cg)!important;font-size:1.08rem!important;letter-spacing:.06em!important;text-shadow:var(--tv-outline)!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-main .news-tile:hover{background:linear-gradient(180deg,#4a62d8,#2b3cae)!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-main :is(.ux-more,.news-tile b,.story-panel a){color:var(--tv-yellow)!important;font-family:var(--tv-head)!important;font-weight:700!important;text-transform:uppercase;letter-spacing:.04em;text-shadow:var(--tv-shadow)!important}
+
+/* Inner lists inside panels sit on the panel's blue, not on black */
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-main :is(.ux-card,.standings-board,.standings-chase-panel,.aw-calendar__hero,.aw-calendar__upcoming,.aw-calendar__recent,.race-result-panel,.aw-tower,.aw-next,.story-panel) :is([class$="__rows"],[class*="__list"],[class$="__body"],[class$="__head"],[class$="__foot"],[class$="__key"]){background:transparent!important}
+
+/* Tags and small labels: character-generator text */
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-main :is(.ux-tag,.mono,.live-data-note,.aw-sched-status,.news-article__meta span){border-radius:0!important;font-family:var(--tv-cg)!important;font-weight:400!important;font-size:1.02rem!important;letter-spacing:.06em!important;color:var(--tv-cream)!important;text-shadow:var(--tv-outline)!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-main .ux-tag{border:1px solid rgba(255,255,255,.6)!important;background:var(--tv-blue-deep)!important}
+
+/* Numbers: yellow like map temperatures */
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-main :is(.ux-stats dd,.hub-stats dd,.hub-battle__number,.aw-tower__num,.standing-row__points,.ux-driver__number,.mission-counts b,.mission-counts strong){color:var(--tv-yellow)!important;-webkit-text-fill-color:currentColor!important;background:none!important;font-style:normal!important;text-shadow:3px 3px 0 #000,2px 2px 0 #000!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-main :is(.ux-stats,.hub-stats){gap:0!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-main :is(.ux-stats,.hub-stats) dt{color:var(--tv-cream)!important;font-family:var(--tv-cg)!important;font-size:1.1rem!important;letter-spacing:.08em!important;text-shadow:var(--tv-outline)!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-main :is(.ux-stats,.hub-stats)>div{border-color:rgba(190,205,255,.35)!important}
+
+/* ---------------- Tables & standings: observation rows ---------------- */
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-main table{border-collapse:collapse;background:var(--tv-panel)!important;border:2px solid rgba(190,205,255,.55)!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-main th{background:none!important;color:var(--tv-cream)!important;font-family:var(--tv-cg)!important;font-weight:400!important;font-size:1.1rem!important;letter-spacing:.08em;text-transform:uppercase;border:0!important;text-shadow:var(--tv-outline)!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-main td{border:0!important;border-top:1px solid rgba(190,205,255,.18)!important;color:#fff;font-family:var(--tv-head);font-size:1.12rem;font-weight:600;text-transform:uppercase;text-shadow:var(--tv-shadow)!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-main :is(.standing-row,.aw-tower__rows>*,.results-list>*){border-radius:0!important;background:transparent!important;border-color:rgba(190,205,255,.18)!important;box-shadow:none!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-main .standing-row:is(.is-leader){background:rgba(255,255,255,.08)!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-main .standing-row strong{color:#fff!important;font-family:var(--tv-head)!important;font-size:1.15rem!important;font-weight:700!important;text-transform:uppercase;text-shadow:var(--tv-shadow)!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-main :is(.standing-row__position,.aw-tower__pos){border-radius:0!important;background:none!important;border:0!important;color:#fff!important;font-family:var(--tv-head)!important;font-weight:700!important;font-style:normal!important;text-shadow:var(--tv-shadow)!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-main :is(.standing-row__gap,.standing-row__movement,.aw-tower__gap){font-family:var(--tv-cg)!important;font-size:1.1rem!important;text-shadow:var(--tv-outline)!important}
+
+/* ---------------- Controls ---------------- */
+/* Buttons: rounded logo-box style keys */
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-main :is(.ux-btn,.btn,.weekly-feature__primary){border:2px solid #fff!important;border-radius:9px!important;background:linear-gradient(180deg,#5d74e8 0,#2b3cae 55%,#1a2785 100%)!important;box-shadow:0 0 0 2px #0a0f3c,0 0 10px rgba(160,180,255,.55),inset 0 1px 0 rgba(255,255,255,.45)!important;color:#fff!important;font-family:var(--tv-head)!important;font-style:normal!important;font-weight:700!important;letter-spacing:.03em!important;text-shadow:var(--tv-shadow)!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-main :is(.ux-btn:not(.ux-btn--ghost):first-child,.btn:not(.btn--ghost):first-child){background:var(--tv-band)!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-main :is(.ux-btn,.btn):hover{filter:brightness(1.15)}
+/* Filters: channel-select tiles */
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-main :is(.championship-filter,.aw-calendar__filters,.aw-lineup__filters,.partner-select,.news-filter) :is(button,a){border:2px solid rgba(190,205,255,.55)!important;border-radius:0!important;background:var(--tv-panel)!important;box-shadow:0 0 0 1px #0a0f3c!important;color:#fff!important;font-family:var(--tv-head)!important;font-style:normal!important;text-shadow:var(--tv-shadow)!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-main :is(.championship-filter,.aw-calendar__filters,.aw-lineup__filters,.partner-select,.news-filter) :is(button,a):is(.is-active,[aria-pressed="true"],[aria-current="true"],[aria-selected="true"]){background:var(--tv-band)!important;border-color:#fff!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-main :is(.championship-filter,.aw-calendar__filters,.aw-lineup__filters) :is(small,span,b){text-shadow:var(--tv-shadow-sm)!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-main :is(.championship-filter,.aw-calendar__filters,.aw-lineup__filters,.partner-select,.news-filter){background:transparent!important;border:0!important;box-shadow:none!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-main .standing-row__points{font-family:var(--tv-head)!important;font-size:1.25rem!important;font-weight:700!important;letter-spacing:.02em!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-main .standing-row__movement{border-radius:0!important;background:var(--tv-blue-deep)!important;border:1px solid rgba(190,205,255,.45)!important}
+/* Form fields */
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-main :is(input,select,textarea){border:2px solid #fff!important;border-radius:0!important;background:#0a1048!important;color:#fff!important;font-family:var(--tv-cg)!important;font-size:1.15rem!important}
+
+/* Home: the hero frame and the newsletter keep their content, broadcast-framed */
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-main .weekly-feature{border:2px solid rgba(190,205,255,.55)!important;box-shadow:0 0 0 2px rgba(6,10,48,.85),6px 6px 0 rgba(0,0,0,.45)!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-main .weekly-feature :is(h2,h3,p,span,small){text-shadow:none!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-main .weekly-feature :is(h2,h3){color:inherit!important;background:none!important;clip-path:none!important;text-transform:none}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-main .news-pullquote{border-left:6px solid var(--tv-a)!important;background:var(--tv-panel)!important;border-radius:0!important}
+
+/* ---------------- Footer ---------------- */
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-footer{background:linear-gradient(180deg,#121c70,#0a1048)!important;border-top:0!important;--ux-stripe:var(--tv-band)}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-footer:before{height:5px!important;box-shadow:none!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-footer h2{color:var(--tv-cream)!important;font-family:var(--tv-cg)!important;font-weight:400!important;font-size:1.25rem!important;letter-spacing:.08em!important;text-shadow:var(--tv-outline)!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-footer :is(a,p,span,b,strong){color:#fff!important;text-shadow:var(--tv-shadow-sm)!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-footer__base{font-family:var(--tv-cg)!important;font-size:1.1rem!important;letter-spacing:.06em}
+
+/* ---------------- Phone dock + sheet ---------------- */
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .aw-dock{background:linear-gradient(180deg,#1d2a96,#0a1048)!important;border-top:2px solid #fff!important;box-shadow:0 -2px 0 #0a0f3c,0 -10px 24px rgba(0,0,0,.5)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .aw-dock:before{background:var(--tv-band)!important;height:3px!important;top:-5px!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .aw-dock__item{color:var(--tv-cream)!important;text-shadow:var(--tv-shadow-sm)}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .aw-dock__item span{font-family:var(--tv-head)!important;font-weight:700!important;font-size:.78rem!important;letter-spacing:.03em!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .aw-dock__item svg{filter:drop-shadow(1px 1px 0 #000)}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .aw-dock__item[aria-current="page"]{color:#fff!important;background:var(--tv-band)!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .aw-dock__item[aria-current="page"]:before,:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .aw-dock__item[aria-current="page"]:after{display:none!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .aw-sheet__panel{border:2px solid #fff!important;border-radius:0!important;background:var(--tv-panel-solid)!important;box-shadow:0 0 0 2px #0a0f3c!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .aw-sheet__panel :is(h2,h3,a,span,strong,small,em,b){text-shadow:var(--tv-shadow)!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .aw-sheet__head h2{color:var(--tv-cream)!important;font-family:var(--tv-head)!important;font-style:normal!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .aw-sheet__head span,:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .aw-sheet__panel small{font-family:var(--tv-cg)!important;font-size:1.02rem!important;letter-spacing:.06em!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .aw-sheet__panel a{border-radius:0!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .aw-sheet__groups a{border:2px solid rgba(190,205,255,.55)!important;background:var(--tv-panel)!important;box-shadow:0 0 0 1px #0a0f3c!important;color:#fff!important;font-family:var(--tv-head)!important;font-weight:700!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .aw-sheet__groups a:is(:hover,:focus-visible,[aria-current="page"]){background:var(--tv-band)!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .aw-sheet__next{border:2px solid rgba(190,205,255,.55)!important;background:var(--tv-blue-deep)!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .aw-sheet__panel>a:last-of-type,:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .aw-sheet__discord{background:var(--tv-band)!important;border:2px solid #fff!important;color:#fff!important}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .aw-sheet__groups :is(h3,span,small){font-family:var(--tv-cg)!important}
+
+/* ======================= Overlay (aria-hidden, never takes clicks) ======================= */
 .aw27-tv{position:fixed;inset:0;z-index:900;pointer-events:none;overflow:hidden}
-.aw27-tv__crt{position:absolute;inset:0;background:
-  repeating-linear-gradient(0deg,rgba(0,0,0,.13) 0 1px,transparent 1px 3px),
-  radial-gradient(ellipse 120% 95% at 50% 50%,transparent 62%,rgba(0,0,0,.38) 100%);
-  animation:aw27-flicker 6s steps(1,end) infinite}
-.aw27-tv__crt:after{content:'';position:absolute;left:0;right:0;top:-30vh;height:30vh;background:linear-gradient(180deg,transparent,rgba(255,255,255,.035) 50%,transparent);animation:aw27-refresh 9s linear infinite}
-@keyframes aw27-flicker{0%,100%{opacity:1}47%{opacity:.94}48%{opacity:1}83%{opacity:.97}}
+.aw27-tv__crt{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.1) 0 1px,transparent 1px 3px),radial-gradient(ellipse 125% 100% at 50% 50%,transparent 65%,rgba(0,0,0,.32) 100%)}
+.aw27-tv__crt:after{content:'';position:absolute;left:0;right:0;top:-30vh;height:30vh;background:linear-gradient(180deg,transparent,rgba(255,255,255,.03) 50%,transparent);animation:aw27-refresh 10s linear infinite}
 @keyframes aw27-refresh{to{transform:translateY(160vh)}}
-
-.aw27-tv__roll{position:absolute;left:0;right:0;top:-24vh;height:22vh;opacity:0;background:linear-gradient(180deg,transparent,rgba(255,255,255,.14) 40%,rgba(0,0,0,.35) 55%,transparent)}
-.aw27-tv.is-rolling .aw27-tv__roll{animation:aw27-roll .62s cubic-bezier(.4,.1,.6,1) 1}
-@keyframes aw27-roll{0%{opacity:1;transform:translateY(0)}100%{opacity:1;transform:translateY(150vh)}}
-
 .aw27-tv__snow{position:absolute;inset:0;width:100%;height:100%;opacity:0;image-rendering:pixelated;transition:opacity .28s ease}
 .aw27-tv__snow.is-on{opacity:.9;transition:none}
 
-/* On-screen display, like a cable box after you change the channel */
-.aw27-tv__osd{position:absolute;top:clamp(84px,11vh,118px);right:clamp(16px,3vw,44px);display:grid;justify-items:end;gap:0;color:var(--aw27-osd);font-family:var(--aw27-vcr);line-height:.9;text-shadow:0 0 7px rgba(120,255,140,.55),3px 3px 0 #000;opacity:0;transition:opacity .18s steps(2,end)}
-.aw27-tv__osd b{font-size:clamp(2.4rem,4.2vw,3.6rem);font-weight:400;letter-spacing:.04em}
-.aw27-tv__osd span{font-size:clamp(1.2rem,2vw,1.7rem);letter-spacing:.08em}
-.aw27-tv__osd.is-on{opacity:1}
-
-/* Network-style watermark bug */
-.aw27-tv__bug{position:absolute;right:clamp(14px,2.4vw,34px);bottom:calc(var(--aw27-ticker-h) + 18px);display:flex;align-items:center;gap:.45rem;opacity:.5}
-.aw27-tv__bug img{width:clamp(64px,7vw,96px);height:auto;filter:grayscale(1) brightness(2.6) drop-shadow(1px 1px 0 rgba(0,0,0,.7))}
-.aw27-tv__bug b{padding:1px 5px 0;border:1px solid rgba(255,255,255,.75);color:#fff;font:400 1.05rem/1 var(--aw27-vcr);letter-spacing:.06em;text-shadow:1px 1px 0 #000}
-
-/* Lower-third ticker */
-.aw27-tv__ticker{position:absolute;left:0;right:0;bottom:0;height:var(--aw27-ticker-h);display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:stretch;background:linear-gradient(180deg,#262b36 0,#12151c 48%,#06070a 100%);border-top:2px solid var(--aw27-a);box-shadow:0 -1px 0 rgba(255,255,255,.18),0 -10px 26px rgba(0,0,0,.5)}
-.aw27-tv__flag{display:flex;align-items:center;gap:.5rem;padding:0 1.6rem 0 .9rem;background:linear-gradient(180deg,color-mix(in srgb,var(--aw27-a) 78%,#fff) 0,var(--aw27-a) 45%,color-mix(in srgb,var(--aw27-a) 70%,#000) 100%);clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%);color:#fff;text-shadow:2px 2px 0 rgba(0,0,0,.55)}
-.aw27-tv__flag b{font:italic 900 1.05rem/1 var(--aw27-plate);letter-spacing:.04em;text-transform:uppercase}
-.aw27-tv__flag small{padding:2px 5px 1px;background:#000;color:var(--aw27-c);font:400 1rem/1 var(--aw27-vcr);letter-spacing:.06em;text-shadow:none}
-.aw27-tv__crawl{position:relative;overflow:hidden;display:flex;align-items:center;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent)}
-.aw27-tv__crawl p{margin:0;white-space:nowrap;color:#f4f4f4;font:700 .95rem/1 var(--aw27-plate);letter-spacing:.07em;text-transform:uppercase;text-shadow:2px 2px 0 #000;will-change:transform}
+/* Bottom bar: blue character-generator strip with date, crawl and a seconds clock */
+.aw27-tv__ticker{position:absolute;left:0;right:0;bottom:0;height:var(--aw27-ticker-h);display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;background:linear-gradient(180deg,#3448c0 0,#2636a8 50%,#1c2a90 100%);border-top:2px solid #0a0f3c;box-shadow:0 -2px 0 rgba(200,210,255,.7),0 -10px 24px rgba(0,0,0,.45);color:#fff;font-family:var(--tv-cg);text-shadow:var(--tv-outline)}
+.aw27-tv__date,.aw27-tv__clock{padding:0 1rem;font-size:1.45rem;letter-spacing:.1em;white-space:nowrap}
+.aw27-tv__date{color:var(--tv-cream)}
+.aw27-tv__clock{color:#fff}
+.aw27-tv__crawl{position:relative;overflow:hidden;height:100%;display:flex;align-items:center;border-inline:2px solid rgba(10,15,60,.6)}
+.aw27-tv__crawl p{margin:0;white-space:nowrap;color:#fff;font-size:1.45rem;letter-spacing:.08em;text-transform:uppercase;will-change:transform}
 .aw27-tv__crawl p.is-moving{animation:aw27-crawl var(--crawl-dur,30s) linear infinite}
 .aw27-tv__crawl.is-static p{padding-left:1rem;overflow:hidden;text-overflow:ellipsis;max-width:100%;animation:none}
 @keyframes aw27-crawl{from{transform:translateX(var(--crawl-from,100vw))}to{transform:translateX(-100%)}}
-.aw27-tv__clock{display:flex;align-items:center;gap:.3rem;padding:0 .9rem 0 1.1rem;background:#000;border-left:2px solid var(--aw27-b);color:#fff;font-family:var(--aw27-vcr);font-size:1.35rem;line-height:1}
-.aw27-tv__clock b{font-weight:400;letter-spacing:.03em}
-.aw27-tv__clock small{color:var(--aw27-a);font-size:1rem}
 
-/* "Exit preview" chip — only in a top-level tab, never inside the Admin frame */
-.aw27-exit{position:fixed;z-index:901;left:clamp(10px,2vw,22px);bottom:calc(var(--aw27-ticker-h) + 12px);display:inline-flex;align-items:center;gap:.55rem;min-height:32px;padding:.2rem .45rem .2rem .7rem;border:1px solid var(--aw27-osd);background:rgba(0,0,0,.86);color:var(--aw27-osd);font:400 1.05rem/1 var(--aw27-vcr);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;box-shadow:3px 3px 0 #000}
-.aw27-exit b{padding:3px 7px 2px;background:var(--aw27-osd);color:#000;font-weight:400}
-.aw27-exit:hover b,.aw27-exit:focus-visible b{background:#fff}
-.aw27-exit:focus-visible{outline:2px solid #fff;outline-offset:3px}
+/* "Exit preview" key — only in a top-level tab, never inside the Admin frame */
+.aw27-exit{position:fixed;z-index:901;left:clamp(10px,2vw,22px);bottom:calc(var(--aw27-ticker-h) + 12px);display:inline-flex;align-items:center;gap:.55rem;min-height:34px;padding:.2rem .35rem .2rem .7rem;border:2px solid #fff;border-radius:9px;background:linear-gradient(180deg,#5d74e8 0,#2b3cae 55%,#1a2785 100%);box-shadow:0 0 0 2px #0a0f3c,0 0 10px rgba(160,180,255,.6);color:#fff;font:400 1.15rem/1 var(--tv-cg);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;text-shadow:var(--tv-outline)}
+.aw27-exit b{padding:3px 8px 2px;border-radius:5px;background:var(--tv-band);font-weight:400}
+.aw27-exit:hover{filter:brightness(1.15)}
+.aw27-exit:focus-visible{outline:3px solid var(--tv-yellow);outline-offset:3px}
 
-/* Keep page content clear of the ticker */
 :root[data-ui2027="cable"]:not(#aw27):not(#aw27b) body{padding-bottom:var(--aw27-ticker-h)}
 
-/* ---------- Broadcast treatment for the page itself ---------- */
-/* Colour bars on top of the footer (the header stripe stays with the seasonal theme) */
-:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-footer{--ux-stripe:var(--aw27-bars)}
-:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-footer:before{height:6px;box-shadow:none}
-
-/* Headlines: VHS colour fringe + hard drop shadow, tinted by the season */
-:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-main :is(h1,h1 em){text-shadow:-2px 0 0 color-mix(in srgb,var(--aw27-a) 72%,transparent),2px 0 0 color-mix(in srgb,var(--aw27-b) 72%,transparent),5px 5px 0 rgba(0,0,0,.78)!important}
-
-/* Section titles become lower-third name plates */
-:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-main .ux-h2{display:inline-block;padding:.12em 1.5em .16em .5em;background:linear-gradient(180deg,transparent calc(100% - 4px),var(--aw27-b) 0),linear-gradient(180deg,color-mix(in srgb,var(--aw27-a) 82%,#fff) 0,var(--aw27-a) 42%,color-mix(in srgb,var(--aw27-a) 62%,#000) 100%);clip-path:polygon(0 0,100% 0,calc(100% - 16px) 100%,0 100%);color:#fff!important;text-shadow:2px 2px 0 rgba(0,0,0,.65)!important;-webkit-text-fill-color:#fff}
-
-/* Kicker / eyebrow labels look like a VCR on-screen tag */
-:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-main .ux-kicker{display:inline-flex;align-items:center;gap:.4em;width:fit-content;padding:.18em .55em .1em;border-left:4px solid var(--aw27-a);background:rgba(0,0,0,.72);color:#fff!important;font-family:var(--aw27-vcr)!important;font-size:1.05rem!important;letter-spacing:.08em!important}
-
-/* Cards: squared-off broadcast boxes with bevel + hard shadow */
-:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-main .ux-card{border-radius:3px!important;border-top:3px solid var(--aw27-a)!important;box-shadow:inset 1px 1px 0 rgba(255,255,255,.12),inset -1px -1px 0 rgba(0,0,0,.55),6px 6px 0 rgba(0,0,0,.5)!important}
-
-/* Buttons: chunky bevelled remote-control keys */
-:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-main .ux-btn{border-radius:3px!important;border-width:2px!important;border-style:solid!important;border-color:rgba(255,255,255,.55) rgba(0,0,0,.65) rgba(0,0,0,.65) rgba(255,255,255,.55)!important;box-shadow:3px 3px 0 #000!important;transition:transform .08s,box-shadow .08s}
-:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-main .ux-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000!important}
-
-/* Stat numbers: scoreboard digits */
-:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-main .ux-stats dd{text-shadow:-1px 0 0 color-mix(in srgb,var(--aw27-a) 70%,transparent),1px 0 0 color-mix(in srgb,var(--aw27-b) 70%,transparent),3px 3px 0 #000!important}
-
-/* Seasonal banner reads like a network "special presentation" strap */
-:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .aw-season-banner{font-family:var(--aw27-vcr)}
-:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .aw-season-banner span,:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .aw-season-banner b{font-family:var(--aw27-vcr)!important;font-size:1.02rem!important;letter-spacing:.1em!important}
-
-/* ---------- Phones / tablets: sit above the mobile dock ---------- */
+/* ---------------- Phones / tablets ---------------- */
 @media (max-width:1099px){
-  :root[data-ui2027="cable"]{--aw27-ticker-h:30px}
+  :root[data-ui2027="cable"]{--aw27-ticker-h:32px}
   :root[data-ui2027="cable"] .aw27-tv__ticker{bottom:calc(var(--aw-dock-h,62px) + env(safe-area-inset-bottom,0px))}
-  :root[data-ui2027="cable"] .aw27-tv__bug{bottom:calc(var(--aw-dock-h,62px) + env(safe-area-inset-bottom,0px) + var(--aw27-ticker-h) + 12px)}
   :root[data-ui2027="cable"] .aw27-exit{bottom:calc(var(--aw-dock-h,62px) + env(safe-area-inset-bottom,0px) + var(--aw27-ticker-h) + 10px)}
   :root[data-ui2027="cable"]:not(#aw27):not(#aw27b) body{padding-bottom:calc(var(--aw-dock-h,62px) + env(safe-area-inset-bottom,0px) + var(--aw27-ticker-h))}
-  .aw27-tv__flag{padding:0 1.2rem 0 .6rem}
-  .aw27-tv__flag b{font-size:.9rem}
-  .aw27-tv__flag small,.aw27-tv__clock small{font-size:.9rem}
-  .aw27-tv__crawl p{font-size:.82rem}
-  .aw27-tv__clock{font-size:1.1rem;padding:0 .6rem}
+  .aw27-tv__date,.aw27-tv__clock,.aw27-tv__crawl p{font-size:1.15rem}
+  .aw27-tv__date,.aw27-tv__clock{padding:0 .6rem}
 }
-@media (max-width:480px){
-  :root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .aw-season-banner span,:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .aw-season-banner b{font-size:.86rem!important;letter-spacing:.06em!important}
-  .aw27-tv__flag b{display:none}
-  .aw27-tv__bug{opacity:.38}
-  .aw27-tv__bug img{width:56px}
-  .aw27-tv__bug b{display:none}
-  .aw27-tv__osd{top:76px}
+@media (max-width:560px){
+  .aw27-tv__date{display:none}
+  :root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .aw-season-banner :is(span,b){font-size:1rem!important;letter-spacing:.05em!important}
+  :root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-topbar__brand{padding:3px 7px;border-radius:8px}
+  :root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-topbar__brand img{height:28px!important}
 }
 
-/* Anniversary Week has its own 2015 broadcast bar; step aside for it */
-:root[data-ui2027="cable"][data-anniversary-retro] .aw27-tv__ticker,
-:root[data-ui2027="cable"][data-anniversary-retro] .aw27-tv__bug{display:none}
+/* Anniversary Week keeps its own 2015 bar */
+:root[data-ui2027="cable"][data-anniversary-retro] .aw27-tv__ticker{display:none}
 
-/* Motion off: no flicker, refresh band, roll or crawl */
 @media (prefers-reduced-motion:reduce){
-  .aw27-tv__crt,.aw27-tv__crt:after,.aw27-tv__crawl p.is-moving,.aw27-tv.is-rolling .aw27-tv__roll{animation:none!important}
-  .aw27-tv__crt:after,.aw27-tv__roll,.aw27-tv__snow{display:none}
+  .aw27-tv__crt:after,.aw27-tv__crawl p.is-moving{animation:none!important}
+  .aw27-tv__crt:after,.aw27-tv__snow{display:none}
 }
 @media print{.aw27-tv,.aw27-exit{display:none!important}}

@@ -1,0 +1,128 @@
+/* Aetherwing 2027 season UI — "Cable TV" broadcast overlay (PREVIEW ONLY).
+   Loaded only when the page is opened with ?ui2027=1. Every rule is scoped to
+   html[data-ui2027="cable"], and colours come from the active seasonal theme
+   (--season-primary / --season-secondary / --season-tertiary), so holidays and
+   seasons keep their own look underneath the broadcast graphics. */
+
+:root[data-ui2027="cable"]{
+  --aw27-a:var(--season-primary,#e10600);
+  --aw27-b:var(--season-secondary,#2f6dff);
+  --aw27-c:var(--season-tertiary,#f5f5f5);
+  --aw27-osd:#8dff9b;
+  --aw27-vcr:'VT323','Share Tech Mono',ui-monospace,monospace;
+  --aw27-plate:'Saira Condensed','AW Display Fallback',Impact,sans-serif;
+  --aw27-ticker-h:36px;
+  --aw27-bars:linear-gradient(90deg,#c0c0c0 0 14.28%,#c0c000 0 28.57%,#00c0c0 0 42.85%,#00c000 0 57.14%,#c000c0 0 71.42%,#c00000 0 85.71%,#0000c0 0);
+}
+
+/* ---------- Overlay layer (never takes clicks) ---------- */
+.aw27-tv{position:fixed;inset:0;z-index:900;pointer-events:none;overflow:hidden}
+.aw27-tv__crt{position:absolute;inset:0;background:
+  repeating-linear-gradient(0deg,rgba(0,0,0,.13) 0 1px,transparent 1px 3px),
+  radial-gradient(ellipse 120% 95% at 50% 50%,transparent 62%,rgba(0,0,0,.38) 100%);
+  animation:aw27-flicker 6s steps(1,end) infinite}
+.aw27-tv__crt:after{content:'';position:absolute;left:0;right:0;top:-30vh;height:30vh;background:linear-gradient(180deg,transparent,rgba(255,255,255,.035) 50%,transparent);animation:aw27-refresh 9s linear infinite}
+@keyframes aw27-flicker{0%,100%{opacity:1}47%{opacity:.94}48%{opacity:1}83%{opacity:.97}}
+@keyframes aw27-refresh{to{transform:translateY(160vh)}}
+
+.aw27-tv__roll{position:absolute;left:0;right:0;top:-24vh;height:22vh;opacity:0;background:linear-gradient(180deg,transparent,rgba(255,255,255,.14) 40%,rgba(0,0,0,.35) 55%,transparent)}
+.aw27-tv.is-rolling .aw27-tv__roll{animation:aw27-roll .62s cubic-bezier(.4,.1,.6,1) 1}
+@keyframes aw27-roll{0%{opacity:1;transform:translateY(0)}100%{opacity:1;transform:translateY(150vh)}}
+
+.aw27-tv__snow{position:absolute;inset:0;width:100%;height:100%;opacity:0;image-rendering:pixelated;transition:opacity .28s ease}
+.aw27-tv__snow.is-on{opacity:.9;transition:none}
+
+/* On-screen display, like a cable box after you change the channel */
+.aw27-tv__osd{position:absolute;top:clamp(84px,11vh,118px);right:clamp(16px,3vw,44px);display:grid;justify-items:end;gap:0;color:var(--aw27-osd);font-family:var(--aw27-vcr);line-height:.9;text-shadow:0 0 7px rgba(120,255,140,.55),3px 3px 0 #000;opacity:0;transition:opacity .18s steps(2,end)}
+.aw27-tv__osd b{font-size:clamp(2.4rem,4.2vw,3.6rem);font-weight:400;letter-spacing:.04em}
+.aw27-tv__osd span{font-size:clamp(1.2rem,2vw,1.7rem);letter-spacing:.08em}
+.aw27-tv__osd.is-on{opacity:1}
+
+/* Network-style watermark bug */
+.aw27-tv__bug{position:absolute;right:clamp(14px,2.4vw,34px);bottom:calc(var(--aw27-ticker-h) + 18px);display:flex;align-items:center;gap:.45rem;opacity:.5}
+.aw27-tv__bug img{width:clamp(64px,7vw,96px);height:auto;filter:grayscale(1) brightness(2.6) drop-shadow(1px 1px 0 rgba(0,0,0,.7))}
+.aw27-tv__bug b{padding:1px 5px 0;border:1px solid rgba(255,255,255,.75);color:#fff;font:400 1.05rem/1 var(--aw27-vcr);letter-spacing:.06em;text-shadow:1px 1px 0 #000}
+
+/* Lower-third ticker */
+.aw27-tv__ticker{position:absolute;left:0;right:0;bottom:0;height:var(--aw27-ticker-h);display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:stretch;background:linear-gradient(180deg,#262b36 0,#12151c 48%,#06070a 100%);border-top:2px solid var(--aw27-a);box-shadow:0 -1px 0 rgba(255,255,255,.18),0 -10px 26px rgba(0,0,0,.5)}
+.aw27-tv__flag{display:flex;align-items:center;gap:.5rem;padding:0 1.6rem 0 .9rem;background:linear-gradient(180deg,color-mix(in srgb,var(--aw27-a) 78%,#fff) 0,var(--aw27-a) 45%,color-mix(in srgb,var(--aw27-a) 70%,#000) 100%);clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%);color:#fff;text-shadow:2px 2px 0 rgba(0,0,0,.55)}
+.aw27-tv__flag b{font:italic 900 1.05rem/1 var(--aw27-plate);letter-spacing:.04em;text-transform:uppercase}
+.aw27-tv__flag small{padding:2px 5px 1px;background:#000;color:var(--aw27-c);font:400 1rem/1 var(--aw27-vcr);letter-spacing:.06em;text-shadow:none}
+.aw27-tv__crawl{position:relative;overflow:hidden;display:flex;align-items:center;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent)}
+.aw27-tv__crawl p{margin:0;white-space:nowrap;color:#f4f4f4;font:700 .95rem/1 var(--aw27-plate);letter-spacing:.07em;text-transform:uppercase;text-shadow:2px 2px 0 #000;will-change:transform}
+.aw27-tv__crawl p.is-moving{animation:aw27-crawl var(--crawl-dur,30s) linear infinite}
+.aw27-tv__crawl.is-static p{padding-left:1rem;overflow:hidden;text-overflow:ellipsis;max-width:100%;animation:none}
+@keyframes aw27-crawl{from{transform:translateX(var(--crawl-from,100vw))}to{transform:translateX(-100%)}}
+.aw27-tv__clock{display:flex;align-items:center;gap:.3rem;padding:0 .9rem 0 1.1rem;background:#000;border-left:2px solid var(--aw27-b);color:#fff;font-family:var(--aw27-vcr);font-size:1.35rem;line-height:1}
+.aw27-tv__clock b{font-weight:400;letter-spacing:.03em}
+.aw27-tv__clock small{color:var(--aw27-a);font-size:1rem}
+
+/* "Exit preview" chip — only in a top-level tab, never inside the Admin frame */
+.aw27-exit{position:fixed;z-index:901;left:clamp(10px,2vw,22px);bottom:calc(var(--aw27-ticker-h) + 12px);display:inline-flex;align-items:center;gap:.55rem;min-height:32px;padding:.2rem .45rem .2rem .7rem;border:1px solid var(--aw27-osd);background:rgba(0,0,0,.86);color:var(--aw27-osd);font:400 1.05rem/1 var(--aw27-vcr);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;box-shadow:3px 3px 0 #000}
+.aw27-exit b{padding:3px 7px 2px;background:var(--aw27-osd);color:#000;font-weight:400}
+.aw27-exit:hover b,.aw27-exit:focus-visible b{background:#fff}
+.aw27-exit:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+/* Keep page content clear of the ticker */
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) body{padding-bottom:var(--aw27-ticker-h)}
+
+/* ---------- Broadcast treatment for the page itself ---------- */
+/* Colour bars on top of the footer (the header stripe stays with the seasonal theme) */
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-footer{--ux-stripe:var(--aw27-bars)}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-footer:before{height:6px;box-shadow:none}
+
+/* Headlines: VHS colour fringe + hard drop shadow, tinted by the season */
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-main :is(h1,h1 em){text-shadow:-2px 0 0 color-mix(in srgb,var(--aw27-a) 72%,transparent),2px 0 0 color-mix(in srgb,var(--aw27-b) 72%,transparent),5px 5px 0 rgba(0,0,0,.78)!important}
+
+/* Section titles become lower-third name plates */
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-main .ux-h2{display:inline-block;padding:.12em 1.5em .16em .5em;background:linear-gradient(180deg,transparent calc(100% - 4px),var(--aw27-b) 0),linear-gradient(180deg,color-mix(in srgb,var(--aw27-a) 82%,#fff) 0,var(--aw27-a) 42%,color-mix(in srgb,var(--aw27-a) 62%,#000) 100%);clip-path:polygon(0 0,100% 0,calc(100% - 16px) 100%,0 100%);color:#fff!important;text-shadow:2px 2px 0 rgba(0,0,0,.65)!important;-webkit-text-fill-color:#fff}
+
+/* Kicker / eyebrow labels look like a VCR on-screen tag */
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-main .ux-kicker{display:inline-flex;align-items:center;gap:.4em;width:fit-content;padding:.18em .55em .1em;border-left:4px solid var(--aw27-a);background:rgba(0,0,0,.72);color:#fff!important;font-family:var(--aw27-vcr)!important;font-size:1.05rem!important;letter-spacing:.08em!important}
+
+/* Cards: squared-off broadcast boxes with bevel + hard shadow */
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-main .ux-card{border-radius:3px!important;border-top:3px solid var(--aw27-a)!important;box-shadow:inset 1px 1px 0 rgba(255,255,255,.12),inset -1px -1px 0 rgba(0,0,0,.55),6px 6px 0 rgba(0,0,0,.5)!important}
+
+/* Buttons: chunky bevelled remote-control keys */
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-main .ux-btn{border-radius:3px!important;border-width:2px!important;border-style:solid!important;border-color:rgba(255,255,255,.55) rgba(0,0,0,.65) rgba(0,0,0,.65) rgba(255,255,255,.55)!important;box-shadow:3px 3px 0 #000!important;transition:transform .08s,box-shadow .08s}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-main .ux-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000!important}
+
+/* Stat numbers: scoreboard digits */
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .ux-main .ux-stats dd{text-shadow:-1px 0 0 color-mix(in srgb,var(--aw27-a) 70%,transparent),1px 0 0 color-mix(in srgb,var(--aw27-b) 70%,transparent),3px 3px 0 #000!important}
+
+/* Seasonal banner reads like a network "special presentation" strap */
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .aw-season-banner{font-family:var(--aw27-vcr)}
+:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .aw-season-banner span,:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .aw-season-banner b{font-family:var(--aw27-vcr)!important;font-size:1.02rem!important;letter-spacing:.1em!important}
+
+/* ---------- Phones / tablets: sit above the mobile dock ---------- */
+@media (max-width:1099px){
+  :root[data-ui2027="cable"]{--aw27-ticker-h:30px}
+  :root[data-ui2027="cable"] .aw27-tv__ticker{bottom:calc(var(--aw-dock-h,62px) + env(safe-area-inset-bottom,0px))}
+  :root[data-ui2027="cable"] .aw27-tv__bug{bottom:calc(var(--aw-dock-h,62px) + env(safe-area-inset-bottom,0px) + var(--aw27-ticker-h) + 12px)}
+  :root[data-ui2027="cable"] .aw27-exit{bottom:calc(var(--aw-dock-h,62px) + env(safe-area-inset-bottom,0px) + var(--aw27-ticker-h) + 10px)}
+  :root[data-ui2027="cable"]:not(#aw27):not(#aw27b) body{padding-bottom:calc(var(--aw-dock-h,62px) + env(safe-area-inset-bottom,0px) + var(--aw27-ticker-h))}
+  .aw27-tv__flag{padding:0 1.2rem 0 .6rem}
+  .aw27-tv__flag b{font-size:.9rem}
+  .aw27-tv__flag small,.aw27-tv__clock small{font-size:.9rem}
+  .aw27-tv__crawl p{font-size:.82rem}
+  .aw27-tv__clock{font-size:1.1rem;padding:0 .6rem}
+}
+@media (max-width:480px){
+  :root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .aw-season-banner span,:root[data-ui2027="cable"]:not(#aw27):not(#aw27b) .aw-season-banner b{font-size:.86rem!important;letter-spacing:.06em!important}
+  .aw27-tv__flag b{display:none}
+  .aw27-tv__bug{opacity:.38}
+  .aw27-tv__bug img{width:56px}
+  .aw27-tv__bug b{display:none}
+  .aw27-tv__osd{top:76px}
+}
+
+/* Anniversary Week has its own 2015 broadcast bar; step aside for it */
+:root[data-ui2027="cable"][data-anniversary-retro] .aw27-tv__ticker,
+:root[data-ui2027="cable"][data-anniversary-retro] .aw27-tv__bug{display:none}
+
+/* Motion off: no flicker, refresh band, roll or crawl */
+@media (prefers-reduced-motion:reduce){
+  .aw27-tv__crt,.aw27-tv__crt:after,.aw27-tv__crawl p.is-moving,.aw27-tv.is-rolling .aw27-tv__roll{animation:none!important}
+  .aw27-tv__crt:after,.aw27-tv__roll,.aw27-tv__snow{display:none}
+}
+@media print{.aw27-tv,.aw27-exit{display:none!important}}

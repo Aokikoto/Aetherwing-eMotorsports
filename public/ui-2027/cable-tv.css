@@ -4,6 +4,9 @@
    (--season-primary / --season-secondary / --season-tertiary), so holidays and
    seasons keep their own look underneath the broadcast graphics. */
 
+/* VT323 (SIL Open Font License, see /fonts/ui-2027/VT323-OFL.txt), hosted on the site */
+@font-face{font-family:'VT323';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/ui-2027/vt323-latin.woff2') format('woff2')}
+
 :root[data-ui2027="cable"]{
   --aw27-a:var(--season-primary,#e10600);
   --aw27-b:var(--season-secondary,#2f6dff);

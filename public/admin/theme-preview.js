@@ -17,6 +17,8 @@
   const publicFrame=document.querySelector('[data-theme-public-frame]');
   const intensityControls=document.querySelector('[data-theme-intensity-controls]');
   const openPreview=document.querySelector('[data-theme-open-preview]');
+  const ui2027Button=document.querySelector('[data-theme-ui2027]');
+  const ui2027State=document.querySelector('[data-theme-ui2027-state]');
   const faithBanner=document.querySelector('[data-theme-faith-banner]');
   const faithKicker=document.querySelector('[data-theme-faith-kicker]');
   const faithVerse=document.querySelector('[data-theme-faith-verse]');
@@ -26,6 +28,7 @@
   let selectedTheme='default';
   let selectedObservance='';
   let selectedIntensity=200;
+  let ui2027=false;
   if(!grid||!name||!reset)return;
 
   const labels=Object.fromEntries([...grid.querySelectorAll('[data-theme]')].map((button)=>[button.dataset.theme,button.querySelector('b')?.textContent?.trim()||button.dataset.theme]));
@@ -160,6 +163,8 @@
       else if(previewMode==='theme'){url.searchParams.set('season',selectedTheme);url.searchParams.set('seasonIntensity',String(selectedIntensity));if(selectedObservance)url.searchParams.set('observance',selectedObservance);}
       else if(previewMode==='auto'){url.searchParams.set('seasonIntensity',String(selectedIntensity));}
     }
+    // 2027 season UI preview: always sent explicitly so the frame never keeps an old choice.
+    url.searchParams.set('ui2027',ui2027?'1':'0');
     return `${url.pathname}${url.search}`;
   };
   const refreshPublicPreview=()=>{const url=publicPreviewUrl();if(publicFrame&&publicFrame.getAttribute('src')!==url)publicFrame.setAttribute('src',url);if(openPreview)openPreview.dataset.previewUrl=url;};
@@ -268,6 +273,7 @@
   reset.addEventListener('click',()=>{delete root.dataset.adminForceMotion;selectedIntensity=200;select('default','','plain');});
   intensityControls?.addEventListener('click',(event)=>{const button=event.target.closest('[data-theme-intensity]');if(!button)return;selectedIntensity=200;select(selectedTheme,selectedObservance,previewMode==='plain'?'plain':'theme');});
   pageSelect?.addEventListener('change',refreshPublicPreview);
+  ui2027Button?.addEventListener('click',()=>{ui2027=!ui2027;ui2027Button.setAttribute('aria-pressed',String(ui2027));ui2027Button.classList.toggle('is-active',ui2027);ui2027Button.textContent=ui2027?'Turn off 2027 UI':'Preview 2027 UI';if(ui2027State)ui2027State.textContent=ui2027?'On · shown in the live preview below':'Off · current UI';refreshPublicPreview();});
   openPreview?.addEventListener('click',()=>window.open(openPreview.dataset.previewUrl||publicPreviewUrl(),'_blank','noopener'));
   updateObservanceDates();
   {const date=easternToday(),theme=automaticThemeForDate(date),observance=automaticObservanceForDate(date);selectedIntensity=automaticIntensityForDate(date,theme,observance);select(theme,observance,'auto');}

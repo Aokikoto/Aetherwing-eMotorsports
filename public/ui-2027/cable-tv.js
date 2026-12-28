@@ -30,11 +30,13 @@
       exit.innerHTML='<span>2027 UI preview</span><b>Exit</b>';
       exit.setAttribute('aria-label','Exit the 2027 season UI preview');
       document.body.appendChild(exit);
+      root.dataset.aw27Exit='';
     }
 
     changeChannel(tv);
     startClock(tv.querySelector('.aw27-tv__date'),tv.querySelector('.aw27-tv__clock'));
     startCrawl(tv.querySelector('.aw27-tv__crawl'));
+    if('ResizeObserver' in window)setupScrollers();
   }
 
   // A short burst of static the first time per tab, like tuning in.
@@ -87,6 +89,40 @@
     };
     render();setTimeout(render,2500);setInterval(render,20000);
     reduce?.addEventListener?.('change',()=>{last='';box.classList.toggle('is-static',reduce.matches);render();});
+  }
+
+
+  // Sideways selector rows (schedule programs, championship and lineup
+  // filters) can hold more choices than fit. Fade the cut-off edge and add
+  // arrow keys so it is obvious there is more to either side.
+  function setupScrollers(){
+    const sel='.aw-calendar__filters,.championship-filter,.aw-lineup__filters';
+    const seen=new WeakSet();
+    const attach=(row)=>{
+      if(seen.has(row)||!row.parentNode)return;seen.add(row);
+      // Pinned (position: sticky) rows are left in place so they keep pinning
+      // and following the header; they get the edge fade only.
+      const pinned=getComputedStyle(row).position==='sticky';
+      let left=null,right=null;
+      if(!pinned){
+        const host=document.createElement('div');host.className='aw27-scroller';
+        row.parentNode.insertBefore(host,row);host.appendChild(row);
+        const label=row.getAttribute('aria-label')||'choices';
+        const mk=(dir)=>{const btn=document.createElement('button');btn.type='button';btn.className=`aw27-scroller__btn aw27-scroller__btn--${dir}`;btn.setAttribute('aria-label',`Scroll ${label.toLowerCase()} ${dir}`);btn.innerHTML=dir==='left'?'&#9664;':'&#9654;';btn.hidden=true;
+          btn.addEventListener('click',()=>row.scrollBy({left:(dir==='left'?-1:1)*Math.max(160,row.clientWidth*.8),behavior:reduce?.matches?'auto':'smooth'}));host.appendChild(btn);return btn;};
+        left=mk('left');right=mk('right');
+      }
+      const update=()=>{const max=row.scrollWidth-row.clientWidth;const atStart=row.scrollLeft<=12,atEnd=row.scrollLeft>=max-12,over=max>12;
+        row.dataset.aw27More=!over?'none':atStart?'right':atEnd?'left':'both';
+        if(left){left.hidden=!over||atStart;right.hidden=!over||atEnd;}};
+      row.addEventListener('scroll',update,{passive:true});
+      new ResizeObserver(update).observe(row);
+      new MutationObserver(update).observe(row,{childList:true,subtree:true});
+      update();
+    };
+    const scan=()=>document.querySelectorAll(sel).forEach(attach);
+    scan();
+    new MutationObserver(scan).observe(document.querySelector('main')||document.body,{childList:true,subtree:true});
   }
 
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build,{once:true});else build();

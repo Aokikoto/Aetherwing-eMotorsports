@@ -963,7 +963,9 @@
     "durationMinutes": 90,
     "series": "Kmart",
     "round": "ROUND 13",
-    "status": "Regular Season"
+    "status": "Regular Season",
+    "completed": true,
+    "winner": "#45 Trent"
   },
   {
     "date": "2026-10-20",

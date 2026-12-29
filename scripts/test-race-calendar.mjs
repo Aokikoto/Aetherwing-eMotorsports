@@ -211,10 +211,10 @@ console.log('PASS: next-five/full league schedules, iRacing event windows and ro
     w.Date=class extends Date{constructor(...args){super(...(args.length?args:[now]));}static now(){return now;}};
     w.eval(`const initial=${JSON.stringify(season)},initialResults=[],specialEvents=${specialEventsJSON};\n${script}`);
     const hero=()=>w.document.querySelector('[data-calendar-hero]').textContent;
-    assert.match(hero(),/New Hampshire/i);
+    assert.match(hero(),/Charlotte/i);
     for(const state of ['cached','published']){
       applyPublication({state,datasets:{'schedule-events':stale,results:[],standings:[]}},{},{window:w,document:w.document});
-      assert.match(hero(),/New Hampshire/i,state+' must retain Round 13');
+      assert.match(hero(),/Charlotte/i,state+' must retain Round 14');
       assert.deepEqual(w.__AETHERWING_CONTENT__['schedule-events'],season);
     }
   }finally{w.close();}

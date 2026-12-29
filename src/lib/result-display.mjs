@@ -11,7 +11,7 @@ export function resultPositionLabel(value) {
 export function resultFinishLabel(entry = {}, missing = '—') {
   if (resultDidNotStart(entry)) return 'DNS';
   const position = resultPositionLabel(entry.finish);
-  return position === '—' ? missing : position;
+  return position === '—' ? missing : entry.didNotFinish ? position + ' · DNF' : position;
 }
 
 export function resultPointsLabel(value) {
@@ -19,7 +19,7 @@ export function resultPointsLabel(value) {
 }
 
 export function resultEntryStatus(entry = {}) {
-  return resultDidNotStart(entry) ? 'DNS' : 'Raced';
+  return resultDidNotStart(entry) ? 'DNS' : entry.didNotFinish ? 'DNF' : 'Raced';
 }
 
 export function resultQualifyingLabel(entry = {}) {

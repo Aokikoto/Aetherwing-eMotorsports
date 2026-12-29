@@ -54,8 +54,8 @@ assert.equal(kmart.length,24);
 assert.deepEqual(kmart.map(e=>e.round),Array.from({length:24},(_,i)=>i===10?'ALL-STAR':'ROUND '+(i<10?i+1:i)));
 assert.ok(kmart.every(e=>new Date(e.date).getUTCDay()===1&&e.time==='8:30 PM ET'));
 assert.deepEqual(kmart.filter(e=>e.specialTag==='DASH4CASH').map(e=>e.round),['ROUND 7','ROUND 8','ROUND 9','ROUND 10']);
-assert.equal(kmart.filter(e=>e.completed&&e.winner).length,13);
-assert.equal(kmart.find(e=>!e.completed).date,'2026-12-28');
+assert.equal(kmart.filter(e=>e.completed&&e.winner).length,14);
+assert.equal(kmart.find(e=>!e.completed).date,'2027-01-04');
 assert.deepEqual(kmart.slice(18).map(e=>e.date),['2027-02-01','2027-02-08','2027-02-15','2027-02-22','2027-03-01','2027-03-08']);
 assert.equal(kmart[22].title,'St. Petersburg Grand Prix');
 assert.equal(kmart[22].track,'St. Petersburg Street Circuit');
@@ -70,4 +70,4 @@ const live=kmart.map((race,index)=>index<13?race:{
 const corrected=reconcileNovemberSchedule(live);
 assert.deepEqual(corrected,kmart);
 assert.deepEqual(reconcileNovemberSchedule(corrected),kmart);
-assert.equal(corrected.find(e=>!e.completed&&e.date>='2026-12-26').track,'New Hampshire');
+assert.equal(corrected.find(e=>!e.completed&&e.date>='2026-12-26').track,'Charlotte');

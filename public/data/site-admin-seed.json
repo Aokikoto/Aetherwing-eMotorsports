@@ -1064,7 +1064,9 @@
       "durationMinutes": 90,
       "series": "Kmart",
       "round": "ROUND 13",
-      "status": "Regular Season"
+      "status": "Regular Season",
+      "completed": true,
+      "winner": "#45 Trent"
     },
     {
       "date": "2026-10-20",
@@ -1532,10 +1534,58 @@
   ],
   "results": [
     {
-      "pointsSource": "official-recap",
+      "pointsSource": "official-result",
       "coverage": "team-only",
       "standingsMode": "record-only",
       "featured": true,
+      "scheduleId": "kmart-round-13",
+      "league": "kmart",
+      "leagueName": "Kmart Auto Parts Series",
+      "title": "USAA Salute to Service 250",
+      "track": "New Hampshire",
+      "date": "2026-12-28",
+      "round": "ROUND 13",
+      "status": "Regular Season",
+      "sourceUrl": "/news/hailey-bell-clinches-kmart-regular-season-title/",
+      "sourceNote": "Kmart Cup Round 13 race notes and official driver points. Top six finishes supplied. Standings already include these points.",
+      "headline": "Bell clinches the regular-season title",
+      "headlineAccent": "KMART · ROUND 13",
+      "summary": "Hailey Bell won Stage 2 and finished third at New Hampshire to clinch the Kmart Cup regular-season championship with four races to spare.",
+      "entries": [
+        {
+          "driver": "Hailey",
+          "number": "15",
+          "finish": 3,
+          "racePoints": 41,
+          "start": null,
+          "stage1Finish": null,
+          "stage2Finish": 1,
+          "stage1Points": null,
+          "stage2Points": null,
+          "featuredDriver": true,
+          "assignmentId": "wispy-kmart"
+        },
+        {
+          "driver": "Matty",
+          "number": "3",
+          "finish": 6,
+          "racePoints": 32,
+          "start": null,
+          "stage1Finish": null,
+          "stage2Finish": null,
+          "stage1Points": null,
+          "stage2Points": null,
+          "featuredDriver": false,
+          "assignmentId": "matty-kmart",
+          "didNotFinish": true
+        }
+      ]
+    },
+    {
+      "pointsSource": "official-recap",
+      "coverage": "team-only",
+      "standingsMode": "record-only",
+      "featured": false,
       "scheduleId": "kmart-round-11",
       "league": "kmart",
       "leagueName": "Kmart Auto Parts Series",
@@ -2635,7 +2685,7 @@
     {
       "id": "kmart",
       "title": "Kmart Cup Driver Standings",
-      "subtitle": "After Round 8 of 23 · Portland · Sep 28, 2026 · Chase Bubble",
+      "subtitle": "Through New Hampshire · Round 13 of 23 · Dec 28, 2026",
       "league": "kmart",
       "status": "CHASE BUBBLE",
       "rows": [
@@ -2643,140 +2693,143 @@
           "position": "P1",
           "number": "15",
           "driver": "Hailey",
-          "points": 533,
-          "delta": "+408",
+          "points": 719,
+          "delta": "+530",
           "chaseEligible": true,
           "highlight": true,
-          "note": "Jaxon’s 310 driver points transferred once after Portland; base total 223.",
-          "positionChange": 0
+          "positionChange": 0,
+          "regularSeasonChampion": true,
+          "chaseLocked": true,
+          "note": "Regular-season champion · 2,100 Chase starting points"
         },
         {
           "position": "P2",
           "number": "24",
           "driver": "Will",
-          "points": 288,
-          "delta": "+163",
+          "points": 390,
+          "delta": "+201",
           "chaseEligible": true,
           "highlight": false,
           "positionChange": 0
         },
         {
           "position": "P3",
-          "number": "61",
-          "driver": "Carl",
-          "points": 236,
-          "delta": "+111",
+          "number": "3",
+          "driver": "Matty",
+          "points": 326,
+          "delta": "+137",
           "chaseEligible": true,
           "highlight": false,
           "positionChange": 0
         },
         {
           "position": "P4",
-          "number": "88",
-          "driver": "TJ",
-          "points": 173,
-          "delta": "+48",
+          "number": "80",
+          "driver": "Carl",
+          "points": 304,
+          "delta": "+115",
           "chaseEligible": true,
           "highlight": false,
           "positionChange": 0
         },
         {
           "position": "P5",
-          "number": "0",
-          "driver": "Sparklez",
-          "points": 154,
-          "delta": "+29",
+          "number": "21",
+          "driver": "Outlaw",
+          "points": 268,
+          "delta": "+79",
           "chaseEligible": true,
           "highlight": false,
           "positionChange": 0
         },
         {
           "position": "P6",
-          "number": "45",
-          "driver": "Trent",
-          "points": 125,
-          "delta": "0",
+          "number": "0",
+          "driver": "Sparklez",
+          "points": 218,
+          "delta": "+29",
           "chaseEligible": true,
           "highlight": false,
           "positionChange": 0
         },
         {
           "position": "P7",
-          "number": "21",
-          "driver": "Outlaw",
-          "points": 107,
-          "delta": "-18",
-          "chaseEligible": false,
+          "number": "45",
+          "driver": "Trent",
+          "points": 189,
+          "delta": "-29",
+          "chaseEligible": true,
           "highlight": false,
-          "positionChange": 0
+          "positionChange": 1
         },
         {
           "position": "P8",
-          "number": "50",
-          "driver": "Tnfan",
-          "points": 60,
-          "delta": "-65",
-          "chaseEligible": false,
+          "number": "05",
+          "driver": "Cod",
+          "points": 167,
+          "delta": "-51",
+          "chaseEligible": true,
           "highlight": false,
-          "positionChange": 0
+          "positionChange": -1
         },
         {
           "position": "P9",
-          "number": "05",
-          "driver": "Cod",
-          "points": 58,
-          "delta": "-67",
-          "chaseEligible": false,
+          "number": "13",
+          "driver": "Stampy",
+          "points": 67,
+          "delta": "-151",
+          "chaseEligible": true,
           "highlight": false,
-          "positionChange": 0
+          "positionChange": 0,
+          "note": "Probation"
         },
         {
           "position": "P10",
-          "number": "5",
-          "driver": "B4L_ALEX",
-          "points": 53,
-          "delta": "-72",
-          "chaseEligible": false,
+          "number": "50",
+          "driver": "TNFan",
+          "points": 60,
+          "delta": "-158",
+          "chaseEligible": true,
           "highlight": false,
           "positionChange": 0
         },
         {
           "position": "P11",
-          "number": "9",
-          "driver": "redfont",
-          "points": 53,
-          "delta": "-72",
-          "chaseEligible": false,
+          "number": "48",
+          "driver": "Owen",
+          "points": 55,
+          "delta": "-163",
+          "chaseEligible": true,
           "highlight": false,
           "positionChange": 0
         },
         {
           "position": "P12",
-          "number": "1",
-          "driver": "rusty214_",
-          "points": 37,
-          "delta": "-88",
-          "chaseEligible": false,
+          "number": "5",
+          "driver": "Alex",
+          "points": 53,
+          "delta": "-165",
+          "chaseEligible": true,
           "highlight": false,
           "positionChange": 0
         },
         {
           "position": "P13",
-          "number": "18",
-          "driver": "Nico",
-          "points": 36,
-          "delta": "-89",
-          "chaseEligible": false,
+          "number": "9",
+          "driver": "Redfont",
+          "points": 53,
+          "delta": "-165",
+          "chaseEligible": true,
           "highlight": false,
           "positionChange": 0
         },
         {
           "position": "P14",
-          "number": "13",
-          "driver": "Stampy",
+          "number": "18",
+          "driver": "Nico",
           "points": 36,
-          "delta": "-89",
-          "chaseEligible": false,
+          "delta": "-182",
+          "chaseEligible": true,
           "highlight": false,
           "positionChange": 0
         },
@@ -2785,18 +2838,18 @@
           "number": "54",
           "driver": "Matt",
           "points": 29,
-          "delta": "-96",
-          "chaseEligible": false,
+          "delta": "-189",
+          "chaseEligible": true,
           "highlight": false,
           "positionChange": 0
         },
         {
           "position": "P16",
           "number": "10",
-          "driver": "MannyGtr",
+          "driver": "Manny",
           "points": 27,
-          "delta": "-98",
-          "chaseEligible": false,
+          "delta": "-191",
+          "chaseEligible": true,
           "highlight": false,
           "positionChange": 0
         }
@@ -2808,25 +2861,21 @@
         "drivers": [
           {
             "driver": "Clutch",
-            "points": 240
-          },
-          {
-            "driver": "Matty",
-            "points": 95
+            "points": 388
           },
           {
             "driver": "Eazy",
-            "points": 59
+            "points": 58
           }
         ]
       },
       "cutoffAfter": 6,
       "cutoffLabel": "Chase cutoff · Top 6 full-time drivers",
-      "pointsContext": "Gap is measured from the Chase cutoff. Imported or published race points can advance this board automatically.",
+      "pointsContext": "Hailey leads Will by 329 points. Sparklez holds the final Chase spot by 29 points over Trent.",
       "autoPoints": true,
       "gapMode": "cutoff",
-      "lastResultDate": "2026-09-28",
-      "lastResultScheduleId": "2026-09-28-kmart-brembo-performance-200",
+      "lastResultDate": "2026-12-28",
+      "lastResultScheduleId": "kmart-round-13",
       "chaseActive": false,
       "appliedAdjustments": [
         {
@@ -3324,7 +3373,7 @@
       "title": "UARL · Division 1 + Open",
       "subtitle": "Season 6 · D2 Closed",
       "league": "uarl",
-      "status": "D1 POSTPONED",
+      "status": "",
       "emptyMessage": "No official UARL standings snapshot published yet",
       "rows": [],
       "autoPoints": false,
@@ -4296,6 +4345,47 @@
   ],
   "news": [
     {
+      "slug": "hailey-bell-clinches-kmart-regular-season-title",
+      "date": "December 28, 2026",
+      "dateIso": "2026-12-28",
+      "category": "Team News",
+      "context": "Kmart Cup · Round 13",
+      "kicker": "Regular-season champion",
+      "title": "Hailey Bell clinches Kmart Cup regular-season title at New Hampshire",
+      "summary": "Hailey Bell won Stage 2 and finished third at New Hampshire to clinch the Kmart Cup regular-season championship with four races to spare.",
+      "cardSummary": "Hailey Bell won Stage 2 and finished third at New Hampshire to clinch the Kmart Cup regular-season championship with four races to spare.",
+      "embedDescription": "Hailey Bell won Stage 2 and finished third at New Hampshire to clinch the Kmart Cup regular-season championship with four races to spare.",
+      "featured": true,
+      "tags": [
+        "Kmart Cup",
+        "Hailey Bell",
+        "New Hampshire"
+      ],
+      "sections": [
+        {
+          "heading": "Four races to spare",
+          "paragraphs": [
+            "Hailey Bell took the No. 15 to third in the USAA Salute to Service 250 on Monday night. A Stage 2 win helped Bell earn 41 points at New Hampshire and put the regular-season title out of reach with four races still on the calendar.",
+            "Bell now has 719 points, 329 ahead of teammate Will in the No. 24. The title gives Bell the top seed and 2,100 points when the six-driver Chase opens at Darlington on February 1."
+          ]
+        },
+        {
+          "heading": "Trent wins and closes on the final Chase spot",
+          "paragraphs": [
+            "Carl started on pole, but Trent won Stage 1 and the race. The No. 45 earned a race-high 64 points, passing runner-up Cod in the standings. Cod matched Bell’s 41 points.",
+            "Outlaw finished fourth for 35 points and Carl took fifth for 37. Matty earned 32 points in sixth despite a DNF.",
+            "Sparklez holds the final Chase spot on 218 points. Trent is now seventh on 189, just 29 points back. Cod trails the cut by 51."
+          ]
+        },
+        {
+          "heading": "Next stop, Charlotte",
+          "paragraphs": [
+            "The regular season continues with the Lowe’s 600 at Charlotte Motor Speedway on Monday, January 4, 2027, at 8:30 PM ET. Chicagoland, Watkins Glen and Indianapolis follow before the Chase begins."
+          ]
+        }
+      ]
+    },
+    {
       "slug": "bell-eyes-championship-mexico-city",
       "date": "November 7, 2026",
       "dateIso": "2026-11-07",
@@ -4766,7 +4856,7 @@
       "seoTitle": "More Than Just Running Laps | Hailey Bell NRRS Season 3",
       "embedDescription": "Hailey Bell reflects on a frustrating 2026 NRRS season, the heartbreak of Homestead, and her promise to StarClutch Racing for the 2027 Full Heart Tour.",
       "byline": "Aetherwing eMotorsports",
-      "featured": true,
+      "featured": false,
       "tags": [
         "NRRS",
         "Hailey Bell",

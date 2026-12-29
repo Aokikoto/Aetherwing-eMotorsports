@@ -1,3 +1,4 @@
+import standings from '../data/standings.json' with {type:'json'};
 import schedule from '../data/schedule-events.json' with {type:'json'};
 import {eventSlug} from './schedule-events.mjs';
 
@@ -38,12 +39,14 @@ export function reconcileNovemberSchedule(events=[]){
   if(hasRound('ROUND 13','2026-11-23')&&hasRound('ROUND 18','2026-12-28')){
     events=events.map(event=>{
       const race=event?.league==='kmart'&&kmartSeason.get(event.round);
-      if(!race||race.winner||event.date<'2026-11-23'||event.date>'2027-03-08')return event;
+      if(!race||race.date<'2026-12-28'||event.date<'2026-11-23'||event.date>'2027-03-08')return event;
       const corrected={...event,...race};
-      delete corrected.completed;
+      if(!race.completed)delete corrected.completed;
       return corrected;
     });
   }
+  events=events.map(e=>e?.league==='kmart'&&e.round==='ROUND 13'&&e.date==='2026-12-28'&&!e.winner
+    ?{...e,completed:true,winner:'#45 Trent'}:e);
   if(events.some(e=>e?.league==='kmart'&&e.round==='ROUND 1'&&e.date==='2026-07-27'&&!e.winner)){
     return events.filter(e=>!(e?.league==='kmart'&&e.offWeek&&e.date==='2026-08-31')).map(updateKmart);
   }
@@ -60,6 +63,14 @@ export function reconcileNovemberSchedule(events=[]){
 // correction. Do not derive any missing result or points from the caption.
 export function reconcileNovemberStandings(boards=[]){
   if(!Array.isArray(boards))return boards;
+  const official=standings.find(b=>b.id==='kmart');
+  boards=boards.map(board=>{
+    if(board?.id!=='kmart'||board.league!=='kmart'||board.lastResultDate>=official.lastResultDate||board.lastResultScheduleId===official.lastResultScheduleId)return board;
+    const round=Number(board.subtitle?.match(/round\s+(\d+)/i)?.[1]);
+    if(!round||round>=13||!board.subtitle.includes('2026')||board.rows?.length<6)return board;
+    const {rows,ptEntry,subtitle,lastResultDate,lastResultScheduleId,pointsContext}=structuredClone(official);
+    return {...board,rows,ptEntry,subtitle,lastResultDate,lastResultScheduleId,pointsContext};
+  });
   return boards.map(board=>board?.id==='kmart'&&board.league==='kmart'&&board.subtitle===badKmartSubtitle
     ?{...board,subtitle:correctedKmartSubtitle}:board);
 }

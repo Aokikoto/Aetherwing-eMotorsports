@@ -299,7 +299,7 @@
   {
     "id": "kmart",
     "title": "Kmart Cup Driver Standings",
-    "subtitle": "After Round 8 of 23 · Portland · Sep 28, 2026 · Chase Bubble",
+    "subtitle": "Through New Hampshire · Round 13 of 23 · Dec 28, 2026",
     "league": "kmart",
     "status": "CHASE BUBBLE",
     "rows": [
@@ -307,140 +307,143 @@
         "position": "P1",
         "number": "15",
         "driver": "Hailey",
-        "points": 533,
-        "delta": "+408",
+        "points": 719,
+        "delta": "+530",
         "chaseEligible": true,
         "highlight": true,
-        "note": "Jaxon’s 310 driver points transferred once after Portland; base total 223.",
-        "positionChange": 0
+        "positionChange": 0,
+        "regularSeasonChampion": true,
+        "chaseLocked": true,
+        "note": "Regular-season champion · 2,100 Chase starting points"
       },
       {
         "position": "P2",
         "number": "24",
         "driver": "Will",
-        "points": 288,
-        "delta": "+163",
+        "points": 390,
+        "delta": "+201",
         "chaseEligible": true,
         "highlight": false,
         "positionChange": 0
       },
       {
         "position": "P3",
-        "number": "61",
-        "driver": "Carl",
-        "points": 236,
-        "delta": "+111",
+        "number": "3",
+        "driver": "Matty",
+        "points": 326,
+        "delta": "+137",
         "chaseEligible": true,
         "highlight": false,
         "positionChange": 0
       },
       {
         "position": "P4",
-        "number": "88",
-        "driver": "TJ",
-        "points": 173,
-        "delta": "+48",
+        "number": "80",
+        "driver": "Carl",
+        "points": 304,
+        "delta": "+115",
         "chaseEligible": true,
         "highlight": false,
         "positionChange": 0
       },
       {
         "position": "P5",
-        "number": "0",
-        "driver": "Sparklez",
-        "points": 154,
-        "delta": "+29",
+        "number": "21",
+        "driver": "Outlaw",
+        "points": 268,
+        "delta": "+79",
         "chaseEligible": true,
         "highlight": false,
         "positionChange": 0
       },
       {
         "position": "P6",
-        "number": "45",
-        "driver": "Trent",
-        "points": 125,
-        "delta": "0",
+        "number": "0",
+        "driver": "Sparklez",
+        "points": 218,
+        "delta": "+29",
         "chaseEligible": true,
         "highlight": false,
         "positionChange": 0
       },
       {
         "position": "P7",
-        "number": "21",
-        "driver": "Outlaw",
-        "points": 107,
-        "delta": "-18",
-        "chaseEligible": false,
+        "number": "45",
+        "driver": "Trent",
+        "points": 189,
+        "delta": "-29",
+        "chaseEligible": true,
         "highlight": false,
-        "positionChange": 0
+        "positionChange": 1
       },
       {
         "position": "P8",
-        "number": "50",
-        "driver": "Tnfan",
-        "points": 60,
-        "delta": "-65",
-        "chaseEligible": false,
+        "number": "05",
+        "driver": "Cod",
+        "points": 167,
+        "delta": "-51",
+        "chaseEligible": true,
         "highlight": false,
-        "positionChange": 0
+        "positionChange": -1
       },
       {
         "position": "P9",
-        "number": "05",
-        "driver": "Cod",
-        "points": 58,
-        "delta": "-67",
-        "chaseEligible": false,
+        "number": "13",
+        "driver": "Stampy",
+        "points": 67,
+        "delta": "-151",
+        "chaseEligible": true,
         "highlight": false,
-        "positionChange": 0
+        "positionChange": 0,
+        "note": "Probation"
       },
       {
         "position": "P10",
-        "number": "5",
-        "driver": "B4L_ALEX",
-        "points": 53,
-        "delta": "-72",
-        "chaseEligible": false,
+        "number": "50",
+        "driver": "TNFan",
+        "points": 60,
+        "delta": "-158",
+        "chaseEligible": true,
         "highlight": false,
         "positionChange": 0
       },
       {
         "position": "P11",
-        "number": "9",
-        "driver": "redfont",
-        "points": 53,
-        "delta": "-72",
-        "chaseEligible": false,
+        "number": "48",
+        "driver": "Owen",
+        "points": 55,
+        "delta": "-163",
+        "chaseEligible": true,
         "highlight": false,
         "positionChange": 0
       },
       {
         "position": "P12",
-        "number": "1",
-        "driver": "rusty214_",
-        "points": 37,
-        "delta": "-88",
-        "chaseEligible": false,
+        "number": "5",
+        "driver": "Alex",
+        "points": 53,
+        "delta": "-165",
+        "chaseEligible": true,
         "highlight": false,
         "positionChange": 0
       },
       {
         "position": "P13",
-        "number": "18",
-        "driver": "Nico",
-        "points": 36,
-        "delta": "-89",
-        "chaseEligible": false,
+        "number": "9",
+        "driver": "Redfont",
+        "points": 53,
+        "delta": "-165",
+        "chaseEligible": true,
         "highlight": false,
         "positionChange": 0
       },
       {
         "position": "P14",
-        "number": "13",
-        "driver": "Stampy",
+        "number": "18",
+        "driver": "Nico",
         "points": 36,
-        "delta": "-89",
-        "chaseEligible": false,
+        "delta": "-182",
+        "chaseEligible": true,
         "highlight": false,
         "positionChange": 0
       },
@@ -449,18 +452,18 @@
         "number": "54",
         "driver": "Matt",
         "points": 29,
-        "delta": "-96",
-        "chaseEligible": false,
+        "delta": "-189",
+        "chaseEligible": true,
         "highlight": false,
         "positionChange": 0
       },
       {
         "position": "P16",
         "number": "10",
-        "driver": "MannyGtr",
+        "driver": "Manny",
         "points": 27,
-        "delta": "-98",
-        "chaseEligible": false,
+        "delta": "-191",
+        "chaseEligible": true,
         "highlight": false,
         "positionChange": 0
       }
@@ -472,25 +475,21 @@
       "drivers": [
         {
           "driver": "Clutch",
-          "points": 240
-        },
-        {
-          "driver": "Matty",
-          "points": 95
+          "points": 388
         },
         {
           "driver": "Eazy",
-          "points": 59
+          "points": 58
         }
       ]
     },
     "cutoffAfter": 6,
     "cutoffLabel": "Chase cutoff · Top 6 full-time drivers",
-    "pointsContext": "Gap is measured from the Chase cutoff. Imported or published race points can advance this board automatically.",
+    "pointsContext": "Hailey leads Will by 329 points. Sparklez holds the final Chase spot by 29 points over Trent.",
     "autoPoints": true,
     "gapMode": "cutoff",
-    "lastResultDate": "2026-09-28",
-    "lastResultScheduleId": "2026-09-28-kmart-brembo-performance-200",
+    "lastResultDate": "2026-12-28",
+    "lastResultScheduleId": "kmart-round-13",
     "chaseActive": false,
     "appliedAdjustments": [
       {

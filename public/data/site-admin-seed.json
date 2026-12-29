@@ -4348,25 +4348,47 @@
       "slug": "hailey-bell-clinches-kmart-regular-season-title",
       "date": "December 28, 2026",
       "dateIso": "2026-12-28",
-      "category": "Team News",
+      "category": "Interview",
       "context": "Kmart Cup · Round 13",
-      "kicker": "Regular-season champion",
-      "title": "Hailey Bell clinches Kmart Cup regular-season title at New Hampshire",
-      "summary": "Hailey Bell won Stage 2 and finished third at New Hampshire to clinch the Kmart Cup regular-season championship with four races to spare.",
-      "cardSummary": "Hailey Bell won Stage 2 and finished third at New Hampshire to clinch the Kmart Cup regular-season championship with four races to spare.",
-      "embedDescription": "Hailey Bell won Stage 2 and finished third at New Hampshire to clinch the Kmart Cup regular-season championship with four races to spare.",
+      "kicker": "Aetherwing exclusive",
+      "title": "Hailey Bell clinches the Kmart regular-season title and rethinks her racing future",
+      "summary": "After clinching the Kmart Cup regular-season title for StarClutch Racing, Hailey Bell explains why she’s pushing back her final full-time season.",
+      "cardSummary": "After clinching the Kmart Cup regular-season title for StarClutch Racing, Hailey Bell explains why she’s pushing back her final full-time season.",
+      "embedDescription": "After clinching the Kmart Cup regular-season title for StarClutch Racing, Hailey Bell explains why she’s pushing back her final full-time season.",
       "featured": true,
       "tags": [
         "Kmart Cup",
         "Hailey Bell",
-        "New Hampshire"
+        "New Hampshire",
+        "UARL",
+        "StarClutch Racing"
       ],
       "sections": [
         {
-          "heading": "Four races to spare",
+          "heading": "Already thinking about the next track",
           "paragraphs": [
-            "Hailey Bell took the No. 15 to third in the USAA Salute to Service 250 on Monday night. A Stage 2 win helped Bell earn 41 points at New Hampshire and put the regular-season title out of reach with four races still on the calendar.",
-            "Bell now has 719 points, 329 ahead of teammate Will in the No. 24. The title gives Bell the top seed and 2,100 points when the six-driver Chase opens at Darlington on February 1."
+            "When Hailey Bell crossed the line at New Hampshire with the Kmart Cup regular-season championship secured, she was thinking about the tracks she’s helping develop for the rest of the season.",
+            "“Really just the future,” Bell said when asked what was on her mind. With work underway on the remaining circuits, she was already thinking about “how to have the rest of the season be the best season ever.”",
+            "Driving the No. 15 for StarClutch Racing, Bell won Stage 2 and finished third in the USAA Salute to Service 250. Her 41 points brought her total to 719, putting her 329 ahead of teammate Will with four regular-season races left.",
+            "Bell still wants another trip to Victory Lane. She also wants more time behind the wheel than she had planned."
+          ]
+        },
+        {
+          "heading": "A change of plans",
+          "paragraphs": [
+            "Bell had planned to step back from full-time competition after NRRS Season 4. She now says she’s pushing that timetable back. She hasn’t set a new final season.",
+            "“I would not say indefinitely, but it will be pushed back for the time being,” Bell said. “And honestly, I do see myself returning beyond Season 7 of UARL.”",
+            "What changed? Bell pointed to the time she spends with the UARL community away from the track. She called it “a breath of fresh air” and singled out what it means to be “welcomed, loved, and respected for who I am.”",
+            "The league has welcomed her help developing cars and tracks. Bell said members have embraced her team shop, too. She became a UARL Lifetime Platinum Sponsor after donating toward a new broadcast ticker package.",
+            "Asked what prompted the donation, Bell gave a simple answer. “I am a nice person and I want to see people happy.”"
+          ]
+        },
+        {
+          "heading": "What counts as a good season",
+          "paragraphs": [
+            "As the owner of Aetherwing eMotorsports, Bell wants her team in the championship fight in UARL Season 7. She can picture a satisfying season even if another driver gets the wins.",
+            "For Bell, having fun behind the wheel and helping her teammates succeed would mean more than winning alone. “I will be more satisfied than if I am the only successful one on my team.”",
+            "In Kmart, Bell said she’s been happier behind the wheel since the driver points transfer following Jaxon’s departure after Portland. She feels she’s been running and finishing better with room to breathe in the standings."
           ]
         },
         {
@@ -4378,12 +4400,27 @@
           ]
         },
         {
-          "heading": "Next stop, Charlotte",
+          "heading": "A home race and a street circuit",
           "paragraphs": [
-            "The regular season continues with the Lowe’s 600 at Charlotte Motor Speedway on Monday, January 4, 2027, at 8:30 PM ET. Chicagoland, Watkins Glen and Indianapolis follow before the Chase begins."
+            "Bell will start the six-race Chase with 2,100 points. It opens February 1 at Darlington, her home track. She loves how differently the two ends of the oval drive. Then there’s the paint.",
+            "“Yeah, throwback schemes are always fun to run.”",
+            "Any hints about what the No. 15 will look like? “I truthfully have no idea. We’ll see when the time comes.”",
+            "North Wilkesboro is the race Bell thinks could give her trouble. The March 1 St. Petersburg Grand Prix, one week before the Homestead-Miami finale, is the one she’s eager to help build.",
+            "“I love good and fast street circuits, and I can’t wait to bring that to life.”"
+          ]
+        },
+        {
+          "heading": "One exception at the finish line",
+          "paragraphs": [
+            "Asked which rival she’ll be watching, Bell kept the focus on her own preparation. “I need to practice and focus on my races and doing the best I can. If I focus on other people, I will forget about myself and I will fail.”",
+            "She’ll be happy to reach Homestead with a mathematical shot at the championship, with one exception.",
+            "“Unless I lose it at the line in a photo finish.”",
+            "First comes the Lowe’s 600 at Charlotte Motor Speedway on Monday, January 4, 2027, at 8:30 PM ET. Bell closed the interview with a message for the people who helped her get here.",
+            "“I’m happy everyone has helped me out in the ways they have, and I can’t wait to keep making memories and having fun in the future.”"
           ]
         }
-      ]
+      ],
+      "contentRevision": "bell-round-13-interview-v1"
     },
     {
       "slug": "bell-eyes-championship-mexico-city",

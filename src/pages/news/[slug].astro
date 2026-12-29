@@ -14,6 +14,8 @@ const isRaceFeature=story.featureLayout==='race-stat-feature';
 const isSeasonReview=story.featureLayout==='nrrs-season-review';
 const isChampionshipFeature=story.featureLayout==='championship-feature';
 const isMexicoCityFeature=story.featureLayout==='mexico-city-prerace';
+import KmartTitleRail from '../../components/news/KmartTitleRail.astro';
+const titleReport=story.slug==='hailey-bell-clinches-kmart-regular-season-title';
 const canonicalUrl=new URL(Astro.url.pathname,Astro.site).href;
 ---
 <Base title={story.seoTitle || story.title} description={shareDescription} image={story.socialImage || story.image} stylesheets={isSeasonReview?['https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap']:[]} ogType={isSeasonReview||isMexicoCityFeature?'article':'website'} publishedTime={isSeasonReview||isMexicoCityFeature?story.dateIso:undefined}>
@@ -153,6 +155,9 @@ const canonicalUrl=new URL(Astro.url.pathname,Astro.site).href;
               </section>
             )}
 
+            {titleReport&&<div class="title-stats">
+              {['719|Points','+329|Lead','4|Races to spare','2,100|Chase seed pts'].map(pair=><div><b>{pair.split('|')[0]}</b>{pair.split('|')[1]}</div>)}
+            </div>}
             <div class="news-article__sections">
               {story.sections?.map((section,index)=><section>
                 <div class="news-section-index" aria-hidden="true">{String(index+1).padStart(2,'0')}</div>
@@ -163,6 +168,7 @@ const canonicalUrl=new URL(Astro.url.pathname,Astro.site).href;
               </section>)}
             </div>
 
+            {titleReport&&<KmartTitleRail/>}
             {story.callout?.title&&(
               <aside class="news-callout">
                 <small>{story.callout.label || 'Team Wire'}</small>
@@ -220,6 +226,15 @@ const canonicalUrl=new URL(Astro.url.pathname,Astro.site).href;
     const apply=(datasets)=>{
       const live=(datasets?.news||[]).find((item)=>item?.slug===slug);
       if(!live)return;
+      // Keep the race tables and ignore cached copies of the earlier interview.
+      if(root.querySelector('[data-title-rail]')){
+        if(live.contentRevision!=='kmart-title-v3'||!live.sections?.length)return;
+        root.querySelector('.news-article__sections').innerHTML=live.sections.map(section=>
+          `<section><div><h2>${esc(section.heading)}</h2>${section.paragraphs.map(p=>`<p>${esc(p)}</p>`).join('')}</div></section>`).join('');
+        root.querySelector('h1').textContent=live.title;
+        root.querySelector('.news-article__summary').textContent=live.summary;
+        return;
+      }
       if(root.querySelector('[data-mx-feature]')&&live.featureLayout==='mexico-city-prerace'){
         updateMexicoCityStory(root,live);
       }else if(root.querySelector('[data-s3-feature]')&&live.featureLayout==='nrrs-season-review'){
@@ -254,3 +269,17 @@ const canonicalUrl=new URL(Astro.url.pathname,Astro.site).href;
     if(window.__AETHERWING_CONTENT__)apply(window.__AETHERWING_CONTENT__);
   })();
 </script>
+
+<style is:global>
+[data-story-slug="hailey-bell-clinches-kmart-regular-season-title"] .news-article__body{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,27%);gap:2rem clamp(2rem,5vw,5rem);padding:clamp(1rem,3vw,3rem);background:#0b1016eb;
+  .title-stats{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid #efbc5870;padding:1rem 0;color:#c8d4e0;text-transform:uppercase;font:700 .8rem var(--font-mono);text-align:center}
+  .title-stats b{display:block;font:italic 900 clamp(2.3rem,4vw,4rem)/1 var(--font-condensed);color:#ffcf72}
+  .news-section-index{display:none}
+  .news-article__sections>section{display:block;max-width:none!important;margin:0 0 2rem!important}
+  .news-article__sections>section+section{border-top:1px solid #ffffff24;padding-top:2rem}
+  .news-article__sections p{font-size:clamp(1.03rem,1.25vw,1.16rem);line-height:1.68;margin:0 0 1em;color:#d6dee5}
+  .news-article__sections>section:first-child p:last-child{border-left:4px solid #efbc58;padding-left:1rem;font-size:1.3rem;font-style:italic;color:#fff}
+  @media(max-width:959px){grid-template-columns:100%;gap:1.5rem;.title-stats{grid-template-columns:1fr 1fr;row-gap:1rem}}
+}
+</style>

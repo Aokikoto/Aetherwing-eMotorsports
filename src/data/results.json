@@ -1,9 +1,57 @@
 [
   {
-    "pointsSource": "official-recap",
+    "pointsSource": "official-result",
     "coverage": "team-only",
     "standingsMode": "record-only",
     "featured": true,
+    "scheduleId": "kmart-round-13",
+    "league": "kmart",
+    "leagueName": "Kmart Auto Parts Series",
+    "title": "USAA Salute to Service 250",
+    "track": "New Hampshire",
+    "date": "2026-12-28",
+    "round": "ROUND 13",
+    "status": "Regular Season",
+    "sourceUrl": "/news/hailey-bell-clinches-kmart-regular-season-title/",
+    "sourceNote": "Kmart Cup Round 13 race notes and official driver points. Top six finishes supplied. Standings already include these points.",
+    "headline": "Bell clinches the regular-season title",
+    "headlineAccent": "KMART · ROUND 13",
+    "summary": "Hailey Bell won Stage 2 and finished third at New Hampshire to clinch the Kmart Cup regular-season championship with four races to spare.",
+    "entries": [
+      {
+        "driver": "Hailey",
+        "number": "15",
+        "finish": 3,
+        "racePoints": 41,
+        "start": null,
+        "stage1Finish": null,
+        "stage2Finish": 1,
+        "stage1Points": null,
+        "stage2Points": null,
+        "featuredDriver": true,
+        "assignmentId": "wispy-kmart"
+      },
+      {
+        "driver": "Matty",
+        "number": "3",
+        "finish": 6,
+        "racePoints": 32,
+        "start": null,
+        "stage1Finish": null,
+        "stage2Finish": null,
+        "stage1Points": null,
+        "stage2Points": null,
+        "featuredDriver": false,
+        "assignmentId": "matty-kmart",
+        "didNotFinish": true
+      }
+    ]
+  },
+  {
+    "pointsSource": "official-recap",
+    "coverage": "team-only",
+    "standingsMode": "record-only",
+    "featured": false,
     "scheduleId": "kmart-round-11",
     "league": "kmart",
     "leagueName": "Kmart Auto Parts Series",

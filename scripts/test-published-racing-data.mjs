@@ -81,8 +81,8 @@ assert.deepEqual(octoberOfficial.map(r=>[r.date,r.entries[0].driver,r.entries[0]
 assert.equal(official.length,5,'The two new cited archive records supplement the original three recaps');
 const normalized=normalize('results',seed.results);
 assert.equal(validate('results',normalized),'');
-assert.equal(normalized[0].scheduleId,'kmart-round-11','The newest published result is Iowa, not the older New Hampshire recap');
-assert.equal(normalized[0].date,'2026-11-02');
+assert.equal(normalized[0].scheduleId,'kmart-round-13','Round 13 is the newest result');
+assert.equal(normalized[0].date,'2026-12-28');
 const newHampshire=normalized.find(race=>race.scheduleId==='nrrs-round-24');
 assert.equal(newHampshire.entries[0].racePoints,39,'New Hampshire keeps its recap-confirmed total');
 const iowa=normalized.find(race=>race.scheduleId==='kmart-round-11');
@@ -194,7 +194,7 @@ function allApprovedResults(){
   const november=JSON.parse(fs.readFileSync(new URL('../src/data/november-2026-results.json',import.meta.url),'utf8'));
   const additions=seed.results.filter(result=>november.approvedResultIds.includes(result.scheduleId));
   assert.deepEqual(additions.map(result=>result.scheduleId).sort(),['kmart-round-11','nrrs-round-25'],'Both new approved events must be in the source collection');
-  return [...requireReview().results,...additions];
+  return [...requireReview().results,...additions,seed.results.find(r=>r.scheduleId==='kmart-round-13')];
 }
 
 // The owner-supplied New Hampshire article and canonical result stay linked
@@ -205,7 +205,7 @@ function allApprovedResults(){
   const older={news:structuredClone(seed.news.filter(s=>s.slug!==slug)),results:structuredClone(seed.results.filter(r=>r.scheduleId!=='nrrs-round-24')),standings:structuredClone(seed.standings)};
   const beforeStandings=JSON.stringify(older.standings);
   const merged=mergeCanonical(older);
-  assert.deepEqual(merged.news.filter(s=>s.featured).map(s=>s.slug),['hailey-bell-nrrs-season-3-review']);
+  assert.deepEqual(merged.news.filter(s=>s.featured).map(s=>s.slug),['hailey-bell-clinches-kmart-regular-season-title']);
   assert.ok(merged.news.some(s=>s.slug===slug&&!s.featured),'New Hampshire stays available as an archived recap');
   assert.equal(JSON.stringify(merged.standings),beforeStandings,'A recap does not replace an Admin championship snapshot');
   const race=merged.results.find(result=>result.scheduleId==='nrrs-round-24');

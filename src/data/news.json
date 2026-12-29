@@ -1,5 +1,46 @@
 [
   {
+    "slug": "hailey-bell-clinches-kmart-regular-season-title",
+    "date": "December 28, 2026",
+    "dateIso": "2026-12-28",
+    "category": "Team News",
+    "context": "Kmart Cup · Round 13",
+    "kicker": "Regular-season champion",
+    "title": "Hailey Bell clinches Kmart Cup regular-season title at New Hampshire",
+    "summary": "Hailey Bell won Stage 2 and finished third at New Hampshire to clinch the Kmart Cup regular-season championship with four races to spare.",
+    "cardSummary": "Hailey Bell won Stage 2 and finished third at New Hampshire to clinch the Kmart Cup regular-season championship with four races to spare.",
+    "embedDescription": "Hailey Bell won Stage 2 and finished third at New Hampshire to clinch the Kmart Cup regular-season championship with four races to spare.",
+    "featured": true,
+    "tags": [
+      "Kmart Cup",
+      "Hailey Bell",
+      "New Hampshire"
+    ],
+    "sections": [
+      {
+        "heading": "Four races to spare",
+        "paragraphs": [
+          "Hailey Bell took the No. 15 to third in the USAA Salute to Service 250 on Monday night. A Stage 2 win helped Bell earn 41 points at New Hampshire and put the regular-season title out of reach with four races still on the calendar.",
+          "Bell now has 719 points, 329 ahead of teammate Will in the No. 24. The title gives Bell the top seed and 2,100 points when the six-driver Chase opens at Darlington on February 1."
+        ]
+      },
+      {
+        "heading": "Trent wins and closes on the final Chase spot",
+        "paragraphs": [
+          "Carl started on pole, but Trent won Stage 1 and the race. The No. 45 earned a race-high 64 points, passing runner-up Cod in the standings. Cod matched Bell’s 41 points.",
+          "Outlaw finished fourth for 35 points and Carl took fifth for 37. Matty earned 32 points in sixth despite a DNF.",
+          "Sparklez holds the final Chase spot on 218 points. Trent is now seventh on 189, just 29 points back. Cod trails the cut by 51."
+        ]
+      },
+      {
+        "heading": "Next stop, Charlotte",
+        "paragraphs": [
+          "The regular season continues with the Lowe’s 600 at Charlotte Motor Speedway on Monday, January 4, 2027, at 8:30 PM ET. Chicagoland, Watkins Glen and Indianapolis follow before the Chase begins."
+        ]
+      }
+    ]
+  },
+  {
     "slug": "bell-eyes-championship-mexico-city",
     "date": "November 7, 2026",
     "dateIso": "2026-11-07",
@@ -470,7 +511,7 @@
     "seoTitle": "More Than Just Running Laps | Hailey Bell NRRS Season 3",
     "embedDescription": "Hailey Bell reflects on a frustrating 2026 NRRS season, the heartbreak of Homestead, and her promise to StarClutch Racing for the 2027 Full Heart Tour.",
     "byline": "Aetherwing eMotorsports",
-    "featured": true,
+    "featured": false,
     "tags": [
       "NRRS",
       "Hailey Bell",

@@ -13,7 +13,7 @@ const standings=JSON.parse(readFileSync('src/data/standings.json','utf8'));
 const kmart=standings.find((board)=>board.id==='kmart');
 if(!kmart||!Array.isArray(kmart.rows)||kmart.rows.length<16)throw Error('Kmart standings must include the active post-Jaxon driver grid.');
 if(kmart.cutoffAfter!==6)throw Error('Kmart Chase cutoff must remain after P6.');
-if(!Array.isArray(kmart.ptEntry?.drivers)||kmart.ptEntry.drivers.length<3)throw Error('Kmart standings must include all three part-time ineligible drivers.');
+if(!Array.isArray(kmart.ptEntry?.drivers)||kmart.ptEntry.drivers.length!==2)throw Error('Kmart standings must include Clutch and Eazy as the two part-time ineligible drivers.');
 
 const drivers=JSON.parse(readFileSync('src/data/drivers.json','utf8'));
 const kmart29=drivers.filter((driver)=>driver.competitionId==='kmart'&&String(driver.number)==='29');
@@ -377,7 +377,7 @@ console.log('v2.0.20 verified: Team Wire shows the FULL HEART logo in-article, u
  if(drivers.some(x=>x.id==='jaxon-kmart')) throw Error('v2.0.21 Jaxon active assignment still present.');
  const standings=JSON.parse(readFileSync('src/data/standings.json','utf8')).find(x=>x.id==='kmart');
  const hb=standings?.rows?.find(x=>x.driver==='Hailey');
- if(hb?.points!==533||standings?.rows?.some(x=>x.driver==='Jaxon')||standings?.appliedAdjustments?.filter(x=>x.id==='KMART_TRANSFER_JAXON_TO_HAILEY_2026').length!==1) throw Error('v2.0.21 Kmart transfer must be applied exactly once.');
+ if(hb?.points!==719||!hb.regularSeasonChampion||!hb.chaseLocked||standings?.rows?.some(x=>x.driver==='Jaxon')||standings?.appliedAdjustments?.filter(x=>x.id==='KMART_TRANSFER_JAXON_TO_HAILEY_2026').length!==1) throw Error('v2.0.21 Kmart transfer must be applied exactly once.');
 }
 console.log('v2.0.21 verified: UARL D1 canon, Toyota identity, Jaxon competition cleanup, and one-time Kmart transfer are locked.');
 
@@ -451,7 +451,7 @@ console.log('v2.0.27 verified: Race Weekend routes remain valid after Admin trac
   const newHampshire=newsNow.find(item=>item?.slug==='pole-position-fading-pace-bell-salvages-third-at-new-hampshire');
   const kmart=newsNow.find(item=>item.slug==='from-fourth-to-first-hailey-bell-kmart-chase');
   const seasonReview=newsNow.find(item=>item.slug==='hailey-bell-nrrs-season-3-review');
-  if(!talladega||!portland||!newHampshire||!kmart||!seasonReview||talladega.featured||portland.featured||newHampshire.featured||kmart.featured||!seasonReview.featured||newsNow.filter(item=>item?.featured).length!==1)throw Error('The NRRS Season 3 review must be the sole feature; Kmart and all prior recaps must remain archived.');
+  if(!talladega||!portland||!newHampshire||!kmart||!seasonReview||talladega.featured||portland.featured||newHampshire.featured||kmart.featured||seasonReview.featured||!newsNow.find(x=>x.featured&&x.slug==='hailey-bell-clinches-kmart-regular-season-title')||newsNow.filter(item=>item?.featured).length!==1)throw Error('The Kmart regular-season title announcement must be the sole feature; Kmart and all prior recaps must remain archived.');
   if(portland.featureLayout!=='race-stat-feature'||portland.dateIso!=='2026-10-13'||!portland.featureBlocks.some((block)=>block.type==='standings'))throw Error('Portland post-race feature modules missing.');
   const standings=portland.featureBlocks.find((block)=>block.type==='standings').rows;
   const leader=Number(standings.find((row)=>row.driver==='Will')?.points?.replace(/,/g,''));

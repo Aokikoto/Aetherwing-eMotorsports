@@ -136,7 +136,7 @@ export const iracingGarage = choose('iracing-garage', iracingSeed);
 const publishedNews = choose('news', newsSeed);
 const currentFeaturedNewsSlug=newsSeed.find(story=>story.featured)?.slug;
 const priorFeaturedNewsSlug='talladega-leaves-bell-frustrated-championship-gap-grows';
-const requiredNewsSlugs = new Set(['hailey-bell-joins-starclutch-racing-nrrs-season-4','hailey-bell-to-step-back-from-full-time-competition-after-season-4',priorFeaturedNewsSlug,'from-fourth-to-first-hailey-bell-kmart-chase','bells-road-course-struggles-deepen-at-portland','pole-position-fading-pace-bell-salvages-third-at-new-hampshire','bell-eyes-championship-mexico-city',currentFeaturedNewsSlug]);
+const requiredNewsSlugs = new Set(['hailey-bell-nrrs-season-3-review','hailey-bell-joins-starclutch-racing-nrrs-season-4','hailey-bell-to-step-back-from-full-time-competition-after-season-4',priorFeaturedNewsSlug,'from-fourth-to-first-hailey-bell-kmart-chase','bells-road-course-struggles-deepen-at-portland','pole-position-fading-pace-bell-salvages-third-at-new-hampshire','bell-eyes-championship-mexico-city',currentFeaturedNewsSlug]);
 const newsSeedBySlug = new Map(newsSeed.map((story)=>[story.slug,story]));
 // v2.0.11 — Team Wire uses Hailey consistently in all reader-facing copy.
 // Keep legacy slugs/routes stable so old links do not break.

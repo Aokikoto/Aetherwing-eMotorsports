@@ -1,6 +1,6 @@
-// Aetherwing 2027 season UI — "Cable TV" broadcast overlay (PREVIEW ONLY).
-// Loaded only when the page was opened with ?ui2027=1 (see the gate in
-// src/layouts/Base.astro). It never turns itself on for normal visitors.
+// Aetherwing 2027 season UI — "Cable TV" broadcast look.
+// Loaded by the gate in src/layouts/Base.astro: on for everyone from
+// Jan 1, 2027 (Eastern Time), or with ?ui2027=1 before that.
 // The overlay sits on top of whatever seasonal / holiday theme is active and
 // takes its colours from the --season-* variables, so every theme still shows.
 (()=>{
@@ -22,7 +22,9 @@
       '<div class="aw27-tv__ticker"><span class="aw27-tv__date"></span><div class="aw27-tv__crawl"><p></p></div><span class="aw27-tv__clock"></span></div>';
     document.body.appendChild(tv);
 
-    if(!framed){
+    // The Exit key only makes sense while this is a preview (before the
+    // launch date); once it is the site's look for everyone it is not shown.
+    if(!framed&&root.dataset.ui2027Live!=='true'){
       const exit=document.createElement('a');
       exit.className='aw27-exit';
       const url=new URL(location.href);url.searchParams.set('ui2027','0');

@@ -1,5 +1,6 @@
-/* Aetherwing 2027 season UI — 80s/90s cable-TV graphics (PREVIEW ONLY).
-   Loaded only with ?ui2027=1 (gate in src/layouts/Base.astro). Everything is
+/* Aetherwing 2027 season UI — 80s/90s cable-TV graphics.
+   Loaded by the gate in src/layouts/Base.astro: on for everyone from Jan 1,
+   2027 (Eastern Time), or with ?ui2027=1 before that. Everything is
    scoped to html[data-ui2027="cable"]. Aetherwing red (#D40000) header, ticker, navigation and primary buttons,
    deep burgundy panels, warm-white text, banded backdrop,
    slanted header bands, cream type with heavy drop shadows, yellow numbers and
@@ -228,7 +229,7 @@
 .aw27-tv__crawl.is-static p{padding-left:1rem;overflow:hidden;text-overflow:ellipsis;max-width:100%;animation:none}
 @keyframes aw27-crawl{from{transform:translateX(var(--crawl-from,100vw))}to{transform:translateX(-100%)}}
 
-/* "Exit preview" key — only in a top-level tab, never inside the Admin frame */
+/* "Exit preview" key — only before launch, in a top-level tab, never inside the Admin frame */
 .aw27-exit{position:fixed;z-index:901;left:clamp(10px,2vw,22px);bottom:calc(var(--aw27-ticker-h) + 12px);display:inline-flex;align-items:center;gap:.55rem;min-height:34px;padding:.2rem .35rem .2rem .7rem;border:2px solid var(--tv-white);border-radius:9px;background:var(--tv-panel-solid);box-shadow:0 0 0 2px #1c0307;color:var(--tv-white);font:400 1.15rem/1 var(--tv-cg);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;text-shadow:var(--tv-outline)}
 .aw27-exit b{padding:3px 8px 2px;border-radius:5px;background:var(--tv-red-bar);font-weight:400}
 .aw27-exit:hover{filter:brightness(1.15)}

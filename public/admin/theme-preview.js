@@ -28,7 +28,11 @@
   let selectedTheme='default';
   let selectedObservance='';
   let selectedIntensity=200;
-  let ui2027=false;
+  // 2027 season UI is the public look from Jan 1, 2027 (Eastern Time); the
+  // preview starts in whichever look visitors currently get.
+  const UI2027_LIVE_FROM='2027-01-01';
+  const ui2027Live=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())>=UI2027_LIVE_FROM;
+  let ui2027=ui2027Live;
   if(!grid||!name||!reset)return;
 
   const labels=Object.fromEntries([...grid.querySelectorAll('[data-theme]')].map((button)=>[button.dataset.theme,button.querySelector('b')?.textContent?.trim()||button.dataset.theme]));
@@ -273,7 +277,11 @@
   reset.addEventListener('click',()=>{delete root.dataset.adminForceMotion;selectedIntensity=200;select('default','','plain');});
   intensityControls?.addEventListener('click',(event)=>{const button=event.target.closest('[data-theme-intensity]');if(!button)return;selectedIntensity=200;select(selectedTheme,selectedObservance,previewMode==='plain'?'plain':'theme');});
   pageSelect?.addEventListener('change',refreshPublicPreview);
-  ui2027Button?.addEventListener('click',()=>{ui2027=!ui2027;ui2027Button.setAttribute('aria-pressed',String(ui2027));ui2027Button.classList.toggle('is-active',ui2027);ui2027Button.textContent=ui2027?'Turn off 2027 UI':'Preview 2027 UI';if(ui2027State)ui2027State.textContent=ui2027?'On · shown in the live preview below':'Off · current UI';refreshPublicPreview();});
+  const paintUi2027=()=>{if(!ui2027Button)return;ui2027Button.setAttribute('aria-pressed',String(ui2027));ui2027Button.classList.toggle('is-active',ui2027);
+    ui2027Button.textContent=ui2027?(ui2027Live?'Show previous look':'Turn off 2027 UI'):(ui2027Live?'Show 2027 UI':'Preview 2027 UI');
+    if(ui2027State)ui2027State.textContent=ui2027?(ui2027Live?'On · the public look':'On · shown in the live preview below'):(ui2027Live?'Off · previous look, for comparison':'Off · current UI');};
+  ui2027Button?.addEventListener('click',()=>{ui2027=!ui2027;paintUi2027();refreshPublicPreview();});
+  paintUi2027();
   openPreview?.addEventListener('click',()=>window.open(openPreview.dataset.previewUrl||publicPreviewUrl(),'_blank','noopener'));
   updateObservanceDates();
   {const date=easternToday(),theme=automaticThemeForDate(date),observance=automaticObservanceForDate(date);selectedIntensity=automaticIntensityForDate(date,theme,observance);select(theme,observance,'auto');}

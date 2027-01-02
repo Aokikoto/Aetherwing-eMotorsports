@@ -82,10 +82,9 @@ if(!northWilkesboro||northWilkesboro.entries?.length<7||Number(northWilkesboro.e
 if(!results.some((race)=>race.league==='uarl-d2'&&race.date==='2026-09-12'))throw Error('Closed UARL D2 Daytona result must remain in History data.');
 if(results[0]?.featured!==true||results.slice(1).some((race)=>race.featured))throw Error('Latest Result must be automatic: newest result only.');
 const nrrs=standings.find((board)=>board.id==='nrrs');
-if(!nrrs||nrrs.autoPoints!==true||nrrs.lastResultDate!=='2026-09-22')throw Error('NRRS standings must retain automatic result-point advancement metadata.');
-if(nrrs.rows?.[0]?.driver!=='Will'||Number(nrrs.rows?.[0]?.points)!==2195)throw Error('Corrected Race 21 NRRS leader must be Will with 2,195 points.');
-const hailey=nrrs.rows?.find((row)=>row.driver==='Hailey');
-if(!hailey||Number(hailey.points)!==2087||hailey.delta!=='-108')throw Error('Hailey Race 21 standings must be P6, 2,087 points, -108.');
+if(!nrrs?.autoPoints||nrrs.lastResultDate!=='2026-10-27'||nrrs.lastResultScheduleId||nrrs.rows.length||nrrs.chaseActive||nrrs.chaseRows.length||!nrrs.title.includes('Season 4'))throw Error('NRRS Season 4 must start empty after the Season 3 finale.');
+const priorNrrs=JSON.parse(readFileSync('src/data/nrrs-season3-round21-standings.json','utf8'));
+if(priorNrrs.rows[0].points!==2195||priorNrrs.rows.find(row=>row.driver==='Hailey')?.points!==2087)throw Error('Preserve the NRRS Round 21 archive.');
 if(!adminContentSource.includes('data-standings-import-text')||!adminContentSource.includes('Apply waiting race points')||!adminContentSource.includes('External / unrostered participant'))throw Error('Admin must retain standings import, automatic result points, and external result participants.');
 if(!profileSource.includes('data-profile-identity')||!profileSource.includes("d['roster-profiles']")||!profileSource.includes("d['driver-profiles']"))throw Error('Driver profile identity/stat edits must stay live-synced.');
 if(!adminContentSource.includes('data-partner-logo-upload'))throw Error('Team partner logo uploads must remain available in Admin.');
@@ -145,7 +144,7 @@ if(!adminContentSource.includes('standingsManufacturerByNumber')||!adminContentS
 if(!adminContentSource.includes('board?.chaseActive!==true')||adminContentSource.includes('const highlighted=Boolean(row.highlight)'))throw Error('Standings PNG must highlight Chase drivers only when the board is actively in the Chase.');
 if(adminContentSource.includes('AETHERWING eMOTORSPORTS · STANDINGS')||adminContentSource.includes('AETHERWING eMOTORSPORTS · ADMIN STANDINGS EXPORT'))throw Error('Standings PNG must remain league-branded rather than Aetherwing-branded.');
 const chaseFlags=Object.fromEntries(standings.map((board)=>[board.id,board.chaseActive]));
-if(chaseFlags.nrrs!==true||chaseFlags.kmart!==false||chaseFlags.sunoco!==true||chaseFlags.uarl!==false)throw Error('Standings Chase-active flags do not match the current league states.');
+if(chaseFlags.nrrs!==false||chaseFlags.kmart!==false||chaseFlags.sunoco!==true||chaseFlags.uarl!==false)throw Error('Standings Chase-active flags do not match the current league states.');
 
 
 // v1.1.37 — Sunoco dual points workflow + championship filters + Kmart round metadata.

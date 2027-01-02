@@ -1,0 +1,297 @@
+{
+  "id": "nrrs",
+  "title": "NRRS Championship · Chase for the Cup",
+  "subtitle": "Town Fair Cup · Season 3 · After R21/25 · North Wilkesboro · Chase Race 2 · Sep 22, 2026",
+  "league": "nrrs",
+  "status": "THE CHASE",
+  "rows": [
+    {
+      "position": "P1",
+      "number": "94",
+      "driver": "Will",
+      "points": 2195,
+      "delta": "LEADER",
+      "positionChange": 1,
+      "chaseEligible": true,
+      "highlight": false
+    },
+    {
+      "position": "P2",
+      "number": "45",
+      "driver": "Trent",
+      "points": 2182,
+      "delta": "-13",
+      "positionChange": -1,
+      "chaseEligible": true,
+      "highlight": false
+    },
+    {
+      "position": "P3",
+      "number": "9",
+      "driver": "Clutch",
+      "points": 2173,
+      "delta": "-22",
+      "positionChange": 0,
+      "chaseEligible": true,
+      "highlight": false
+    },
+    {
+      "position": "P4",
+      "number": "77",
+      "driver": "Jaxon",
+      "points": 2130,
+      "delta": "-65",
+      "positionChange": 0,
+      "chaseEligible": true,
+      "highlight": false
+    },
+    {
+      "position": "P5",
+      "number": "21",
+      "driver": "Outlaw",
+      "points": 2128,
+      "delta": "-67",
+      "positionChange": 0,
+      "chaseEligible": true,
+      "highlight": false
+    },
+    {
+      "position": "P6",
+      "number": "32",
+      "driver": "Hailey",
+      "points": 2087,
+      "delta": "-108",
+      "positionChange": 0,
+      "chaseEligible": true,
+      "highlight": true,
+      "note": "Listed as Wispy in league standings"
+    },
+    {
+      "position": "P7",
+      "number": "13",
+      "driver": "Stampy",
+      "points": 403,
+      "delta": null,
+      "positionChange": 0,
+      "chaseEligible": false,
+      "highlight": false
+    },
+    {
+      "position": "P8",
+      "number": "18",
+      "driver": "Nico",
+      "points": 369,
+      "delta": null,
+      "positionChange": 0,
+      "chaseEligible": false,
+      "highlight": false
+    },
+    {
+      "position": "P9",
+      "number": "61",
+      "driver": "Carl",
+      "points": 318,
+      "delta": null,
+      "positionChange": 0,
+      "chaseEligible": false,
+      "highlight": false
+    },
+    {
+      "position": "P10",
+      "number": "43",
+      "driver": "Plarker",
+      "points": 285,
+      "delta": null,
+      "positionChange": 0,
+      "chaseEligible": false,
+      "highlight": false
+    },
+    {
+      "position": "P11",
+      "number": "3",
+      "driver": "Matty",
+      "points": 231,
+      "delta": null,
+      "positionChange": 1,
+      "chaseEligible": false,
+      "highlight": false
+    },
+    {
+      "position": "P12",
+      "number": "6",
+      "driver": "Eazy",
+      "points": 227,
+      "delta": null,
+      "positionChange": -1,
+      "chaseEligible": false,
+      "highlight": false
+    },
+    {
+      "position": "P13",
+      "number": "14",
+      "driver": "JDUB",
+      "points": 184,
+      "delta": null,
+      "positionChange": 0,
+      "chaseEligible": false,
+      "highlight": false
+    },
+    {
+      "position": "P14",
+      "number": "67",
+      "driver": "Roto",
+      "points": 182,
+      "delta": null,
+      "positionChange": 0,
+      "chaseEligible": false,
+      "highlight": false
+    },
+    {
+      "position": "—",
+      "number": "20",
+      "driver": "Cod",
+      "points": 121,
+      "delta": null,
+      "positionChange": null,
+      "chaseEligible": false,
+      "highlight": false,
+      "unranked": true
+    },
+    {
+      "position": "—",
+      "number": "",
+      "driver": "Ryan",
+      "points": 114,
+      "delta": null,
+      "positionChange": null,
+      "chaseEligible": false,
+      "highlight": false,
+      "unranked": true
+    },
+    {
+      "position": "—",
+      "number": "99",
+      "driver": "AJ",
+      "points": 61,
+      "delta": null,
+      "positionChange": null,
+      "chaseEligible": false,
+      "highlight": false,
+      "unranked": true
+    },
+    {
+      "position": "—",
+      "number": "15",
+      "driver": "Kentong",
+      "points": 59,
+      "delta": null,
+      "positionChange": null,
+      "chaseEligible": false,
+      "highlight": false,
+      "unranked": true
+    },
+    {
+      "position": "P15",
+      "number": "11",
+      "driver": "Fysh",
+      "points": 57,
+      "delta": null,
+      "positionChange": 0,
+      "chaseEligible": false,
+      "highlight": false
+    },
+    {
+      "position": "—",
+      "number": "1",
+      "driver": "Max Verstappen",
+      "points": 47,
+      "delta": null,
+      "positionChange": null,
+      "chaseEligible": false,
+      "highlight": false,
+      "unranked": true
+    },
+    {
+      "position": "—",
+      "number": "",
+      "driver": "chanler",
+      "points": 36,
+      "delta": null,
+      "positionChange": null,
+      "chaseEligible": false,
+      "highlight": false,
+      "note": "Left league",
+      "unranked": true
+    },
+    {
+      "position": "—",
+      "number": "07",
+      "driver": "Jaykay",
+      "points": 35,
+      "delta": null,
+      "positionChange": null,
+      "chaseEligible": false,
+      "highlight": false,
+      "unranked": true
+    },
+    {
+      "position": "P16",
+      "number": "87",
+      "driver": "Charms",
+      "points": 31,
+      "delta": null,
+      "positionChange": 0,
+      "chaseEligible": false,
+      "highlight": false
+    },
+    {
+      "position": "P17",
+      "number": "8",
+      "driver": "Tnfan",
+      "points": 28,
+      "delta": null,
+      "positionChange": 0,
+      "chaseEligible": false,
+      "highlight": false
+    },
+    {
+      "position": "P18",
+      "number": "71",
+      "driver": "froznhd",
+      "points": 27,
+      "delta": null,
+      "positionChange": 0,
+      "chaseEligible": false,
+      "highlight": false
+    },
+    {
+      "position": "—",
+      "number": "",
+      "driver": "Butters",
+      "points": 26,
+      "delta": null,
+      "positionChange": null,
+      "chaseEligible": false,
+      "highlight": false,
+      "unranked": true
+    },
+    {
+      "position": "P19",
+      "number": "7",
+      "driver": "Matt",
+      "points": 20,
+      "delta": null,
+      "positionChange": 0,
+      "chaseEligible": false,
+      "highlight": false
+    }
+  ],
+  "cutoffAfter": 5,
+  "cutoffLabel": "Chase cutoff · Top 6",
+  "pointsContext": "Chase gaps are measured from the championship leader. Published race points can advance this board automatically.",
+  "autoPoints": true,
+  "gapMode": "leader",
+  "lastResultDate": "2026-09-22",
+  "lastResultScheduleId": "2026-09-22-nrrs-north-wilkesboro-speedway-chase-race-2",
+  "chaseActive": true
+}

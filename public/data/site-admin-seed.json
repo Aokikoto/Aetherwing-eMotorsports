@@ -4345,6 +4345,96 @@
   ],
   "news": [
     {
+      "slug": "aetherwing-chevrolet-uarl-season-7",
+      "date": "January 1, 2027",
+      "dateIso": "2027-01-01",
+      "category": "Team News",
+      "context": "UARL L.L. Bean Cup Series",
+      "kicker": "Season 7 · Team announcement",
+      "title": "Aetherwing switches to Chevrolet for Season 7 as Bell and Whittemore sign through Season 8",
+      "summary": "Hailey Bell and William Whittemore have signed two-season extensions through Season 8 of the UARL L.L. Bean Cup Series. PetSmart returns to Bell’s No. 28 and Tommy’s Express Car Wash stays with Whittemore’s No. 33.",
+      "cardSummary": "Hailey Bell and William Whittemore have signed two-season extensions through Season 8 of the UARL L.L. Bean Cup Series. PetSmart returns to Bell’s No. 28 and Tommy’s Express Car Wash stays with Whittemore’s No. 33.",
+      "embedDescription": "Hailey Bell and William Whittemore have signed two-season extensions through Season 8 of the UARL L.L. Bean Cup Series. PetSmart returns to Bell’s No. 28 and Tommy’s Express Car Wash stays with Whittemore’s No. 33.",
+      "featured": true,
+      "contentRevision": "uarls7-4",
+      "tags": [
+        "UARL",
+        "Chevrolet",
+        "PetSmart",
+        "Tommy’s Express Car Wash"
+      ],
+      "metrics": [
+        {
+          "value": "S7",
+          "label": "Chevrolet switch"
+        },
+        {
+          "value": "No. 28",
+          "label": "Hailey Bell · PetSmart"
+        },
+        {
+          "value": "No. 33",
+          "label": "William Whittemore · Tommy’s Express Car Wash"
+        },
+        {
+          "value": "S8",
+          "label": "Both drivers signed through"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Two Chevrolets for Season 7",
+          "paragraphs": [
+            "Aetherwing eMotorsports will field Chevrolets for both Hailey Bell and William Whittemore beginning in Season 7 of the UARL L.L. Bean Cup Series.",
+            "The change brings the two cars under one manufacturer. Bell’s No. 28 will move from Cadillac to Chevrolet, joining Whittemore’s No. 33, which already races with the Chevrolet badge.",
+            "For Bell, the easy decision was moving from Cadillac to Chevrolet. The difficult one came when she left Toyota."
+          ]
+        },
+        {
+          "heading": "The best of both worlds",
+          "paragraphs": [
+            "Bell had raced Toyotas in almost every series she entered. She’d had enough success with them that choosing another manufacturer meant leaving behind a familiar part of her racing life.",
+            "“I’ve run Toyota in everything and found success in pretty much everything I’ve done,” Bell said. “You do get attached, just as you would with anything you’ve worked with for a long time.”",
+            "The Cadillac she brought to UARL gave her a way to try something new while keeping a little of what she knew. As Bell explained it, the No. 28 carried a General Motors badge on a Toyota body.",
+            "“Cadillac made the switch a bit easier. It was pretty much the best of both worlds.”",
+            "After a season of experimenting with the No. 28, staying in the GM family felt natural. Bell believes she can enjoy the same success with Chevrolet that she found with Toyota."
+          ]
+        },
+        {
+          "heading": "Why Chevrolet made sense for both drivers",
+          "paragraphs": [
+            "Bell wanted the garage working with one manufacturer. She also liked the cars, and the driver of the No. 33 had a clear preference for the Chevrolet he was already racing.",
+            "“Will really wants to race for Aetherwing, and he wants to drive a Chevrolet,” Bell said. “He’s such a successful driver. How could I say no to that?”",
+            "That left Bell with a question of her own. With the same setups available across the UARL field, what would persuade her to change cars?",
+            "“At the end of the day, all the cars in the league are the same as far as setups go. If you want to be successful, you’ve got to try different things until you find what works best for you.”",
+            "Bell has a good feeling about her choice, with one small reservation.",
+            "“Deep down, I feel Chevrolet’s the right call. I just hope it doesn’t turn out to be Ford that brings us the most success!”"
+          ]
+        },
+        {
+          "heading": "Both drivers sign for two more seasons",
+          "paragraphs": [
+            "Bell and Whittemore have each extended their contracts for Seasons 7 and 8. Both drivers will keep their numbers and return with familiar sponsors for the start of Season 7.",
+            "PetSmart will continue to back Bell’s No. 28 as she makes the switch. Tommy’s Express Car Wash will remain with Whittemore on the No. 33 Chevrolet.",
+            "“It’s lovely to know Tommy’s Express and PetSmart are both on board with what we’ve got planned for next season,” Bell said. “I can’t wait to see what we can all do together out on track!”"
+          ]
+        },
+        {
+          "heading": "Before the green flag at Daytona",
+          "paragraphs": [
+            "Bell and Whittemore have their seats secured through Season 8. As for who might be alongside them in the Aetherwing garage at the Season 7 opener, Bell left the door open.",
+            "“I don’t think Will and I will be on our own in the garage. I reckon there’s quite a bit more to come before the green flag waves at Daytona. Knowing there’s more to come gives me a lot of confidence in the direction we’re heading.”",
+            "Asked whether that meant another full-time Chevrolet, Bell kept her answer short.",
+            "“I don’t know. We’ll just have to wait and see.”"
+          ]
+        }
+      ],
+      "quote": {
+        "text": "Bringing Will into the team was a step in the right direction for us. His success and his legacy are simply unmatched.",
+        "attribution": "Hailey Bell · Team Owner, Aetherwing eMotorsports"
+      }
+    },
+    {
       "slug": "hailey-bell-clinches-kmart-regular-season-title",
       "date": "December 28, 2026",
       "dateIso": "2026-12-28",
@@ -4355,7 +4445,7 @@
       "summary": "A Stage 2 win and third place at New Hampshire gave StarClutch Racing’s No. 15 the Kmart Cup regular-season championship with four races to spare. Hailey Bell takes us through the run to 719 points and her pursuit of a first win this season.",
       "cardSummary": "Four races to spare. A 329-point lead. Hailey Bell on how the No. 15 secured the top Chase seed at New Hampshire.",
       "embedDescription": "A Stage 2 win and third place at New Hampshire gave StarClutch Racing’s No. 15 the Kmart Cup regular-season championship with four races to spare. Hailey Bell takes us through the run to 719 points and her pursuit of a first win this season.",
-      "featured": true,
+      "featured": false,
       "tags": [
         "Kmart Cup",
         "Hailey Bell",

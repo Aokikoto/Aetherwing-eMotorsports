@@ -205,7 +205,7 @@ function allApprovedResults(){
   const older={news:structuredClone(seed.news.filter(s=>s.slug!==slug)),results:structuredClone(seed.results.filter(r=>r.scheduleId!=='nrrs-round-24')),standings:structuredClone(seed.standings)};
   const beforeStandings=JSON.stringify(older.standings);
   const merged=mergeCanonical(older);
-  assert.deepEqual(merged.news.filter(s=>s.featured).map(s=>s.slug),['hailey-bell-clinches-kmart-regular-season-title']);
+  assert.deepEqual(merged.news.filter(s=>s.featured).map(s=>s.slug),['aetherwing-chevrolet-uarl-season-7']);
   assert.ok(merged.news.some(s=>s.slug===slug&&!s.featured),'New Hampshire stays available as an archived recap');
   assert.equal(JSON.stringify(merged.standings),beforeStandings,'A recap does not replace an Admin championship snapshot');
   const race=merged.results.find(result=>result.scheduleId==='nrrs-round-24');

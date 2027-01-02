@@ -451,7 +451,7 @@ console.log('v2.0.27 verified: Race Weekend routes remain valid after Admin trac
   const newHampshire=newsNow.find(item=>item?.slug==='pole-position-fading-pace-bell-salvages-third-at-new-hampshire');
   const kmart=newsNow.find(item=>item.slug==='from-fourth-to-first-hailey-bell-kmart-chase');
   const seasonReview=newsNow.find(item=>item.slug==='hailey-bell-nrrs-season-3-review');
-  if(!talladega||!portland||!newHampshire||!kmart||!seasonReview||talladega.featured||portland.featured||newHampshire.featured||kmart.featured||seasonReview.featured||!newsNow.find(x=>x.featured&&x.slug==='hailey-bell-clinches-kmart-regular-season-title')||newsNow.filter(item=>item?.featured).length!==1)throw Error('The Kmart regular-season title announcement must be the sole feature; Kmart and all prior recaps must remain archived.');
+  if(!talladega||!portland||!newHampshire||!kmart||!seasonReview||talladega.featured||portland.featured||newHampshire.featured||kmart.featured||seasonReview.featured||!newsNow.find(x=>x.featured&&x.slug==='aetherwing-chevrolet-uarl-season-7')||newsNow.filter(item=>item?.featured).length!==1)throw Error('The UARL Season 7 announcement must be the sole feature; Kmart and all prior recaps must remain archived.');
   if(portland.featureLayout!=='race-stat-feature'||portland.dateIso!=='2026-10-13'||!portland.featureBlocks.some((block)=>block.type==='standings'))throw Error('Portland post-race feature modules missing.');
   const standings=portland.featureBlocks.find((block)=>block.type==='standings').rows;
   const leader=Number(standings.find((row)=>row.driver==='Will')?.points?.replace(/,/g,''));

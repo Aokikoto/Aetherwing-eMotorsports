@@ -32,11 +32,11 @@ assert.deepEqual(chart.segments.map(segment=>segment.map(r=>r.round)),[Array.fro
 assert.ok(chart.chaseX>chart.x(19)&&chart.chaseX<chart.x(20));
 const feature=seed.news.find(s=>s.slug===storySlug);
 assert.equal(feature.title,'MORE THAN JUST RUNNING LAPS');assert.equal(feature.dateIso,'2026-10-29');assert.equal(feature.sections.length,8);assert.equal(feature.featureLayout,'nrrs-season-review');
-assert.deepEqual(seed.news.filter(s=>s.featured).map(s=>s.slug),['hailey-bell-clinches-kmart-regular-season-title']);
+assert.deepEqual(seed.news.filter(s=>s.featured).map(s=>s.slug),['aetherwing-chevrolet-uarl-season-7']);
 const old=structuredClone(seed);old.news=old.news.filter(s=>![storySlug,'from-fourth-to-first-hailey-bell-kmart-chase'].includes(s.slug));old.news[0].featured=true;
 const standings=JSON.stringify(old.standings),results=old.results.map(r=>[r.scheduleId,r.entries]);
 const merged=mergeCanonical(old);
-assert.deepEqual(merged.news.filter(s=>s.featured).map(s=>s.slug),['hailey-bell-clinches-kmart-regular-season-title']);
+assert.deepEqual(merged.news.filter(s=>s.featured).map(s=>s.slug),['aetherwing-chevrolet-uarl-season-7']);
 assert.ok(merged.news.some(s=>s.slug==='from-fourth-to-first-hailey-bell-kmart-chase'&&!s.featured));
 assert.equal(JSON.stringify(merged.standings),standings,'Publishing editorial statistics must not rewrite live standings');
 assert.deepEqual(merged.results.map(r=>[r.scheduleId,r.entries]),results,'No unrequested historical result migration');

@@ -1,5 +1,59 @@
 [
   {
+    "slug": "aetherwing-chevrolet-uarl-season-7",
+    "date": "January 1, 2027",
+    "dateIso": "2027-01-01",
+    "category": "Team News",
+    "context": "UARL L.L. Bean Cup Series",
+    "kicker": "Season 7 · Team announcement",
+    "title": "Aetherwing switches to Chevrolet for Season 7 as Bell and Will sign through Season 8",
+    "summary": "Hailey Bell and Will have signed two-season extensions through Season 8 of the UARL L.L. Bean Cup Series. PetSmart returns to Bell’s No. 28 and Tommy’s Express Car Wash stays with Will’s No. 33.",
+    "cardSummary": "Hailey Bell and Will have signed two-season extensions through Season 8 of the UARL L.L. Bean Cup Series. PetSmart returns to Bell’s No. 28 and Tommy’s Express Car Wash stays with Will’s No. 33.",
+    "embedDescription": "Hailey Bell and Will have signed two-season extensions through Season 8 of the UARL L.L. Bean Cup Series. PetSmart returns to Bell’s No. 28 and Tommy’s Express Car Wash stays with Will’s No. 33.",
+    "featured": true,
+    "contentRevision": "uarls7-1",
+    "tags": [
+      "UARL",
+      "Chevrolet",
+      "PetSmart",
+      "Tommy’s Express Car Wash"
+    ],
+    "metrics": [
+      {
+        "value": "S7",
+        "label": "Chevrolet switch"
+      },
+      {
+        "value": "No. 28",
+        "label": "Hailey Bell · PetSmart"
+      },
+      {
+        "value": "No. 33",
+        "label": "Will · Tommy’s Express Car Wash"
+      },
+      {
+        "value": "S8",
+        "label": "Both drivers signed through"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Two Chevrolets for Season 7",
+        "paragraphs": [
+          "Aetherwing eMotorsports will field Chevrolets for both Hailey Bell and Will beginning in Season 7 of the UARL L.L. Bean Cup Series.",
+          "The change brings the two cars under one manufacturer. Bell’s No. 28 will move from Cadillac to Chevrolet, joining Will’s No. 33, which already races with the Chevrolet badge."
+        ]
+      },
+      {
+        "heading": "Both drivers sign for two more seasons",
+        "paragraphs": [
+          "Bell and Will have each extended their contracts for Seasons 7 and 8. Both drivers will keep their numbers and return with familiar sponsors for the start of Season 7.",
+          "PetSmart will continue to back Bell’s No. 28 as she makes the switch. Tommy’s Express Car Wash will remain with Will on the No. 33 Chevrolet."
+        ]
+      }
+    ]
+  },
+  {
     "slug": "hailey-bell-clinches-kmart-regular-season-title",
     "date": "December 28, 2026",
     "dateIso": "2026-12-28",
@@ -10,7 +64,7 @@
     "summary": "A Stage 2 win and third place at New Hampshire gave StarClutch Racing’s No. 15 the Kmart Cup regular-season championship with four races to spare. Hailey Bell takes us through the run to 719 points and her pursuit of a first win this season.",
     "cardSummary": "Four races to spare. A 329-point lead. Hailey Bell on how the No. 15 secured the top Chase seed at New Hampshire.",
     "embedDescription": "A Stage 2 win and third place at New Hampshire gave StarClutch Racing’s No. 15 the Kmart Cup regular-season championship with four races to spare. Hailey Bell takes us through the run to 719 points and her pursuit of a first win this season.",
-    "featured": true,
+    "featured": false,
     "tags": [
       "Kmart Cup",
       "Hailey Bell",

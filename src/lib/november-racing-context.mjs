@@ -63,6 +63,17 @@ export function reconcileNovemberSchedule(events=[]){
 // correction. Do not derive any missing result or points from the caption.
 export function reconcileNovemberStandings(boards=[]){
   if(!Array.isArray(boards))return boards;
+  // The Season 3 finale is the scoring boundary. Never replay old race points
+  // when the Season 4 roster is entered, or clear later published standings.
+  const preseason=standings.find(b=>b.id==='nrrs');
+  boards=boards.map(board=>{
+    if(board?.id!=='nrrs'||board.league!=='nrrs')return board;
+    const label=[board.title,board.subtitle].join(' ');
+    if(/\b(?:season\s*|s)[4-9]\b/i.test(label)||board.lastResultDate>preseason.lastResultDate)return board;
+    const prior=/\b(?:season\s*|s)3\b/i.test(label)||/^2026-/.test(board.lastResultDate||'');
+    if(!prior)return board;
+    return {...structuredClone(preseason),...(board.featuredOnHome!=null?{featuredOnHome:board.featuredOnHome}:{})};
+  });
   const official=standings.find(b=>b.id==='kmart');
   boards=boards.map(board=>{
     if(board?.id!=='kmart'||board.league!=='kmart'||board.lastResultDate>=official.lastResultDate||board.lastResultScheduleId===official.lastResultScheduleId)return board;
